@@ -4,6 +4,7 @@ version = "0.1.0"
 requires-python = ">=3.13"
 dependencies = [
     "beautifulsoup4>=4.15.0",
+    "chardet>=7.7.0",
     "duckdb>=1.5.6",
     "html5lib>=1.1",
     "ipykernel>=7.4.0",
