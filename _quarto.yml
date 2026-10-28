@@ -10,7 +10,7 @@ website:
   favicon: assets\img\favicons\favicon.ico
   page-navigation: true
   site-url: https://diggydigsdata.github.io
-  repo-url: https://github.com/diggydigsdata
+  repo-url: https://github.com/diggydigsdata/diggydigsdata.github.io
   repo-actions: [source]
   google-analytics: "G-HNQKPVKC29"
 
@@ -29,7 +29,7 @@ website:
       - text: About
         href: about.qmd
       - icon: github
-        href: https://github.com/diggydigsdata
+        href: https://github.com/diggydigsdata/diggydigsdata.github.io
       - icon: envelope
         href: mailto:diggydigsdata@gmail.com
       - icon: linkedin
