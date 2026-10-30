@@ -1,0 +1,45 @@
+field,introduced_in,logical_type,nullable,unit,description,missing_value_notes
+Observation_ID,silver,string,false,identifier,Unique event-year row key: Relegation_Event_ID plus relative year.,Must be populated and unique; not a unique club-season key.
+Relegation_Event_ID,silver,string,false,identifier,"Relegation event identifier, repeated across four observations.",Required; some legacy IDs retain full end-year season spellings.
+Team,silver,string,false,club label,Club name standardised for joins with standings.,Required; manual source corrections are not necessarily general aliases.
+Season,silver,string,false,YYYY-YY,"Observation season, including retained future-season placeholders.",Required; season labels do not guarantee observed measurements.
+Tier,silver,integer,true,division level 1-4,Season division level: 1 Premier League through 4 fourth tier.,Missing where no usable tier is available or the season is beyond the declared horizon.
+Position,silver,integer,true,league position,Final position in the season division from supplied standings.,Missing when unavailable or beyond the declared horizon.
+Attendance,silver,integer,true,average home league spectators per match,Source average home league attendance; not total season spectators.,"Missing is not zero; causes include source gaps, closed doors and future unavailability."
+Year_vs_Relegation,silver,integer,false,relative season,"Relative year: -1, 0, 1 or 2.",Exactly one of each relative year per event is required.
+Year_End_Outcome,silver,string,true,category,Y+1/Y+2 use next-tier transition; Y0 is Relegated; Y-1 uses current-tier convention.,Unknown next-tier information leaves post-relegation outcomes missing; no predictive fill.
+Games_Played_History,silver,integer,true,league matches,"League matches played, home and away, from standings.",Missing when source data are unavailable or future rows are blanked.
+Wins_History,silver,integer,true,league wins,Season wins from supplied standings.,Missing when unavailable; zero remains a valid observation.
+Goals_For_History,silver,integer,true,league goals,Season league goals scored across all matches.,Missing when unavailable; zero remains a valid observation.
+Goals_Against_History,silver,integer,true,league goals,Season league goals conceded across all matches.,Missing when unavailable; zero remains a valid observation.
+Points_History,silver,integer,true,league points,"Supplied season points total, potentially including administrative adjustments.",Missing when unavailable; do not reconstruct solely from wins.
+Club_City,gold,string,false,club home locality,Consistent club home town/city from mandatory club-city lookup.,Gold rejects missing or blank mappings for silver clubs.
+Stadium,gold,string,true,ground name,Season-specific stadium after saved dimension join and maintained fills.,Missing when neither source nor applicable maintained lookup supplies a value.
+Capacity,gold,integer,true,stadium places,Supplied season stadium capacity; not guaranteed match-level available tickets.,Missing when unavailable; populated provenance may still need historical evidence review.
+City,gold,string,true,stadium locality,Stadium locality for the season; may be filled from an unambiguous stadium-name donor.,Missing stadium locality is not filled from Club_City.
+GeoPlace,gold,string,false,geocoding label,Club_City followed by United Kingdom; club-level rather than venue coordinates.,Required in current gold; full coverage does not imply complete stadium data.
+SourceURL,gold,string,true,URL,"General carried stadium source URL, with lookup fallback where applicable.",Not a guarantee that every field has that source or historical evidence.
+City_Imputed,gold,boolean,true,flag,"Whether a stadium city was filled from agreeing, directly sourced stadium-name donors.",Can be missing where the dimension has no matching city/provenance record.
+City_SourceURL,gold,string,true,URL,Direct or donor source URL for stadium city evidence where recorded.,"Missing means source provenance is unavailable, not necessarily that City is missing."
+City_Donor_Season,gold,string,true,source season label,Source season used when stadium city was imputed.,Usually absent for directly sourced city values; source season spelling can differ from panel format.
+Stadium_Lookup_Applied,gold,boolean,false,flag,A maintained lookup filled this observation's missing stadium name.,False means no lookup fill; it is not an independent verification flag.
+Capacity_Lookup_Applied,gold,boolean,false,flag,A maintained lookup filled this observation's missing capacity.,False means no lookup fill; it is not an independent verification flag.
+Stadium_Capacity_Lookup_Notes,gold,string,true,source notes,Notes retained for rows where at least one maintained stadium/capacity fill was applied.,Missing when no applied lookup notes exist.
+Stadium_SourceURL,gold,string,true,URL,Field-specific source for stadium where retained or supplied by maintained lookup.,The saved dimension does not supply all field-specific URLs; evidence can be incomplete.
+Capacity_SourceURL,gold,string,true,URL,Field-specific source for capacity where retained or supplied by maintained lookup.,A homepage URL alone does not verify historical capacity.
+Is_Covid_Affected,gold,boolean,false,flag,True exactly when Season equals 2020-21.,False does not establish no pandemic impact; 2019-20 is not covered by this flag.
+Event_Season,gold,string,false,YYYY-YY,Normalised season of the event's Y0 observation.,Separate from legacy spelling in Relegation_Event_ID.
+Baseline_Attendance,gold,integer,true,average home league spectators per match,Y0 attendance unless eligible 2020-21 event uses Y-1 under comparability rule.,Can remain missing after a rejected comparison or unavailable donor.
+Baseline_Year_Used,gold,integer,false,relative season,0 for normal baseline; -1 where substitution rule is applied.,A value of 0 does not establish that baseline attendance is populated.
+Baseline_Substitution_Reason,gold,string,true,reason code,Reason for accepted substitution or rejected eligible COVID comparison.,Missing for ordinary non-COVID events.
+Covid_Baseline_Not_Comparable,gold,boolean,false,flag,2020-21 relegation event fails exact tier/stadium/capacity comparison to Y-1.,False for other events; does not independently establish complete data.
+Covid_Baseline_Review_Flag,gold,boolean,false,flag,Accepted comparison relied on both-missing stadium or capacity metadata.,Requires review; both-missing metadata is not evidence of historical agreement.
+Pct_Change_vs_Baseline,gold,number,true,fraction,"Attendance minus baseline attendance, divided by baseline attendance.",Missing where numerator/reference cannot be formed; -0.10 means -10 percent.
+Pct_Change_vs_Baseline_Display,gold,number,true,percentage number,Pct_Change_vs_Baseline multiplied by 100.,-10.0 means -10 percent; do not percentage-format again.
+Pct_Change_Analysis,gold,number,true,percentage number,Display-unit change with all Y-1 and Y0 rows blanked.,Does not by itself exclude structural anomalies or missing Outcome_Group.
+Outcome_Group,gold,string,true,category,Y+1 Year_End_Outcome repeated over the event's four rows.,Missing when Y+1 outcome is unknown; not a mid-table classification.
+Goals_For_Per_Game,gold,number,true,league goals per match,Goals_For_History divided by Games_Played_History.,Missing when required inputs are unavailable; denominator quality needs checking.
+Points_Per_Game,gold,number,true,league points per match,Points_History divided by Games_Played_History.,Missing when required inputs are unavailable; uses supplied adjusted points.
+Is_Structural_Anomaly,gold,boolean,false,flag,All four rows of each of the four curated structural-anomaly events are flagged.,Rows remain in gold; each consumer must choose filters explicitly.
+Plot_Group_Label,gold,string,true,display label,Reader-facing label for the event's Y+1 Outcome_Group.,Missing if Outcome_Group is unavailable; wording is about Y+1 status.
+Is_Baseline_Substituted,gold,boolean,false,flag,True when Baseline_Year_Used equals -1.,Not an automatically active Power BI or notebook filter.

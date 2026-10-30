@@ -1,0 +1,8 @@
+trust_id,hsc_trust_reporting,trust_geo_code,trust_geo_name,trust_geo_match_status,trust_mapping_status,trust_is_mapped
+1,Belfast,BHSCT,Belfast Health and Social Care Trust,matched,dpc_explicit_to_trust | exact_trust,True
+2,Dpc_Unassigned,,,no_geo_match,dpc_unassigned,True
+3,Northern,NHSCT,Northern Health and Social Care Trust,matched,exact_trust,False
+4,South Eastern,SEHSCT,South Eastern Health and Social Care Trust,matched,dpc_explicit_to_trust | exact_trust,True
+5,Southern,SHSCT,Southern Health and Social Care Trust,matched,exact_trust,False
+6,Western,WHSCT,Western Health and Social Care Trust,matched,dpc_explicit_to_trust | exact_trust,True
+7,All,,,no_geo_match,aggregate_or_external,False

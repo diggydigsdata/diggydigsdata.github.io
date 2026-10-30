@@ -1,7 +1,9 @@
 ---
 title: "Downloadable datasets"
 listing:
-  contents: too-messy-to-melt/
+  contents:
+    - too-messy-to-melt/
+    - waiting-lists/
   type: grid             # Options: 'default', 'grid', or 'table'
   sort: "date desc"
   categories: true       # Allows users to filter by 'Silver', 'Gold', etc.

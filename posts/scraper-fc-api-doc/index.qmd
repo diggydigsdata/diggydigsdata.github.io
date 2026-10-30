@@ -2,7 +2,7 @@
 title: "ScraperFC API Documentation"
 author: "Diggy"
 date: "2025-11-01"
-description: "An example of API technical writing. Documents a method from the ScraperFC package (Python). Covers parameters, return types, workflow examples, error handling, versioning and data-extraction constraints."
+description: "API documentation for ScraperFC's scrape_stats() method, covering parameters, return values, usage examples, error handling and extraction constraints."
 image: "featured.png"
 image-alt: "A code snippet showing a possible implementation of the API."
 categories: [Technical Writing, Football, Python, API Documentation]

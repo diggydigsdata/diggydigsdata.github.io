@@ -1,0 +1,29 @@
+specialty_id,domain,specialty_simplified
+1,inpatients_day,Cardiac & Respiratory
+2,inpatients_day,Dental & Oral
+3,inpatients_day,ENT & Audiology
+4,inpatients_day,General Surgery
+5,inpatients_day,Internal Medicine
+6,inpatients_day,"Mental Health, Learning Disability & Psychiatry"
+7,inpatients_day,Neurology & Neuro
+8,inpatients_day,Oncology & Haematology
+9,inpatients_day,Ophthalmology
+10,inpatients_day,Paediatrics
+11,inpatients_day,Specialist Support
+12,inpatients_day,Trauma & Orthopaedics
+13,inpatients_day,Urology
+14,inpatients_day,Women's Health & Maternity
+15,outpatients,Cardiac & Respiratory
+16,outpatients,Dental & Oral
+17,outpatients,ENT & Audiology
+18,outpatients,General Surgery
+19,outpatients,Internal Medicine
+20,outpatients,"Mental Health, Learning Disability & Psychiatry"
+21,outpatients,Neurology & Neuro
+22,outpatients,Oncology & Haematology
+23,outpatients,Ophthalmology
+24,outpatients,Paediatrics
+25,outpatients,Specialist Support
+26,outpatients,Trauma & Orthopaedics
+27,outpatients,Urology
+28,outpatients,Women's Health & Maternity

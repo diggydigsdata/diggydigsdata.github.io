@@ -1,7 +1,7 @@
 ---
 title: "The Winner Takes Them All (Project Map with Power BI Dashboard)"
 date: 2026-01-15 02:02 +0000
-description: "A penalty-won-adjusted goals metric, a demo Power BI dashboard, and a roadmap toward a refreshable data pipeline."
+description: "A custom penalties-won goals metric, Python data preparation, MySQL storage and a prototype Power BI dashboard comparing player rankings."
 image: "featured.png"
 image-alt: "Screenshot of a Power BI dashboard showing player rankings based on penalty-won-adjusted goals metrics."
 categories: [Football, Analytics, Python, Power BI, Penalties]

@@ -2,7 +2,7 @@
 title: No Fear At That Age
 author: Diggy
 date: '2025-09-29'
-description: "Testing if there's merit to the claim that young players are fearless."
+description: "A Python study of age and penalty conversion, with data preparation, statistical modelling, static charts and interactive Plotly visualisations."
 image: "featured.png"
 image-alt: "Lamine Yamal at a press conference."
 layout: post

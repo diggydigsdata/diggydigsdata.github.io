@@ -1,0 +1,190 @@
+---
+title: "Northern Ireland Waiting Lists"
+author: "Diggy"
+date: "2026-10-29"
+date-modified: "2026-10-30"
+description: "An MSc project with Python data preparation, a Power BI data model and dashboard, waiting-list findings, a data dictionary and downloadable reporting tables."
+image: "featured.png"
+image-alt: "Illustration of the Northern Ireland waiting-list data workflow, from quarterly workbooks to a Power BI reporting model."
+categories: [Healthcare, Analytics, Python, Power BI, MSc Project]
+license: "CC BY"
+execute:
+  eval: false
+format:
+  html:
+    toc: true
+    toc-title: "On this project"
+    toc-depth: 2
+    css: ../../assets/css/project.css
+website:
+  repo-actions: false
+---
+
+<div class="project-meta" aria-label="Project details">
+  <span><strong>MSc Data Science</strong></span>
+  <span>Completed portfolio project</span>
+  <span>Python · Power BI</span>
+  <span>Data through December 2025</span>
+</div>
+
+I completed this project as part of my MSc in Data Science to explore the size of Northern Ireland's hospital waiting lists, the distribution of long waits and differences between trusts and services. My work brought together Python data preparation, a reporting model and an interactive Power BI dashboard.
+
+The report below examines the **position at 31 December 2025**, using releases published in March 2026.
+
+::: {.project-jumps}
+[Main findings](#conclusions) · [Interpreting the results](#user-guidance) · [How I built it](#methods) · [Data and code](#resources)
+:::
+
+## Explore the dashboard {#dashboard}
+
+::: {.column-page .project-dashboard}
+{{< include /_includes/dashboards/waiting_lists_dashboard.html >}}
+:::
+
+[Open the dashboard in Power BI](https://app.powerbi.com/view?r=eyJrIjoiYzE0YjY4MjgtODlkZC00NTk4LWE5ZjQtNjI0NmYxODhhZDRmIiwidCI6ImE1MmIxMmI5LTdkYzktNGE3MS05YzQ5LTliZTkyOTIwNzAyZiJ9) for a larger view, or if the embedded report does not load. Explore trust, specialty and diagnostic-service breakdowns, with the selected quarter and population in view.
+
+## Main findings {#conclusions}
+
+December 2025 brought a welcome reduction in waiting lists, while the longest outpatient and inpatient/day-case waits remained close to six years.
+
+### The December quarter improved
+
+The published overall 95th-percentile waits fell from **305.6 to 303.7 weeks for outpatients** and from **326.7 to 311.1 weeks for inpatient/day-case treatment** between September and December 2025. The December values remain around 5.8 and 6.0 years respectively. These are waits among people still on the lists, rather than completed treatment durations. [December release summary](https://www.health-ni.gov.uk/news/publication-quarterly-northern-ireland-outpatient-inpatient-and-day-case-and-diagnostic-waiting-times-statistics-position-31-december-2025)
+
+List volumes also fell in all three domains. That is encouraging within the two-quarter Encompass comparison. It does not establish that these were the first improvements in years: the omitted transition and the legacy-system break prevent that conclusion from a continuous historical chart.
+
+Long waits also remained in diagnostics: **47,479 of 220,999 diagnostic list entries (21.5%) were waiting over 52 weeks** in the exported December snapshot. This is already twice the framework's 26-week maximum-wait benchmark. The calculation uses the underlying [wait-band counts](/assets/files/datasets/waiting_lists/model/fact_wait_bands.csv).
+
+### Red-alert inpatient waits fell by about a fifth
+
+The exported model shows a substantial September-to-December reduction in the longest inpatient/day-case band:
+
+| Measure | September 2025 | December 2025 | Change |
+|---|---:|---:|---:|
+| Inpatient/day-case entries waiting over 104 weeks | 24,296 | 19,249 | −5,047 (−20.8%) |
+| Combined inpatient/day-case and outpatient entries in the simplified Paediatrics group | 23,346 | 21,937 | −1,409 (−6.0%) |
+
+These calculations use the saved model's populations, including `Dpc_Unassigned` where present, without adding aggregate totals to their component rows. Paediatrics uses the project's simplified specialty mapping; the combined count is a count of list entries, not distinct children. The figures are derived from [wait-band counts](/assets/files/datasets/waiting_lists/model/fact_wait_bands.csv) and [specialty counts by severity](/assets/files/datasets/waiting_lists/model/fact_summary_by_specialty_targets.csv), using their matching dimensions.
+
+For historical context, the saved model's combined Paediatrics count fell from **24,481 in September 2023 to 23,346 in September 2025**. Spreading that net reduction of 1,135 across eight quarterly intervals gives an average of **about 142 entries per quarter**. I deliberately use this endpoint average as a **rough heuristic** to put the scale of the recent reduction into context.
+
+I recognise that this heuristic smooths over quarterly variation and crosses the legacy/Encompass reporting break. It does not reconstruct what happened in the intervening quarters or establish a like-for-like acceleration. The December reduction of 1,409 is much larger numerically, with those limitations acknowledged; the headline comparison remains September–December 2025.
+
+### Trust totals need service-level context
+
+Belfast has the largest combined list volume in the saved December model, and South Eastern the second largest. Belfast's combined count is around 1.4 times South Eastern's. Those totals combine care domains and must not be read as unique-patient counts or population-adjusted performance rates.
+
+The useful next step is to drill into specialty by trust, or diagnostic category and service. That allows questions about outpatient pressure in South Eastern, and changes in endoscopy waits, to be examined at the relevant level rather than inferred from a regional total. A claim of improvement needs the same service, population and measure in both quarters.
+
+## Interpreting the results {#user-guidance}
+
+### Reporting periods and caveats
+
+The dashboard's stated comparison scope excludes quarter endings **December 2023 through June 2025**, covering the Encompass transition. The underlying exports retain those records and their caveat flags for inspection; their availability does not make them an appropriate baseline for headline comparisons.
+
+September and December 2025 provide the two Encompass quarters used for the recent comparison. The Department classifies these figures as **official statistics in development**: sufficiently robust for publication and use, with caution, but not directly comparable with legacy data. Excluding the transition does not remove that break in the series. [Department of Health release notes](https://www.health-ni.gov.uk/news/publication-quarterly-northern-ireland-outpatient-inpatient-and-day-case-and-diagnostic-waiting-times-statistics-position-31-december-2025)
+
+Counts from successive quarters are repeated snapshots, and one person may appear on several lists. Trust totals also reflect different service mixes and referral responsibilities. Keep the domain, quarter and selected population visible when making comparisons, and see the [dataset limitations](/datasets/waiting-lists/#limitations) for missing-value handling and approximate outpatient band boundaries.
+
+### Traffic-light target bands
+
+The dashboard translates the 2021 Elective Care Framework's maximum-wait benchmarks into three reporting categories:
+
+| Colour | Meaning | Diagnostics | Outpatients and inpatients/day cases |
+|---|---|---|---|
+| Green | Within the selected maximum-wait benchmark | Up to 26 weeks | Up to 52 weeks |
+| Orange | Above the benchmark, up to twice its length | Over 26–52 weeks | Over 52–104 weeks |
+| Red | More than twice the benchmark | Over 52 weeks | Over 104 weeks |
+
+Red is labelled `red_alert` in the model. These are analytical severity groups, rather than clinical urgency classifications. They help compare the extent of long waits relative to each domain's benchmark; they do not imply equal clinical consequences across services or implement every official target.
+
+## How I built it {#methods}
+
+The completed workflow connects the source workbooks to the dashboard in three stages:
+
+1. **Prepare the data in Python.** Standardise dates and labels, remove overlapping totals and reshape the waiting-time bands.
+2. **Build the reporting model.** Export facts and dimensions for trusts, care domains, specialties and waiting-time bands, retaining source-system and comparability information where applicable.
+3. **Present the analysis in Power BI.** Explore list volumes, waiting-time measures and severity bands across the selected populations.
+
+The detailed [data-preparation write-up](/datasets/waiting-lists/) explains the transformations, table definitions, QA evidence and reproduction steps.
+
+<details class="project-detail">
+<summary>How the median and 95th-percentile estimates work</summary>
+
+Published overall outpatient and inpatient/day-case medians and 95th percentiles are retained where available. Diagnostic medians and percentiles are **estimated from grouped waiting-time counts** because the required measures were not supplied in the project's inputs. Trust and specialty drill-downs for outpatients and inpatients/day cases also use interpolated estimates where an applicable published measure is unavailable.
+
+The method locates the interval containing the required cumulative count and interpolates within it, assuming an even distribution across that closed interval. The median uses the 50th percentile; the same approach can estimate the 95th. [The Math Doctors' explanation](https://www.themathdoctors.org/finding-the-median-of-grouped-data/) describes the median calculation, and the [dataset methodology](/datasets/waiting-lists/#quantiles) documents this project's implementation.
+
+The estimates describe the waits of entries **still on the list at the snapshot date**. They do not measure how quickly completed patients were seen. If an estimated percentile falls in an open-ended top band, the exported value is that band's lower bound. Subgroup medians and percentiles must not be averaged to obtain an overall figure.
+
+</details>
+
+## Data, code and references {#resources}
+
+- **[Read the data-preparation write-up](/datasets/waiting-lists/):** methods, data model, limitations and reproduction instructions.
+- **[Download the saved model bundle](/assets/files/datasets/waiting_lists/waiting_lists_model_snapshot.zip):** tables, dimensions, dictionary, preparation script and QA evidence.
+- **[View the project repository](https://github.com/diggydigsdata/msc-waiting-lists):** the code and project documentation.
+- **[Inspect the snapshot manifest](/assets/files/datasets/waiting_lists/manifest.json):** file hashes, table shapes and provenance notes for the downloadable package.
+
+<details class="project-detail">
+<summary>Source publications and policy references</summary>
+
+### Waiting-list and prescribing sources
+
+The waiting-list inputs are the Department of Health's December 2025 releases, all first published on **4 March 2026**:
+
+| Domain | Publication |
+|---|---|
+| Diagnostics | [Diagnostic waiting times, December 2025](https://www.health-ni.gov.uk/publications/northern-ireland-waiting-time-statistics-diagnostic-waiting-times-december-2025) |
+| Inpatients and day cases | [Inpatient and day-case waiting times, December 2025](https://www.health-ni.gov.uk/publications/northern-ireland-waiting-time-statistics-inpatient-and-day-case-waiting-times-december-2025) |
+| Outpatients | [Outpatient waiting times, December 2025](https://www.health-ni.gov.uk/publications/northern-ireland-waiting-time-statistics-outpatient-waiting-times-december-2025) |
+
+The discussion of a possible prescribing extension draws on NISRA/BSO's [*General Pharmaceutical Services for Northern Ireland: Annual Statistics 2024/25*](https://datavis.nisra.gov.uk/bso/fps-pharmacy-annual-report-24-25.html) and the Welsh Government's [*Primary care prescriptions: April 2024 to March 2025*](https://www.gov.wales/primary-care-prescriptions-april-2024-march-2025). These references inform the theoretical extensions discussed below; prescribing data are outside the scope of the completed waiting-list project.
+
+### Policy context
+
+The project examines waiting-list performance in the context of four policy documents:
+
+- Department of Health (2021), [*Elective care framework: restart, recovery, redesign*](https://www.health-ni.gov.uk/sites/default/files/publications/health/doh-elective-care-framework-restart-recovery-redesign.pdf).
+- Department of Health (2024), [*HSC 3-Year Strategic Plan: Stabilise, Reform, Deliver*](https://www.health-ni.gov.uk/sites/default/files/2024-12/doh-hsc-3-year-plan.pdf).
+- Department of Health (2025), [*HSC RESET – Stabilise, Reform, Deliver*](https://www.health-ni.gov.uk/sites/default/files/2025-07/HSC%20RESET%20final_0.pdf).
+- Northern Ireland Executive (2025), [*Programme for Government 2024–2027: Our Plan — Doing What Matters Most*](https://www.northernireland.gov.uk/sites/default/files/2025-03/programme-for-government-2024-2027-our-plan-doing-what-matters-most_1.pdf).
+
+The 2021 framework set funding-dependent ambitions for March 2026: no waits above 52 weeks for a first outpatient appointment or inpatient/day-case treatment, and none above 26 weeks for diagnostics. These maximum-wait benchmarks underpin the dashboard's traffic-light bands. They are distinct from the additional short-wait percentage targets used in the quarterly statistical releases. [Elective Care Framework, p. 6](https://www.health-ni.gov.uk/sites/default/files/publications/health/doh-elective-care-framework-restart-recovery-redesign.pdf)
+
+</details>
+
+## Possible extensions {#what-next}
+
+The MSc project is complete. The funding and prescribing questions below are theoretical ideas for separate projects beyond this portfolio analysis.
+
+<details class="project-detail">
+<summary>Funding context and prescription-charge research ideas</summary>
+
+The December position remained far from the framework's March 2026 maximum-wait ambitions. Funding is part of that explanation, alongside capacity, workforce and service organisation.
+
+The original framework estimated **£707.5 million of additional investment over five years**. The January 2024 progress report recorded **£61.4 million of non-recurrent waiting-list funding for the first three quarters of 2023/24**, and described the absence of the sustained recurrent investment required. [2021 framework](https://www.health-ni.gov.uk/sites/default/files/publications/health/doh-elective-care-framework-restart-recovery-redesign.pdf), [January 2024 progress report, p. 3](https://www.health-ni.gov.uk/sites/default/files/publications/health/doh-elective-care-framework-report-jan-24.pdf)
+
+The July 2025 RESET plan identified a projected gap of **over £600 million across the health and social care system** and described **£215 million for waiting lists in 2025/26**, comprising £165 million ring-fenced within the health budget and a further £50 million commitment. The £600 million figure was a wider system funding gap, rather than the unpaid balance of the original elective-care plan. [RESET plan, p. 2](https://www.health-ni.gov.uk/sites/default/files/2025-07/HSC%20RESET%20final_0.pdf)
+
+The better December quarter is consistent with the case for sustained investment, but this descriptive dashboard cannot isolate the effect of that funding from other changes. Assessing what continued funding could achieve would require a separate model of capacity, demand and backlog changes.
+
+### A possible extension: prescription charges
+
+One possible extension would investigate whether an exemption-based prescription-charge scheme could generate useful net funding for elective care, and what its consequences would be. This is a theoretical research proposal beyond the scope of the completed MSc project.
+
+The UK comparison needs care: **NHS prescriptions are free in Northern Ireland, Scotland and Wales**. England charges for prescriptions subject to exemptions and prepayment arrangements. Northern Ireland is therefore not the only UK country without charges, and an English-style model would involve more than means-testing alone. [NHS Business Services Authority](https://faq.nhsbsa.nhs.uk/knowledgebase/article/KA-03644/en-us)
+
+There is a reason to examine prescribing patterns alongside waiting lists. NISRA/BSO reported **co-codamol as Northern Ireland's third most dispensed medication in 2024/25, at around 1.3 million items**. That suggests a worthwhile research question about pain-management expenditure and delayed interventions. It does not, by itself, establish why those medicines were prescribed or that earlier surgery would remove the need for them. [NISRA's annual-statistics summary](https://www.nisra.gov.uk/news/increase-northern-ireland-prescription-items-reaches-457-million-202425)
+
+The Welsh comparison also shows why item volume and spending should be separated: its 2024/25 release reports the highest items dispensed per head among UK countries, with the lowest cost per item. A comparison with Northern Ireland needs matched periods, population denominators, medicine categories and cost definitions. A top-ten ranking alone cannot explain a spending difference. [Welsh prescribing statistics](https://www.gov.wales/primary-care-prescriptions-april-2024-march-2025-html)
+
+Possible extensions to this MSc project include:
+
+1. **Analyse pharmaceutical expenditure and pain management.** Examine prescribing volumes, ingredient costs, patient mix and repeat prescribing, then investigate possible links with waiting-list duration where suitable data permit. Treat those links as hypotheses until tested.
+2. **Model the costs and benefits of prescription charges.** Compare exemptions, means-testing and annual caps; estimate revenue after administration and behavioural responses; and account for possible effects on access, adherence and later healthcare costs. Compare the resulting budget with the cost of additional elective activity and workforce options, including pay and retention measures. A public-facing dashboard should show favourable and unfavourable scenarios.
+3. **Project waiting-list scenarios through 2027.** Compare continued annual elective-care funding of £215 million with lower-funding cases, with and without any estimated net prescription-charge revenue. Include referrals, treatment capacity, staffing constraints and uncertainty, rather than assuming that a given sum automatically clears a fixed number of red-alert cases.
+
+These are ideas for potential projects. Such work would test whether the proposal could improve access to care after its costs and distributional effects were counted, with the assumptions open to scrutiny.
+
+</details>

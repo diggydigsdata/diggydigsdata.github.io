@@ -1,12 +1,12 @@
 ---
 listing:
   contents:
+    # Each project has one card in posts; supporting datasets are linked within it.
     - posts
-    - datasets/too-messy-to-melt/
   sort: "date desc"
   type: grid
   categories: true
-  fields: [image, date, title, description, reading-time]
+  fields: [image, date, title, description]
   sort-ui: false
   filter-ui: false
 page-layout: full

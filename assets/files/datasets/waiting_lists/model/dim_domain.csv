@@ -1,0 +1,4 @@
+domain_id,domain,domain_label,domain_sort
+1,diagnostic,Diagnostic,1
+2,inpatients_day,Inpatients & Day Case,2
+3,outpatients,Outpatients,3

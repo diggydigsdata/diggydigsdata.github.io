@@ -1,0 +1,4 @@
+target_status_id,targets_column,display_label,severity_rank
+1,under_target,Under Target,1
+2,target_breached,Target Breached,2
+3,red_alert,Red Alert,3

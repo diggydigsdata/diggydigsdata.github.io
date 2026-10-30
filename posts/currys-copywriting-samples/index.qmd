@@ -2,7 +2,7 @@
 title: "Currys"
 author: "Diggy"
 date: "2024-09-30"
-description: "Writing samples from my days as a copywriter at tech retailer Currys."
+description: "Ecommerce copywriting samples for Currys, with product-page screenshots covering computing, gaming, audio and consumer technology."
 image: "featured.jpg"
 image-alt: "The Currys brand logo"
 lightbox: true

@@ -1,0 +1,111 @@
+table,column,logical_type,description,unit,join_target,usage_notes
+dim_comparability_window,comparability_window_id,integer,Snapshot-local key for dim_comparability_window.,,dim_comparability_window.comparability_window_id,Unique primary key within this snapshot. Refresh facts and dimensions together; IDs may change on rebuild. 
+dim_comparability_window,comparability_flag,string,Project analysis-window category.,,,Project-defined; does not certify historical and Encompass equivalence.
+dim_comparability_window,start,date,Inclusive quarter-ending start of the analysis window.,ISO 8601 date,,Blank for out_of_scope.
+dim_comparability_window,end,date,Inclusive quarter-ending end of the analysis window.,ISO 8601 date,,Blank for an open-ended window or out_of_scope.
+dim_comparability_window,purpose,string,Intended analytical use of the comparison window.,,,
+dim_date,date_id,integer,Snapshot-local key for dim_date.,,dim_date.date_id,Unique primary key within this snapshot. Refresh facts and dimensions together; IDs may change on rebuild. 
+dim_date,quarter_ending,date,Quarter-ending date of the snapshot.,ISO 8601 date,,Quarterly snapshots must not be summed to count distinct patients.
+dim_date,calendar_year,integer,Calendar year of the quarter ending.,year,,
+dim_date,calendar_quarter,integer,"Calendar quarter number, 1 through 4.",quarter,,
+dim_date,year_quarter_label,string,Calendar year and quarter display label.,,,
+dim_date,fiscal_year_start,integer,Start year of the April-to-March fiscal year.,year,,
+dim_date,fiscal_year_label,string,"Fiscal year display label, YYYY/YY.",,,
+dim_date,is_encompass_snapshot,boolean,True only for 30 September 2025.,,,Not a flag for all Encompass quarters.
+dim_domain,domain_id,integer,Snapshot-local key for dim_domain.,,dim_domain.domain_id,Unique primary key within this snapshot. Refresh facts and dimensions together; IDs may change on rebuild. 
+dim_domain,domain,string,"Care domain: diagnostic, inpatients_day or outpatients.",,,Counts across domains do not identify distinct people.
+dim_domain,domain_label,string,Care domain display label.,,,
+dim_domain,domain_sort,integer,Display order for care domains.,,,
+dim_source_system,source_system_id,integer,Snapshot-local key for dim_source_system.,,dim_source_system.source_system_id,Unique primary key within this snapshot. Refresh facts and dimensions together; IDs may change on rebuild. 
+dim_source_system,source_system,string,Source-system family retained from the source-table identity.,,,Snapshot contains pre_encompass and encompass.
+dim_source_system,source_system_sort,integer,Display order for source systems.,,,
+dim_specialty,specialty_id,integer,Snapshot-local key for dim_specialty.,,dim_specialty.specialty_id,"Unique primary key within this snapshot. Refresh facts and dimensions together; IDs may change on rebuild. Blank for rows without an applicable specialty, including diagnostics."
+dim_specialty,domain,string,"Care domain: diagnostic, inpatients_day or outpatients.",,,Counts across domains do not identify distinct people.
+dim_specialty,specialty_simplified,string,Project-mapped specialty for broader reporting.,,,Mapping can group distinct raw labels; use with domain.
+dim_target_status,target_status_id,integer,Snapshot-local key for dim_target_status.,,dim_target_status.target_status_id,Unique primary key within this snapshot. Refresh facts and dimensions together; IDs may change on rebuild. 
+dim_target_status,targets_column,string,"Project severity category: under_target, target_breached or red_alert.",,,Not a complete implementation of official waiting-time targets.
+dim_target_status,display_label,string,Display label for the project severity category.,,,Explain the project thresholds in dashboard text.
+dim_target_status,severity_rank,integer,"Severity ordering of project categories, 1 through 3.",,,
+dim_trust,trust_id,integer,Snapshot-local key for dim_trust.,,dim_trust.trust_id,Unique primary key within this snapshot. Refresh facts and dimensions together; IDs may change on rebuild. 
+dim_trust,hsc_trust_reporting,string,Reporting trust after explicit DPC-to-parent mapping.,,,Dpc_Unassigned remains separate. All is an aggregate; do not add it to constituent trusts.
+dim_trust,trust_geo_code,string,Geographic lookup code for a standard trust.,,,Blank for labels without a standard trust geography.
+dim_trust,trust_geo_name,string,Full geographic trust name.,,,Blank for labels without a standard trust geography.
+dim_trust,trust_geo_match_status,string,Status of the trust geography lookup.,,,
+dim_trust,trust_mapping_status,string,Mapping statuses contributing to the reporting trust.,,,May contain several statuses separated by a vertical bar.
+dim_trust,trust_is_mapped,boolean,Whether mapped source labels contribute to the reporting trust.,,,Not a flag for complete source coverage.
+dim_wait_band,wait_band_id,integer,Snapshot-local key for dim_wait_band.,,dim_wait_band.wait_band_id,Unique primary key within this snapshot. Refresh facts and dimensions together; IDs may change on rebuild. 
+dim_wait_band,domain,string,"Care domain: diagnostic, inpatients_day or outpatients.",,,Counts across domains do not identify distinct people.
+dim_wait_band,grouped_wait_band,string,Grouped waiting-time label within its domain.,weeks,,Outpatient mappings approximate boundaries; 12-15 weeks maps wholly to 13-26.
+dim_wait_band,wait_band_key,string,Composite domain and grouped-band label.,,,Band labels alone are not unique across domains.
+dim_wait_band,grouped_wait_band_sort,integer,Numeric band order within each domain.,,,
+dim_wait_band,lower_weeks,number,Nominal lower boundary of the grouped band.,weeks,,Grouped outpatient boundaries approximate original source intervals.
+dim_wait_band,upper_weeks,number,Nominal upper boundary of the grouped band.,weeks,,Blank for an open-ended band.
+dim_wait_band,is_open_ended,boolean,Whether the grouped band has no upper boundary.,,,
+fact_interpolated_quantiles_unified,date_id,integer,Snapshot-local key for dim_date.,,dim_date.date_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_interpolated_quantiles_unified,trust_id,integer,Snapshot-local key for dim_trust.,,dim_trust.trust_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_interpolated_quantiles_unified,domain_id,integer,Snapshot-local key for dim_domain.,,dim_domain.domain_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_interpolated_quantiles_unified,source_system_id,integer,Snapshot-local key for dim_source_system.,,dim_source_system.source_system_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_interpolated_quantiles_unified,interp_unseen_patients,integer,Band-count total used for the interpolated estimates.,list entries,,Missing band values are treated as zero; not an independent population to add to published counts.
+fact_interpolated_quantiles_unified,interp_median_weeks,number,Median estimated from source waiting-time bands.,weeks,,Uniform-within-closed-band assumption; open-ended result is a lower bound. Diagnostic transition estimates are blank. Do not average subgroup estimates.
+fact_interpolated_quantiles_unified,interp_p95_weeks,number,95th percentile estimated from source waiting-time bands.,weeks,,Uniform-within-closed-band assumption; open-ended result is a lower bound. Diagnostic transition estimates are blank. Do not average subgroup estimates.
+fact_interpolated_quantiles_unified,quantile_method,string,Method label for the estimated quantiles.,,,interpolated_from_wait_bands; does not imply exact individual waits.
+fact_summary_by_date,date_id,integer,Snapshot-local key for dim_date.,,dim_date.date_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_summary_by_date,trust_id,integer,Snapshot-local key for dim_trust.,,dim_trust.trust_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_summary_by_date,domain_id,integer,Snapshot-local key for dim_domain.,,dim_domain.domain_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_summary_by_date,unseen_patients,integer,Waiting-list count at this table row's reporting grain.,list entries,,"Not a distinct-person identifier. In melted wait-band data, missing or nonnumeric source counts become zero; summary blanks may remain."
+fact_summary_by_date,median_weeks,number,Published median waiting time from a source summary.,weeks,,Blank if unavailable. Distinct from interpolated estimates; do not sum or average medians.
+fact_summary_by_date,p95_weeks,number,Published 95th-percentile waiting time from a source summary.,weeks,,Blank if unavailable. Distinct from interpolated estimates; do not sum or average percentiles.
+fact_summary_by_date,interp_unseen_patients,integer,Band-count total used for the interpolated estimates.,list entries,,Missing band values are treated as zero; not an independent population to add to published counts.
+fact_summary_by_date,interp_median_weeks,number,Median estimated from source waiting-time bands.,weeks,,Uniform-within-closed-band assumption; open-ended result is a lower bound. Diagnostic transition estimates are blank. Do not average subgroup estimates.
+fact_summary_by_date,interp_p95_weeks,number,95th percentile estimated from source waiting-time bands.,weeks,,Uniform-within-closed-band assumption; open-ended result is a lower bound. Diagnostic transition estimates are blank. Do not average subgroup estimates.
+fact_summary_by_diagnostic,date_id,integer,Snapshot-local key for dim_date.,,dim_date.date_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_summary_by_diagnostic,trust_id,integer,Snapshot-local key for dim_trust.,,dim_trust.trust_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_summary_by_diagnostic,domain_id,integer,Snapshot-local key for dim_domain.,,dim_domain.domain_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_summary_by_diagnostic,source_system_id,integer,Snapshot-local key for dim_source_system.,,dim_source_system.source_system_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_summary_by_diagnostic,diagnostic_service,string,Diagnostic service label retained in diagnostic rows.,,,Blank where not applicable.
+fact_summary_by_diagnostic,category,string,Diagnostic category retained from the source.,,,Blank where not applicable; separate from project severity.
+fact_summary_by_diagnostic,unseen_patients,integer,Waiting-list count at this table row's reporting grain.,list entries,,"Not a distinct-person identifier. In melted wait-band data, missing or nonnumeric source counts become zero; summary blanks may remain."
+fact_summary_by_diagnostic,diag_median_weeks,number,Diagnostic median estimated from source waiting-time bands.,weeks,,Blank in the transition window; 78 for a quantile falling in 78+ is a lower bound.
+fact_summary_by_diagnostic,diag_p95_weeks,number,Diagnostic 95th percentile estimated from source waiting-time bands.,weeks,,Blank in the transition window; 78 for a quantile falling in 78+ is a lower bound.
+fact_summary_by_specialty,date_id,integer,Snapshot-local key for dim_date.,,dim_date.date_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_summary_by_specialty,trust_id,integer,Snapshot-local key for dim_trust.,,dim_trust.trust_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_summary_by_specialty,domain_id,integer,Snapshot-local key for dim_domain.,,dim_domain.domain_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_summary_by_specialty,specialty_id,integer,Snapshot-local key for dim_specialty.,,dim_specialty.specialty_id,"Refresh facts and dimensions together; IDs may change on rebuild. Blank for rows without an applicable specialty, including diagnostics."
+fact_summary_by_specialty,specialty,string,Raw-level specialty label after text normalisation.,,,Different raw specialties can share a simplified specialty ID.
+fact_summary_by_specialty,unseen_patients,integer,Waiting-list count at this table row's reporting grain.,list entries,,"Not a distinct-person identifier. In melted wait-band data, missing or nonnumeric source counts become zero; summary blanks may remain."
+fact_summary_by_specialty,median_weeks,number,Published median waiting time from a source summary.,weeks,,Blank if unavailable. Distinct from interpolated estimates; do not sum or average medians.
+fact_summary_by_specialty,p95_weeks,number,Published 95th-percentile waiting time from a source summary.,weeks,,Blank if unavailable. Distinct from interpolated estimates; do not sum or average percentiles.
+fact_summary_by_specialty,interp_unseen_patients,integer,Band-count total used for the interpolated estimates.,list entries,,Missing band values are treated as zero; not an independent population to add to published counts.
+fact_summary_by_specialty,interp_median_weeks,number,Median estimated from source waiting-time bands.,weeks,,Uniform-within-closed-band assumption; open-ended result is a lower bound. Diagnostic transition estimates are blank. Do not average subgroup estimates.
+fact_summary_by_specialty,interp_p95_weeks,number,95th percentile estimated from source waiting-time bands.,weeks,,Uniform-within-closed-band assumption; open-ended result is a lower bound. Diagnostic transition estimates are blank. Do not average subgroup estimates.
+fact_summary_by_specialty_targets,date_id,integer,Snapshot-local key for dim_date.,,dim_date.date_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_summary_by_specialty_targets,trust_id,integer,Snapshot-local key for dim_trust.,,dim_trust.trust_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_summary_by_specialty_targets,domain_id,integer,Snapshot-local key for dim_domain.,,dim_domain.domain_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_summary_by_specialty_targets,specialty_id,integer,Snapshot-local key for dim_specialty.,,dim_specialty.specialty_id,"Refresh facts and dimensions together; IDs may change on rebuild. Blank for rows without an applicable specialty, including diagnostics."
+fact_summary_by_specialty_targets,target_status_id,integer,Snapshot-local key for dim_target_status.,,dim_target_status.target_status_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_summary_by_specialty_targets,unseen_patients,integer,Waiting-list count at this table row's reporting grain.,list entries,,"Not a distinct-person identifier. In melted wait-band data, missing or nonnumeric source counts become zero; summary blanks may remain. Numerator for the row's severity category."
+fact_summary_by_specialty_targets,specialty_total_unseen,integer,Denominator for the specialty severity distribution.,list entries,,Repeated across severity categories; do not sum across those rows.
+fact_summary_by_specialty_targets,target_share_within_specialty,number,Category count divided by the applicable specialty denominator.,fraction (0-1),,Do not average across populations; recompute from aligned counts and denominators.
+fact_summary_by_specialty_targets_raw,date_id,integer,Snapshot-local key for dim_date.,,dim_date.date_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_summary_by_specialty_targets_raw,trust_id,integer,Snapshot-local key for dim_trust.,,dim_trust.trust_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_summary_by_specialty_targets_raw,domain_id,integer,Snapshot-local key for dim_domain.,,dim_domain.domain_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_summary_by_specialty_targets_raw,source_system_id,integer,Snapshot-local key for dim_source_system.,,dim_source_system.source_system_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_summary_by_specialty_targets_raw,specialty_id,integer,Snapshot-local key for dim_specialty.,,dim_specialty.specialty_id,"Refresh facts and dimensions together; IDs may change on rebuild. Blank for rows without an applicable specialty, including diagnostics."
+fact_summary_by_specialty_targets_raw,target_status_id,integer,Snapshot-local key for dim_target_status.,,dim_target_status.target_status_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_summary_by_specialty_targets_raw,specialty,string,Raw-level specialty label after text normalisation.,,,Different raw specialties can share a simplified specialty ID.
+fact_summary_by_specialty_targets_raw,unseen_patients,integer,Waiting-list count at this table row's reporting grain.,list entries,,"Not a distinct-person identifier. In melted wait-band data, missing or nonnumeric source counts become zero; summary blanks may remain. Numerator for the row's severity category."
+fact_summary_by_specialty_targets_raw,specialty_total_unseen,integer,Denominator for the specialty severity distribution.,list entries,,Repeated across severity categories; do not sum across those rows.
+fact_summary_by_specialty_targets_raw,target_share_within_specialty,number,Category count divided by the applicable specialty denominator.,fraction (0-1),,Do not average across populations; recompute from aligned counts and denominators.
+fact_wait_bands,date_id,integer,Snapshot-local key for dim_date.,,dim_date.date_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_wait_bands,trust_id,integer,Snapshot-local key for dim_trust.,,dim_trust.trust_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_wait_bands,domain_id,integer,Snapshot-local key for dim_domain.,,dim_domain.domain_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_wait_bands,source_system_id,integer,Snapshot-local key for dim_source_system.,,dim_source_system.source_system_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_wait_bands,specialty_id,integer,Snapshot-local key for dim_specialty.,,dim_specialty.specialty_id,"Refresh facts and dimensions together; IDs may change on rebuild. Blank for rows without an applicable specialty, including diagnostics."
+fact_wait_bands,target_status_id,integer,Snapshot-local key for dim_target_status.,,dim_target_status.target_status_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_wait_bands,wait_band_id,integer,Snapshot-local key for dim_wait_band.,,dim_wait_band.wait_band_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_wait_bands,comparability_window_id,integer,Snapshot-local key for dim_comparability_window.,,dim_comparability_window.comparability_window_id,Refresh facts and dimensions together; IDs may change on rebuild. 
+fact_wait_bands,diagnostic_service,string,Diagnostic service label retained in diagnostic rows.,,,Blank where not applicable.
+fact_wait_bands,category,string,Diagnostic category retained from the source.,,,Blank where not applicable; separate from project severity.
+fact_wait_bands,management,string,Management classification where supplied by the source.,,,Blank where not applicable or unavailable.
+fact_wait_bands,programme_of_care,string,Programme-of-care classification where supplied.,,,Blank where not applicable or unavailable.
+fact_wait_bands,unseen_patients,integer,Waiting-list count at this table row's reporting grain.,list entries,,"Not a distinct-person identifier. In melted wait-band data, missing or nonnumeric source counts become zero; summary blanks may remain."

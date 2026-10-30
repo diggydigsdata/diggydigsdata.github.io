@@ -1,0 +1,293 @@
+---
+title: "Worth the Wait? Building a Northern Ireland Waiting Lists Dataset"
+author: "Diggy"
+date: "2026-10-29"
+date-modified: "2026-10-30"
+description: "The data preparation behind a completed MSc Data Science portfolio project: reshaping waiting-time bands, preserving source systems and building a Power BI model."
+image: "featured.svg"
+image-alt: "Northern Ireland waiting-list workbooks become reporting tables, with the Encompass transition retained in the model."
+categories: [Healthcare, Analytics, Data Engineering, Python, Power BI]
+license: "CC BY"
+execute:
+  eval: false
+resources:
+  - ../../assets/files/datasets/waiting_lists/**
+  - ../../assets/scripts/waiting_lists/pipeline.py
+format:
+  html:
+    code-fold: true
+    toc-depth: 2
+website:
+  repo-actions: false
+---
+
+## Start here: data, code and scope {#downloads}
+
+I completed this project as part of my MSc in Data Science and present it here as a portfolio project. It prepared Northern Ireland hospital waiting-list statistics for a Power BI dashboard, bringing together outpatient, inpatient and day-case, and diagnostic data while retaining the distinctions needed to interpret them.
+
+This page documents the completed preparation workflow and its saved outputs. Newer source data could support an optional refresh; the downloadable snapshot records the data used for this portfolio presentation.
+
+The work follows the same principle as [Too Messy to Melt](/datasets/too-messy-to-melt/): reshaping a spreadsheet is only useful if the resulting rows still mean what we think they mean. Here, the challenge is deciding which counts, waiting-time bands and periods can sensibly be compared.
+
+**Start with the model bundle for Power BI.** It contains seven fact tables, eight dimensions, a field dictionary, the preparation script and three QA exports. The examples below use its CSV files.
+
+| Resource | Contents | Download |
+|---|---|---|
+| Model bundle | All 15 model tables, QA evidence, code, dictionary and snapshot manifest | [Download ZIP](/assets/files/datasets/waiting_lists/waiting_lists_model_snapshot.zip) |
+| Wait-band fact | 67,365 rows × 13 columns; requires the dimensions in the bundle | [Download CSV](/assets/files/datasets/waiting_lists/model/fact_wait_bands.csv) |
+| Interpolated quantiles | 477 rows × 8 columns at quarter, trust, domain and source-system level | [Download CSV](/assets/files/datasets/waiting_lists/model/fact_interpolated_quantiles_unified.csv) |
+| Data dictionary | Every field in each model table, with meaning, units and usage notes | [Download CSV](/assets/files/datasets/waiting_lists/data_dictionary.csv) |
+| Snapshot manifest | File hashes, table shapes and provenance limits | [Download JSON](/assets/files/datasets/waiting_lists/manifest.json) |
+| Preparation script | The Python implementation used by the project | [Download Python](/assets/scripts/waiting_lists/pipeline.py) |
+
+::: {.callout-warning title="A saved project snapshot"}
+These exports were inspected and packaged on **29 October 2026**. The model date dimension covers **30 quarters, from 30 September 2018 to 31 December 2025**; that does not establish complete coverage for every trust or service. This is a saved project snapshot, rather than a feed of the latest official statistics.
+
+The files are copies of existing pipeline outputs. Packaging them does not constitute a fresh pipeline run or an independent reconciliation against the original workbooks. The [limitations](#limitations) include missing-value handling and approximate outpatient band boundaries.
+:::
+
+This page documents the data preparation and reporting model. Explore the interactive report, main findings and supporting resources on the [Waiting Lists project page](/posts/waiting-lists-dashboard/).
+
+## The problem: a tidy chart can conceal an untidy comparison
+
+I wanted to explore waiting-list volumes, the distribution of long waits, and differences between trusts and services. That sounds like a straightforward dashboard brief: load the quarterly workbooks, add a date slicer and start drawing charts.
+
+The source files make it more complicated. Each care domain has its own structure. Waiting-time bands appear as columns, totals sit beside the counts they summarise, and specialty labels need standardising. The data also span the transition to Encompass, so a continuous date axis can suggest continuity that the underlying reporting does not necessarily support.
+
+A successful import would not resolve those issues. Nor would a successful `melt()`. Before building the visuals, I needed to define the row structure, preserve the source-system distinction and make the analysis windows visible in the exported data.
+
+The result is a Python preparation pipeline with a separate Power BI consumption layer. The pipeline owns the repeatable cleaning and mapping rules; the dashboard can then focus on measures, filters and presentation.
+
+## Sources and what they measure {#sources}
+
+The source is the Northern Ireland Department of Health's [hospital waiting times statistics](https://www.health-ni.gov.uk/topics/hospital-waiting-times-statistics). This project uses three quarterly workbook families:
+
+| Domain | Subject | Source |
+|---|---|---|
+| Outpatients | Waiting for a first appointment at consultant-led outpatient services and ICATS | [Outpatient publications](https://www.health-ni.gov.uk/articles/outpatient-waiting-times) |
+| Inpatients and day cases | Waiting for ordinary or day-case admission | [Inpatient publications](https://www.health-ni.gov.uk/articles/inpatient-waiting-times) |
+| Diagnostics | Waiting for diagnostic services | [Diagnostic publications](https://www.health-ni.gov.uk/articles/diagnostic-waiting-times) |
+
+The diagnostic reporting-turnaround workbook is a separate input family and is **not read by this pipeline**. Cancer and emergency-care waiting times are also outside this project's scope.
+
+These are aggregate waiting-list statistics. There are no patient identifiers in the exported model. Adding counts across care domains cannot establish the number of distinct people waiting, and adding successive quarterly snapshots counts repeated observations of lists over time.
+
+The [project repository](https://github.com/diggydigsdata/msc-waiting-lists) holds the preparation workflow. The downloaded bundle contains a copy of the script so readers can inspect the rules associated with this snapshot. It does not include the original Excel files or the separately maintained Power BI report.
+
+## What one row means {#grain}
+
+There is no single row definition for the whole model. A wait-band count, a published summary and an estimated percentile answer different questions.
+
+| Table | What a row represents |
+|---|---|
+| `fact_wait_bands` | A grouped waiting-time band for a quarter, reporting trust, care domain and source system, with the applicable specialty or diagnostic-service attributes |
+| `fact_summary_by_date` | A quarter, trust and domain summary, carrying published measures and/or interpolated measures |
+| `fact_summary_by_specialty` | A quarter, trust, domain and raw specialty summary, with a simplified specialty ID |
+| `fact_summary_by_specialty_targets` | A project severity category within a quarter, trust, domain and simplified specialty |
+| `fact_summary_by_specialty_targets_raw` | The corresponding breakdown retaining raw specialty and source system |
+| `fact_summary_by_diagnostic` | Diagnostic-service and category measures for a quarter, trust, domain and source system |
+| `fact_interpolated_quantiles_unified` | Estimated median and 95th-percentile waits for a quarter, reporting trust, domain and source system |
+
+The detailed fact also retains `category`, `management` and `programme_of_care` where applicable. A missing specialty ID on a diagnostic row is not automatically an error: diagnostic service is represented by a different field.
+
+Counts may be added within a clearly defined population at one quarter, subject to the source coverage. Medians and percentiles cannot be added or averaged to obtain an overall waiting time. The same population also appears in several fact tables, so stacking their measures would double-count it.
+
+## How the pipeline fits together {#pipeline}
+
+```{mermaid}
+%%| eval: true
+%%| echo: false
+%%| fig-alt: "Department of Health workbooks feed cleaning, band reshaping, source and period flags, QA exports and a Power BI reporting model."
+flowchart TD
+    A[Department of Health Excel workbooks] --> B[Clean labels, dates and count columns]
+    B --> C[Remove redundant totals and cumulative counts]
+    C --> D[Melt and group waiting-time bands]
+    B --> E[Prepare published summaries and estimate quantiles]
+    D --> F[Map reporting trusts and specialties]
+    F --> G[Retain source systems and flag analysis windows]
+    E --> H[Export facts and dimensions]
+    G --> H
+    G --> I[Export QA evidence]
+    H --> J[Power BI model and dashboard]
+```
+
+The script writes intermediate cleaned, melted and collapsed tables as well as the final reporting model. Keeping those stages makes it possible to inspect where a label or count changed without trying to reverse-engineer a dashboard visual.
+
+### Remove overlapping counts before reshaping
+
+Some source columns are cumulative measures or totals rather than mutually exclusive bands. For example, a total waiting count already includes the people represented in individual bands. Reshaping both into one count column and then summing would count the same observations more than once.
+
+`REDUNDANT_BY_TABLE` declares the columns to remove for each source table. The pipeline checks their presence and exports `redundant_verification.csv`, then drops the applicable columns before melting. An unexpected or missing source column should prompt a review of the workbook schema.
+
+### Standardise labels while preserving useful detail
+
+The cleaning functions normalise column names, quarter-ending dates, trust labels and specialty labels. Waiting-time columns use explicit mappings because spellings, spacing and intervals vary across the workbook families.
+
+The model retains raw specialty labels in relevant summary tables alongside simplified specialty IDs. That supports broad dashboard comparisons without pretending the original classifications were identical.
+
+Trust mapping follows the same principle. Explicit labels such as `Dpc (Belfast)` are assigned to their named parent trust. A bare `Dpc` becomes `Dpc_Unassigned`; the script does not guess its trust. `dim_trust` also includes an `All` aggregate used by summaries. That aggregate must not be added to its component trusts.
+
+### Melt the wait bands, then group them
+
+The pipeline selects the normalised `w_` columns and reshapes them into a band label and `unseen_patients` count. `source_system` remains part of the identifiers, so pre-Encompass and Encompass records do not lose their identity during reshaping.
+
+The grouped diagnostic bands are `0-6`, `6-13`, `13-26`, `26-52`, `52-78` and `78+`. Inpatient/day-case and outpatient bands retain more detail above 52 weeks, ending in `104+`. A domain-specific band key and sort order prevent labels from sorting alphabetically or joining to the wrong domain.
+
+::: {.callout-important title="A shared label does not guarantee identical boundaries"}
+The outpatient source uses intervals including 9–12 and 12–15 weeks. The current mapping assigns these to reporting groups labelled `6-13` and `13-26`. The 12–15 interval crosses the nominal 13-week boundary, so the grouped counts are an approximation; the script does not split that interval between groups.
+
+The interpolated outpatient quantiles use the original normalised intervals, rather than those broader reporting labels. Exact threshold comparisons need the source intervals and a reviewed allocation rule.
+:::
+
+## Keep the system change in the data {#comparability}
+
+The pipeline defines three analysis windows and an additional `out_of_scope` category:
+
+| Flag | Quarter-ending dates | Intended use |
+|---|---|---|
+| `pre_benchmark_window` | 30 September 2018–30 September 2023, with pre-Encompass source | Historical context |
+| `transition_caveat` | 31 December 2023–30 June 2025 | Observational transition-period reporting |
+| `encompass_comparable` | From 30 September 2025, with Encompass source | Comparisons within the selected Encompass period |
+| `out_of_scope` | Other date/source combinations | Outside the defined analysis windows |
+
+These are **project analysis rules**. The name `encompass_comparable` is not a certification that every service is complete or that the new series can be joined directly to the historical one.
+
+`fact_wait_bands` carries a `comparability_window_id`. Some other facts retain source-system IDs without that window ID; the published-summary facts do not all retain source system. Apply the appropriate date and source rules for each fact rather than assuming one filter reaches every table.
+
+The model export has a minimum quarter-ending date of 30 September 2018. Wider intermediate exports can contain earlier records. The date dimension's `is_encompass_snapshot` field marks **30 September 2025 specifically**; it is not the flag for every subsequent Encompass quarter.
+
+## Estimate waiting times without inventing precision {#quantiles}
+
+Counts by waiting-time band provide a distribution, rather than each individual's exact wait. To estimate a median or 95th percentile, the pipeline finds the band containing the required cumulative count and interpolates within it, assuming a uniform distribution across that closed interval.
+
+For a closed band with lower bound $L$, upper bound $U$, count $f$, total count $N$ and cumulative count $C$ below it, the estimated quantile is:
+
+$$
+\widehat{Q}_q = L + \frac{qN-C}{f}(U-L).
+$$
+
+The band counts are aggregated to the required reporting level **before** estimating the quantile. Averaging specialty medians would answer a different question and would give small and large specialties inappropriate weight.
+
+Open-ended bands need special care. If the percentile falls in `104+`, the implementation returns 104; for a diagnostic `78+` band it returns 78. Those values are lower bounds, not exact waits. A dashboard tooltip should make that interpretation clear.
+
+Published `median_weeks` and `p95_weeks` fields remain distinct from `interp_median_weeks` and `interp_p95_weeks`. Diagnostic-specific estimates use `diag_median_weeks` and `diag_p95_weeks`. Diagnostic estimates are suppressed during the transition window; inpatient and outpatient estimates can still be present and require the same period caveat.
+
+## Give the dashboard a deliberate model {#power-bi}
+
+The eight dimensions cover dates, trusts, care domains, specialties, wait bands, project severity categories, source systems and comparability windows. Import the matching IDs together with the chosen facts; an ID has meaning within this snapshot, rather than being a permanent external code.
+
+Use one-to-many relationships from the dimensions to the facts where the relevant key exists. Shared dimensions provide filters across facts without joining fact tables directly to one another. The exported quarter dates can support quarter-level reporting; a separate continuous calendar is needed if the report requires daily date logic.
+
+Some measures need more than a relationship. `target_share_within_specialty` is a precomputed fraction for its row's population; averaging it across trusts does not produce a correctly weighted overall share. `specialty_total_unseen` repeats across severity categories, so summing that denominator across categories also overcounts it.
+
+### Explain the severity labels
+
+The script calls its three reporting categories `under_target`, `target_breached` and `red_alert`:
+
+| Category | Diagnostic groups | Inpatient/day-case and outpatient groups |
+|---|---|---|
+| `under_target` | Through `13-26` | Through `26-52` |
+| `target_breached` | `26-52` | `52-65` through `91-104` |
+| `red_alert` | `52-78` and `78+` | `104+` |
+
+These project-defined groupings use the 2021 Elective Care Framework's maximum-wait ambitions of 26 weeks for diagnostics and 52 weeks for outpatient and inpatient/day-case care, with a red category above twice those limits. They do not implement the additional short-wait percentage targets in the quarterly releases or represent clinical urgency. The [project page's interpretation guidance](/posts/waiting-lists-dashboard/#user-guidance) explains the reporting caveats and traffic-light thresholds.
+
+## Load a quarter without mixing analysis windows {#quick-start}
+
+Extract the model bundle and run this example from its root. It joins the dimensions needed to inspect one quarter of Encompass wait-band counts. The date is explicit so that a future download does not silently change the population.
+
+```python
+from pathlib import Path
+import pandas as pd
+
+root = Path("model")
+fact = pd.read_csv(root / "fact_wait_bands.csv")
+dates = pd.read_csv(root / "dim_date.csv", parse_dates=["quarter_ending"])
+trusts = pd.read_csv(root / "dim_trust.csv")
+domains = pd.read_csv(root / "dim_domain.csv")
+windows = pd.read_csv(root / "dim_comparability_window.csv")
+
+data = (
+    fact.merge(dates, on="date_id", validate="many_to_one")
+        .merge(trusts, on="trust_id", validate="many_to_one")
+        .merge(domains, on="domain_id", validate="many_to_one")
+        .merge(windows, on="comparability_window_id", validate="many_to_one")
+)
+
+selected = data.loc[
+    data["quarter_ending"].eq(pd.Timestamp("2025-12-31"))
+    & data["comparability_flag"].eq("encompass_comparable")
+    & data["hsc_trust_reporting"].isin(
+        ["Belfast", "Northern", "South Eastern", "Southern", "Western"]
+    )
+]
+
+counts = selected.groupby(
+    ["domain", "hsc_trust_reporting"], as_index=False
+)["unseen_patients"].sum()
+print(counts)
+```
+
+This describes the selected list counts. It does not establish equal service coverage across trusts, and it excludes `Dpc_Unassigned`. Review the QA exports and source notes before interpreting differences.
+
+## Reproduce the preparation {#reproduce}
+
+The bundle lets readers inspect the saved model without rebuilding it. A fresh build additionally needs the original Department of Health workbooks. Keep them in `datasets/`, beside `scripts/`, preserving the expected filenames and sheet order.
+
+```text
+waiting_lists/
+  datasets/           # Original Excel inputs
+  scripts/
+    pipeline.py
+  outputs/
+    waiting_lists_pipeline/
+```
+
+The input patterns are `hs-niwts-tables-diagnostic-waiting-times-*.xlsx`, `hs-niwts-tables-inpatient-and-day-case-waiting-*.xlsx` and `hs-niwts-tables-outpatients-*.xlsx`. The script reads zero-based sheets 1 and 2 for diagnostics and 1–4 for the other two domains.
+
+The current selection rule chooses the **most recently modified matching file**, rather than parsing the quarter from its filename. Use only the intended workbook for each domain when a controlled rerun matters. The pipeline reads local files; it does not download releases.
+
+With [uv](https://docs.astral.sh/uv/) installed, the project uses this PowerShell workflow from the project root:
+
+```powershell
+uv venv --python 3.13
+uv pip install --python .venv/Scripts/python.exe numpy pandas openpyxl pyarrow
+cd scripts
+../.venv/Scripts/python.exe pipeline.py
+cd ..
+```
+
+Run from `scripts/`: the current paths are relative to the working directory. Existing exports with matching names are overwritten. Dependencies are not locked to exact versions, and the bundle does not establish which of the locally available workbooks produced the saved exports.
+
+CSV exports form the downloadable model here. The pipeline also attempts Parquet exports. Optional trust-boundary conversion requires a suitable GeoJSON input plus `geopandas` and `topojson`; it can be skipped without preventing the table exports. Review console warnings before a Power BI refresh.
+
+## Quality evidence and current limits {#limitations}
+
+The bundle includes three QA files:
+
+| File | What it helps review | What it does not establish |
+|---|---|---|
+| `decision_log.csv` | Recorded cleaning decisions, rules and available row-count evidence | A complete record of every transformation or exact input-file provenance |
+| `redundant_verification.csv` | Whether expected redundant columns were present | Independent reconciliation of every exported total |
+| `transition_completeness_flags.csv` | Required grouped bands represented within each standard trust-quarter and source | Complete specialty/service coverage or equivalence across systems |
+
+Despite its name, the completeness file covers available quarters beyond the transition period. It checks band presence and missing counts after transformation.
+
+There is an important limit to that check: the current melt function converts missing or nonnumeric band counts to zero, and the quantile functions also use zero for missing numeric inputs. A later absence-of-null check therefore cannot distinguish a genuine reported zero from an earlier blank or unparseable value. Source-level missingness needs a separate audit before this model can claim to preserve that distinction.
+
+Other boundaries also affect interpretation:
+
+- Outpatient grouped labels approximate some original interval boundaries.
+- Simplified specialties and bundled DPC trust labels reflect explicit reporting choices.
+- Some summary facts combine information without retaining a source-system key; prefer the source-aware facts when separating systems matters.
+- Open-ended-band quantiles are lower bounds, and closed-band estimates assume a uniform distribution.
+- Surrogate IDs may change when the model is rebuilt; refresh facts and dimensions together.
+- The manifest verifies the files in this package, not the correctness of the source statistics or a byte-for-byte reproducible rebuild.
+
+The preparation makes these decisions available to the dashboard reader. The [Waiting Lists project page](/posts/waiting-lists-dashboard/) brings the interactive report together with the findings and guidance on interpreting its comparisons.
+
+## Attribution and reuse
+
+Credit the Northern Ireland Department of Health for the source statistics and retain the relevant publication notes when reusing them. This article's licence covers the write-up; it does not replace the source data's reuse terms. The package does not assign a separate software licence to the preparation script.
+
+For the implementation, see the [project repository](https://github.com/diggydigsdata/msc-waiting-lists) or the [saved script](/assets/scripts/waiting_lists/pipeline.py). The [bundle notes](/assets/files/datasets/waiting_lists/README.md){data-noresolveinput="true" download="waiting_lists_README.md"} describe the downloadable snapshot and its files.

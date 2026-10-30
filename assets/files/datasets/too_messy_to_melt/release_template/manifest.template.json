@@ -1,0 +1,75 @@
+{
+  "template_only": true,
+  "dataset": {
+    "title": "<dataset title>",
+    "version": "<release version>",
+    "status": "<development, beta, stable or deprecated>",
+    "published_at": null,
+    "publisher": "<name>",
+    "contact_url": "<contact or issue-tracker URL>",
+    "release_url": "<immutable release URL>",
+    "archive_url": "<immutable archive URL>",
+    "doi": null,
+    "derived_data_license": "<confirmed identifier and LICENSING.md reference>"
+  },
+  "reproduction": {
+    "repository_url": "https://github.com/diggydigsdata/diggydigsdata.github.io",
+    "code_commit": "<full commit SHA>",
+    "python_version": "<exact version>",
+    "lockfile": "<path to included environment lock>",
+    "build_started_at": null,
+    "build_completed_at": null,
+    "commands": ["<exact silver build command>", "<exact gold build command>", "<test command>"]
+  },
+  "coverage": {
+    "event_cohort_start": "<YYYY-YY>",
+    "event_cohort_end": "<YYYY-YY>",
+    "observed_attendance_start": "<YYYY-YY>",
+    "observed_attendance_end": "<YYYY-YY>",
+    "retained_placeholder_seasons": [],
+    "row_grain": "club x season x relegation-event window",
+    "primary_key": ["Observation_ID"],
+    "composite_key": ["Relegation_Event_ID", "Year_vs_Relegation"],
+    "relative_years": [-1, 0, 1, 2],
+    "event_count": null
+  },
+  "files": [
+    {"path": "data/silver_relegation_attendance.csv", "format": "csv", "encoding": "UTF-8", "rows": null, "columns": null, "bytes": null, "sha256": null},
+    {"path": "data/silver_relegation_attendance.parquet", "format": "parquet", "rows": null, "columns": null, "bytes": null, "sha256": null},
+    {"path": "data/gold_relegation_attendance.csv", "format": "csv", "encoding": "UTF-8", "rows": null, "columns": null, "bytes": null, "sha256": null},
+    {"path": "data/gold_relegation_attendance.parquet", "format": "parquet", "rows": null, "columns": null, "bytes": null, "sha256": null},
+    {"path": "schema/data_dictionary.csv", "format": "csv", "encoding": "UTF-8", "rows": null, "columns": null, "bytes": null, "sha256": null}
+  ],
+  "sources": [
+    {"name": "Attendance workbook", "path": "<frozen input path or external inventory>", "source_urls": [], "retrieved_at": null, "sha256": null, "license": "<applicable terms>", "modifications": []},
+    {"name": "Fjelstul English Football Database", "version": "<verified source version>", "source_url": "https://github.com/jfjelstul/englishfootball", "path": "<frozen standings path>", "retrieved_at": null, "sha256": null, "license": "CC-BY-SA-4.0", "modifications": []},
+    {"name": "Maintained standings patch", "path": "<frozen input path>", "source_urls": [], "retrieved_at": null, "sha256": null, "license": "<applicable terms>", "modifications": []},
+    {"name": "Stadium dimension", "path": "<frozen input path>", "url_inventory": "<source inventory path>", "retrieved_at": null, "sha256": null, "license": "<applicable terms>", "modifications": []},
+    {"name": "Stadium and capacity lookup", "path": "lookups/stadium_capacity_lookup_template.csv", "source_inventory": "<supporting historical references>", "sha256": null, "license": "<applicable terms>", "modifications": []},
+    {"name": "Club-city lookup", "path": "lookups/club_city_lookup.csv", "source_inventory": "<supporting references>", "sha256": null, "license": "<applicable terms>", "modifications": []}
+  ],
+  "analysis_policy": {
+    "default_baseline": "Y0 attendance",
+    "covid_substitution_rule": "<rule implemented at the recorded code commit>",
+    "outcome_group_definition": "event Y+1 outcome repeated over all event rows",
+    "structural_anomaly_events": [],
+    "default_filters": [],
+    "csv_null_representation": "empty field",
+    "percentage_fraction_field": "Pct_Change_vs_Baseline",
+    "percentage_number_field": "Pct_Change_vs_Baseline_Display",
+    "availability_reason_fields_actually_exported": []
+  },
+  "quality": {
+    "report_path": "DATA_QUALITY.md",
+    "checks_completed_at": null,
+    "row_key_check": "<result>",
+    "panel_shape_check": "<result>",
+    "cross_event_attendance_consistency": "<result and affected keys>",
+    "csv_parquet_logical_agreement": "<result>",
+    "known_issues": []
+  },
+  "citation_file": "CITATION.cff",
+  "changelog_file": "CHANGELOG.md",
+  "licensing_file": "LICENSING.md",
+  "checksum_inventory": "checksums.sha256"
+}

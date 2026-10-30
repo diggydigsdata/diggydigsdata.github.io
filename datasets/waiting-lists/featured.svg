@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Worth the Wait?</title>
+  <desc id="desc">Quarterly Excel workbooks become a waiting-list reporting model. A break in the timeline marks the Encompass transition.</desc>
+  <rect width="1200" height="630" fill="#152b3b"/>
+  <rect x="64" y="62" width="72" height="8" rx="4" fill="#a7d5e8"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="64" y="125" fill="#a7d5e8" font-size="22" letter-spacing="3">DIGGY DIGS DATA / DATA ENGINEERING</text>
+    <text x="64" y="215" fill="#fffffc" font-size="72" font-weight="700">Worth the Wait?</text>
+    <text x="64" y="265" fill="#d2dde4" font-size="28">Building a Northern Ireland waiting lists dataset</text>
+    <rect x="64" y="318" width="300" height="130" rx="12" fill="#233f51" stroke="#668494"/>
+    <text x="88" y="359" fill="#a7d5e8" font-size="19">SOURCE</text>
+    <text x="88" y="400" fill="#fffffc" font-size="28">Quarterly workbooks</text>
+    <path d="M386 383h64m-15-12 15 12-15 12" fill="none" stroke="#a7d5e8" stroke-width="4"/>
+    <rect x="474" y="318" width="300" height="130" rx="12" fill="#233f51" stroke="#668494"/>
+    <text x="498" y="359" fill="#a7d5e8" font-size="19">PYTHON</text>
+    <text x="498" y="400" fill="#fffffc" font-size="28">Facts + dimensions</text>
+    <path d="M796 383h64m-15-12 15 12-15 12" fill="none" stroke="#a7d5e8" stroke-width="4"/>
+    <rect x="884" y="318" width="252" height="130" rx="12" fill="#a7d5e8"/>
+    <text x="908" y="359" fill="#152b3b" font-size="19">POWER BI</text>
+    <text x="908" y="400" fill="#152b3b" font-size="28">Reporting model</text>
+    <path d="M64 514h350m388 0h334" stroke="#668494" stroke-width="3"/>
+    <circle cx="64" cy="514" r="6" fill="#a7d5e8"/>
+    <circle cx="1136" cy="514" r="6" fill="#a7d5e8"/>
+    <text x="448" y="521" fill="#a7d5e8" font-size="20" letter-spacing="2">ENCOMPASS TRANSITION</text>
+    <text x="64" y="567" fill="#d2dde4" font-size="20">Preserve the system change. Make the comparisons explicit.</text>
+  </g>
+</svg>

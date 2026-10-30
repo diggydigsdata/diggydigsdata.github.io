@@ -1,7 +1,7 @@
 ﻿---
 title: "Grade Adjusted Pace (GAP)"
 date: "2025-11-17"
-description: "Grade Adjusted Pace estimates how fast you would have run on a flat route even if your run was on varied grades."
+description: "An independent technical-writing sample explaining Grade Adjusted Pace with illustrative Python charts, worked examples and guidance for runners."
 categories: [Running, Strava, Technical Writing, Python]
 image: "featured.png"
 image-alt: "Graph of pace credits versus grade."
