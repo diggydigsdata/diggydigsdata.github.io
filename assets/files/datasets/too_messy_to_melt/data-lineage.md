@@ -35,6 +35,8 @@ flowchart TD
 
 The release runner executes the silver and gold stages against its frozen input and code copies. Stadium acquisition is a separate operation. A saved stadium dimension is an input to gold. Article computation uses a website snapshot whose exact file hashes are recorded separately from the local pipeline files. Power BI rebinding and service publication are pending.
 
+[Relational schema and stage inventories](relational-schema.md) provide keys, cardinalities, types and nullability for the tables below.
+
 ## Maintained inputs and joins
 
 | Input or rule | Grain or key | Consumer | Decision or validation |
