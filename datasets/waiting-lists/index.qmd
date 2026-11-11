@@ -43,7 +43,7 @@ The work follows the same principle as [Too Messy to Melt](/datasets/too-messy-t
 ::: {.callout-warning title="A saved project snapshot"}
 These exports were inspected and packaged on **29 October 2026**. The model date dimension covers **30 quarters, from 30 September 2018 to 31 December 2025**; that does not establish complete coverage for every trust or service. This is a saved project snapshot, rather than a feed of the latest official statistics.
 
-The files are copies of existing pipeline outputs. Packaging them does not constitute a fresh pipeline run or an independent reconciliation against the original workbooks. The [limitations](#limitations) include missing-value handling and approximate outpatient band boundaries.
+The files are copies of existing pipeline outputs. Packaging them does not constitute a fresh pipeline run or an independent reconciliation against the original workbooks. The downloadable script was corrected on **2 November 2026**; the saved model and QA tables have not been regenerated. The [limitations](#limitations) include missing-value handling and approximate outpatient band boundaries.
 :::
 
 This page documents the data preparation and reporting model. Explore the interactive report, main findings and supporting resources on the [Waiting Lists project page](/posts/waiting-lists-dashboard/).
@@ -273,7 +273,9 @@ The bundle includes three QA files:
 
 Despite its name, the completeness file covers available quarters beyond the transition period. It checks band presence and missing counts after transformation.
 
-There is an important limit to that check: the current melt function converts missing or nonnumeric band counts to zero, and the quantile functions also use zero for missing numeric inputs. A later absence-of-null check therefore cannot distinguish a genuine reported zero from an earlier blank or unparseable value. Source-level missingness needs a separate audit before this model can claim to preserve that distinction.
+The saved snapshot was generated with an earlier script that converted missing or nonnumeric counts to zero. Its completeness flags cannot distinguish a reported zero from an earlier blank or unparseable value.
+
+The script corrected on **2 November 2026** preserves unknown counts through cleaning, reshaping and aggregation. A missing contributor keeps the grouped count unknown, produces an incomplete QA flag, and prevents totals, quantiles and shares from being calculated from partial counts. Reported zeros remain valid observations. Applying those rules to the saved model requires a rebuild from the original workbooks; the existing snapshot has not been refreshed.
 
 Other boundaries also affect interpretation:
 

@@ -63,6 +63,12 @@ MAX_NULL_RATE = {
 }
 
 
+# Missing optional metadata remains advisory; invalid tables cannot replace saved data.
+REJECTED_TABLE_ISSUES = {
+    "EMPTY_RESULT", "ROWCOUNT_OUT_OF_RANGE", "DUPLICATE_TEAMS", "CAPACITY_OUTLIERS"
+}
+
+
 # -----------------------------
 # BASIC HELPERS
 # -----------------------------
@@ -504,7 +510,7 @@ def clear_saved_checkpoint(keys: set[tuple[str, int]]) -> None:
 def build_done_keys(existing_df: pd.DataFrame) -> set[tuple[str, int]]:
     """
     Mark (Season, Tier) as 'done' if the output already contains a plausible table
-    for that season-tier (based on expected rowcount bounds).
+    for that season-tier (based on blocking validation checks).
     This allows missing Stadium/Capacity cells and supports later imputation.
     """
     if existing_df.empty:
@@ -525,8 +531,8 @@ def build_done_keys(existing_df: pd.DataFrame) -> set[tuple[str, int]]:
             continue
         tier = int(tier)
 
-        lo, hi = EXPECTED_ROWS_BY_TIER.get(tier, (14, 30))
-        if lo <= len(g) <= hi:
+        issues = validate_season_tier(g, season, tier, "")
+        if not any(issue["IssueType"] in REJECTED_TABLE_ISSUES for issue in issues):
             done.add((season, tier))
 
     return done
@@ -643,6 +649,8 @@ def scrape_pyramid_dim(
         checkpoint = load_saved_data(CHECKPOINT_PATH)
         pending = checkpoint.loc[season_tier_mask(checkpoint, selected_keys)].copy()
         done_keys_checkpoint = build_done_keys(pending)
+        # Older runs may have checkpointed a table that failed validation.
+        pending = pending.loc[season_tier_mask(pending, done_keys_checkpoint)].copy()
         print(
             f"Loaded checkpoint: {len(pending):,} rows in requested range; {len(done_keys_checkpoint):,} season-tier keys done (checkpoint)."
         )
@@ -735,7 +743,15 @@ def scrape_pyramid_dim(
                         merge_season_tiers(existing_output, pending), stadia
                     )
 
-                    append_issues(validate_season_tier(stadia, season, tier, url))
+                    issues = validate_season_tier(stadia, season, tier, url)
+                    append_issues(issues)
+                    rejected = [issue for issue in issues
+                                if issue["IssueType"] in REJECTED_TABLE_ISSUES]
+                    if rejected:
+                        last_err = "Rejected table: " + "; ".join(
+                            issue["Details"] for issue in rejected
+                        )
+                        continue
 
                     pending = merge_season_tiers(pending, stadia)
                     success = True

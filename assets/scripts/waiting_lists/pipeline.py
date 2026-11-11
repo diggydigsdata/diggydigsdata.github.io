@@ -968,7 +968,10 @@ def clean_dupes_and_nans(df: pd.DataFrame, df_name: str) -> pd.DataFrame:
     """
     out = df.copy()
     out = out.dropna(how="all", axis=0)
-    out = out.dropna(how="all", axis=1)
+    # Preserve the source schema: an entirely blank count column is unknown,
+    # not an interval absent from this workbook layout.
+    empty_columns = out.columns[out.isna().all()]
+    out = out.drop(columns=[c for c in empty_columns if not c.startswith("w_")])
     before_dupes = int(out.duplicated().sum())
     out = out.drop_duplicates()
     after_dupes = int(out.duplicated().sum())
@@ -982,7 +985,7 @@ def clean_dupes_and_nans(df: pd.DataFrame, df_name: str) -> pd.DataFrame:
     return out
 
 
-def normalise_xray_spellings(s: pd.Series[str]) -> pd.Series[str]:
+def normalise_xray_spellings(s: pd.Series) -> pd.Series:
     """
     Replace legacy spellings of "X-Rays" and "X-Ray" in a pandas Series with the standardised spellings.
 
@@ -1155,6 +1158,23 @@ def cast_count_cols(df: pd.DataFrame) -> pd.DataFrame:
             out[c] = pd.to_numeric(out[c], errors="coerce").astype("Int64")
 
     return out
+
+
+def sum_complete_counts(counts: pd.Series):
+    """A total is unknown if any contributing count is unknown."""
+    return counts.sum(skipna=False)
+
+
+def concat_wait_band_tables(frames: list[pd.DataFrame]) -> pd.DataFrame:
+    """Align alternative source intervals without filling blanks in source columns."""
+    count_cols = {column for frame in frames for column in get_wait_band_cols(frame)}
+    aligned = []
+    for frame in frames:
+        # An absent interval has no contribution from this source schema. A
+        # present-but-unknown count must remain NA throughout aggregation.
+        absent = count_cols - set(frame.columns)
+        aligned.append(frame.assign(**{column: 0 for column in sorted(absent)}))
+    return pd.concat(aligned, ignore_index=True, sort=False)
 
 
 def cast_dim_cols(df: pd.DataFrame) -> pd.DataFrame:
@@ -1362,7 +1382,7 @@ def add_interpolated_quantiles_from_band_specs(
     out = df.copy()
     bands = [(c, lo, hi) for c, lo, hi in band_specs if c in out.columns]
 
-    out[total_col] = pd.Series(0, index=out.index, dtype="Int64")
+    out[total_col] = pd.Series(pd.NA, index=out.index, dtype="Int64")
     out[median_col] = pd.Series(pd.NA, index=out.index, dtype="Float64")
     out[p95_col] = pd.Series(pd.NA, index=out.index, dtype="Float64")
 
@@ -1370,8 +1390,8 @@ def add_interpolated_quantiles_from_band_specs(
         return out
 
     cols = [c for c, _, _ in bands]
-    out[cols] = out[cols].apply(pd.to_numeric, errors="coerce").fillna(0)
-    out[total_col] = out[cols].sum(axis=1).astype("Int64")
+    out[cols] = out.reindex(columns=cols).apply(pd.to_numeric, errors="coerce").astype("Int64")
+    out[total_col] = out[cols].sum(axis=1, skipna=False).astype("Int64")
 
     transition_mask = pd.Series(False, index=out.index)
     if skip_transition_period and "quarter_ending" in out.columns:
@@ -1379,9 +1399,10 @@ def add_interpolated_quantiles_from_band_specs(
         transition_mask = quarter.between(TRANSITION_START, TRANSITION_END)
 
     def _band_quantile_value(row: pd.Series, q: float):
-        n = float(row[total_col])
-        if n <= 0:
+        n = row[total_col]
+        if pd.isna(n) or n <= 0:
             return pd.NA
+        n = float(n)
 
         threshold = q * n
         cum = 0.0
@@ -1413,15 +1434,11 @@ def add_diagnostic_interpolated_median(df: pd.DataFrame, df_name: str) -> pd.Dat
         return df
 
     out = df.copy()
-    bands = [(c, lo, hi) for c, lo, hi in DIAGNOSTIC_BAND_SPECS if c in out.columns]
-    if not bands:
-        out["diag_median_weeks"] = pd.Series(pd.NA, index=out.index, dtype="Float64")
-        out["diag_p95_weeks"] = pd.Series(pd.NA, index=out.index, dtype="Float64")
-        return out
+    bands = list(DIAGNOSTIC_BAND_SPECS)
 
     cols = [c for c, _, _ in bands]
-    out[cols] = out[cols].apply(pd.to_numeric, errors="coerce").fillna(0)
-    out["diag_total"] = out[cols].sum(axis=1).astype("Int64")
+    out[cols] = out.reindex(columns=cols).apply(pd.to_numeric, errors="coerce").astype("Int64")
+    out["diag_total"] = out[cols].sum(axis=1, skipna=False).astype("Int64")
     out["diag_median_weeks"] = pd.Series(pd.NA, index=out.index, dtype="Float64")
     out["diag_p95_weeks"] = pd.Series(pd.NA, index=out.index, dtype="Float64")
     transition_mask = pd.Series(False, index=out.index)
@@ -1430,9 +1447,10 @@ def add_diagnostic_interpolated_median(df: pd.DataFrame, df_name: str) -> pd.Dat
         transition_mask = quarter.between(TRANSITION_START, TRANSITION_END)
 
     def _band_quantile_value(row: pd.Series, q: float):
-        n = float(row["diag_total"])
-        if n <= 0:
+        n = row["diag_total"]
+        if pd.isna(n) or n <= 0:
             return pd.NA
+        n = float(n)
 
         threshold = q * n
         cum = 0.0
@@ -1488,7 +1506,7 @@ def build_diagnostic_quantiles_table(
 
     grouped = out.groupby(keys, as_index=False, observed=True, dropna=False)[
         band_cols
-    ].sum()
+    ].agg(sum_complete_counts)
     grouped = add_diagnostic_interpolated_median(grouped, "diagnostic_aggregated")
     grouped["quantile_grain"] = grain_label
     grouped["domain"] = "diagnostic"
@@ -1548,7 +1566,7 @@ def build_interpolated_summary_tables(
         if len(domain_frames) == 0:
             continue
 
-        domain_df = pd.concat(domain_frames, ignore_index=True, sort=False)
+        domain_df = concat_wait_band_tables(domain_frames)
         band_specs = get_band_specs_for_domain(domain)
         band_cols = [c for c, _, _ in band_specs if c in domain_df.columns]
         if len(band_cols) == 0:
@@ -1558,7 +1576,7 @@ def build_interpolated_summary_tables(
         date_group_cols = ["quarter_ending", "domain", "hsc_trust_reporting"]
         date_grouped = domain_df.groupby(
             date_group_cols, as_index=False, observed=True, dropna=False
-        )[band_cols].sum()
+        )[band_cols].agg(sum_complete_counts)
         date_grouped = add_interpolated_quantiles_from_band_specs(
             date_grouped,
             band_specs,
@@ -1590,7 +1608,7 @@ def build_interpolated_summary_tables(
         ]
         specialty_grouped = specialty_base.groupby(
             specialty_group_cols, as_index=False, observed=True, dropna=False
-        )[band_cols].sum()
+        )[band_cols].agg(sum_complete_counts)
         specialty_grouped = add_interpolated_quantiles_from_band_specs(
             specialty_grouped,
             band_specs,
@@ -1678,7 +1696,7 @@ def build_interpolated_quantiles_unified(
         if len(domain_frames) == 0:
             continue
 
-        domain_df = pd.concat(domain_frames, ignore_index=True, sort=False)
+        domain_df = concat_wait_band_tables(domain_frames)
         band_specs = get_band_specs_for_domain(domain)
         band_cols = [c for c, _, _ in band_specs if c in domain_df.columns]
         if len(band_cols) == 0:
@@ -1689,7 +1707,7 @@ def build_interpolated_quantiles_unified(
             as_index=False,
             observed=True,
             dropna=False,
-        )[band_cols].sum()
+        )[band_cols].agg(sum_complete_counts)
         grouped = add_interpolated_quantiles_from_band_specs(
             grouped,
             band_specs,
@@ -2107,23 +2125,17 @@ def build_summary_by_specialty_targets(reporting_stack: pd.DataFrame) -> pd.Data
     ]
     fact = out.groupby(group_cols, as_index=False, observed=True, dropna=False)[
         "unseen_patients"
-    ].sum()
+    ].agg(sum_complete_counts)
 
     denom_cols = [c for c in group_cols if c != TARGETS_COLUMN_NAME]
     fact["specialty_total_unseen"] = (
         fact.groupby(denom_cols, observed=True, dropna=False)["unseen_patients"]
-        .transform("sum")
+        .transform(sum_complete_counts)
         .astype("Int64")
     )
-    fact["target_share_within_specialty"] = pd.Series(
-        np.where(
-            fact["specialty_total_unseen"] > 0,
-            fact["unseen_patients"] / fact["specialty_total_unseen"],
-            np.nan,
-        ),
-        index=fact.index,
-        dtype="Float64",
-    )
+    fact["target_share_within_specialty"] = (
+        fact["unseen_patients"] / fact["specialty_total_unseen"]
+    ).where(fact["specialty_total_unseen"] > 0).astype("Float64")
     return fact[cols].copy()
 
 
@@ -2188,23 +2200,17 @@ def build_summary_by_specialty_targets_raw(df: pd.DataFrame) -> pd.DataFrame:
     ]
     fact = out.groupby(group_cols, as_index=False, observed=True, dropna=False)[
         "unseen_patients"
-    ].sum()
+    ].agg(sum_complete_counts)
 
     denom_cols = [c for c in group_cols if c != TARGETS_COLUMN_NAME]
     fact["specialty_total_unseen"] = (
         fact.groupby(denom_cols, observed=True, dropna=False)["unseen_patients"]
-        .transform("sum")
+        .transform(sum_complete_counts)
         .astype("Int64")
     )
-    fact["target_share_within_specialty"] = pd.Series(
-        np.where(
-            fact["specialty_total_unseen"] > 0,
-            fact["unseen_patients"] / fact["specialty_total_unseen"],
-            np.nan,
-        ),
-        index=fact.index,
-        dtype="Float64",
-    )
+    fact["target_share_within_specialty"] = (
+        fact["unseen_patients"] / fact["specialty_total_unseen"]
+    ).where(fact["specialty_total_unseen"] > 0).astype("Float64")
     return fact[cols].copy()
 
 
@@ -2526,9 +2532,7 @@ def melt_wait_bands_only(df: pd.DataFrame, id_cols: list[str]) -> pd.DataFrame:
     )
     long_df["wait_in_weeks"] = long_df["wait_in_weeks"].astype("string")
     long_df["unseen_patients"] = (
-        pd.to_numeric(long_df["unseen_patients"], errors="coerce")
-        .fillna(0)
-        .astype("Int64")
+        pd.to_numeric(long_df["unseen_patients"], errors="coerce").astype("Int64")
     )
     return long_df
 
@@ -2573,7 +2577,7 @@ def grouped_bands(df: pd.DataFrame, id_cols: list[str], df_name: str) -> pd.Data
         as_index=False,
         observed=True,
         dropna=False,
-    )["unseen_patients"].sum()
+    )["unseen_patients"].agg(sum_complete_counts)
 
     order = get_required_bands_for_table(df_name)
     if len(order) == 0:
@@ -3376,7 +3380,7 @@ def main():
 
     reporting_stack = reporting_stack_detail.groupby(
         bundle_keys, as_index=False, observed=True, dropna=False
-    )["unseen_patients"].sum()
+    )["unseen_patients"].agg(sum_complete_counts)
     reporting_stack = add_targets_column(reporting_stack)
     reporting_stack = add_wait_band_sort_column(reporting_stack)
     reporting_stack = add_wait_band_key(reporting_stack)

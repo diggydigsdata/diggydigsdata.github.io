@@ -169,6 +169,29 @@ class StadiumScraperTests(unittest.TestCase):
         self.assertEqual(set(result["Stadium"]), {"Different ground"})
         self.assertTrue(result["Capacity"].isna().all())
 
+    def test_invalid_refresh_preserves_saved_rows_and_tries_next_candidate(self):
+        saved_table(2025).to_csv(scraper.OUTPUT_PATH, index=False)
+        original = scraper.OUTPUT_PATH.read_bytes()
+        with patch.object(scraper, "fetch_html", side_effect=[page_html(count=14), page_html()]) as fetch:
+            result = scraper.scrape_pyramid_dim(2025, 2026, tiers=(1,), refresh=True, sleep_s=0)
+        self.assertEqual(fetch.call_count, 2)
+        self.assertEqual(len(result), 20)
+        self.assertEqual(set(result["Stadium"]), {"New ground"})
+        self.assertEqual(scraper.OUTPUT_PATH.read_bytes(), original)
+        self.assertEqual(len(pd.read_csv(scraper.CHECKPOINT_PATH)), 20)
+        self.assertIn("ROWCOUNT_OUT_OF_RANGE", pd.read_csv(scraper.ISSUES_PATH)["IssueType"].tolist())
+
+    def test_rejected_refresh_cannot_restore_invalid_old_checkpoint(self):
+        saved_table(2025).to_csv(scraper.OUTPUT_PATH, index=False)
+        saved_table(2025, count=14, stadium="Bad checkpoint").to_csv(scraper.CHECKPOINT_PATH, index=False)
+        original = pd.read_csv(scraper.OUTPUT_PATH)
+        with patch.object(scraper, "fetch_html", return_value=page_html(count=14)):
+            scraper.main(["--start-year", "2025", "--end-year", "2026", "--tiers", "1", "--refresh"])
+        result = pd.read_csv(scraper.OUTPUT_PATH)
+        self.assertEqual(len(result), 20)
+        pd.testing.assert_frame_equal(result[original.columns], original, check_dtype=False)
+        self.assertIn("SCRAPE_FAILED", pd.read_csv(scraper.ISSUES_PATH)["IssueType"].tolist())
+
     def test_new_season_preserves_historical_rows(self):
         historical = saved_table(1992, count=22)
         historical.to_csv(scraper.OUTPUT_PATH, index=False)

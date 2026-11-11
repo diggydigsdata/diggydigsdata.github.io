@@ -1,14 +1,20 @@
 ---
 listing:
   contents:
-    # Each project has one card in posts; supporting datasets are linked within it.
+    # List every published article, including companion dataset write-ups.
     - posts
+    - datasets/too-messy-to-melt/
+    - datasets/waiting-lists/
   sort: "date desc"
   type: grid
   categories: true
   fields: [image, date, title, description]
   sort-ui: false
-  filter-ui: false
+  filter-ui: true
 page-layout: full
 title-block-banner: false
 ---
+
+# Articles
+
+Browse all my analyses, dashboards, dataset builds and writing samples. Use the search box or category filters to find an article.

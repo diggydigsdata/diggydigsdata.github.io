@@ -2,6 +2,8 @@
 
 Packaged on 29 October 2026 for the Diggy Digs Data dataset write-up.
 
+The preparation script and package notes were updated on 2 November 2026 to fix startup and preserve unknown counts. Model and QA tables remain the 29 October snapshot and have not been regenerated.
+
 This package copies existing outputs from the waiting_lists project. It is not a fresh pipeline run, a live data feed, or an independently reconciled official-statistics release. The date dimension spans 30 quarters from 30 September 2018 to 31 December 2025. Coverage varies by domain, source system, trust and service.
 
 ## Files
@@ -28,7 +30,7 @@ Do not add quarterly snapshots to count distinct people, combine domain counts a
 - Transition window: 31 December 2023 to 30 June 2025, observational reporting.
 - Encompass window: from 30 September 2025, restricted to the Encompass source. This project flag does not certify equivalence with the historical series.
 - Outpatient source intervals do not align exactly with all grouped reporting labels. In particular, 12-15 weeks is mapped wholly to `13-26`.
-- Missing or nonnumeric wait-band counts are converted to zero during melting. Later completeness flags cannot recover original missingness or certify complete specialty/service coverage.
+- The saved tables were generated with an earlier script that converted missing or nonnumeric wait-band counts to zero. Their completeness flags cannot recover that missingness. The updated script preserves unknown counts through cleaning and aggregation, marks affected trust-quarters incomplete, and leaves estimates unknown when required counts are missing. Rebuild from the original workbooks to apply these fixes; completeness still does not certify full specialty/service coverage.
 - Estimated quantiles assume uniform distribution within closed source intervals. Values in open-ended top bands are returned as the lower bound. Diagnostic transition-period estimates are suppressed.
 - Published and interpolated measures remain separate. Project severity labels are not a complete definition of official waiting-time targets.
 - Some summary calculations combine records without retaining source system. Use source-aware facts where separating systems matters.

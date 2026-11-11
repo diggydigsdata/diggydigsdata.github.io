@@ -24,3 +24,8 @@ dependencies = [
     "statsmodels>=0.15.0",
     "thefuzz>=0.22.1",
 ]
+
+[project.optional-dependencies]
+dashboard = [
+    "streamlit>=1.51,<2",
+]

@@ -1,17 +1,12 @@
 ---
-title: "Downloadable datasets"
-listing:
-  contents:
-    - too-messy-to-melt/
-    - waiting-lists/
-  type: grid             # Options: 'default', 'grid', or 'table'
-  sort: "date desc"
-  categories: true       # Allows users to filter by 'Silver', 'Gold', etc.
-  sort-ui: true
-  filter-ui: true
-  fields: [title, author, date, image, description, categories]
+title: "Data behind the projects"
+search: false
 ---
 
-Welcome to my data repository. These datasets are provided with full data contracts, schema definitions, and DIY pipeline instructions.
+Dataset downloads and preparation write-ups are part of their corresponding projects. Start with a project to explore its analysis, dashboard, methods and data:
 
----
+- **[Northern Ireland Waiting Lists](/posts/waiting-lists-dashboard/):** the Power BI dashboard, waiting-list findings, data model and downloadable reporting tables.
+- **[Fair-Weather Fans? Relegation and Attendance](/posts/post-relegation-attendance/):** the football story, Python analysis, Power BI dashboard and *Too Messy to Melt* dataset-build write-up.
+
+[Browse all projects](/)
+                                  0

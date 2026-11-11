@@ -219,8 +219,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 4734,
-      "sha256": "04ba723589bec735681e2822090c60e25dbcdff7f7dfbbdcb4a8f2bcf2fbc1b6"
+      "bytes": 5234,
+      "sha256": "5418d1ee99a7a86f59191e7a9a688bd9d0946bb7a79bb836f44035c4909e0c66"
     },
     {
       "path": "data_dictionary.csv",
@@ -319,9 +319,11 @@
     },
     {
       "path": "scripts/pipeline.py",
-      "bytes": 142624,
-      "sha256": "cf6bfa1ecd4aa0308d4088591570649fc5fdb188b9ed80f8aee4a4111c6b4c06"
+      "bytes": 143418,
+      "sha256": "26eacb792fcb954324fc444533041938114a4be11969607931eeb24c80ccb8c7"
     }
   ],
-  "hash_scope": "All listed package members. Excludes manifest.json itself and the outer ZIP. scripts/pipeline.py is served separately under assets/scripts/waiting_lists on the website."
+  "hash_scope": "All listed package members. Excludes manifest.json itself and the outer ZIP. scripts/pipeline.py is served separately under assets/scripts/waiting_lists on the website.",
+  "pipeline_script_updated_on": "2026-11-02",
+  "pipeline_change_note": "Startup and missing-count handling corrected. Model and QA tables remain unchanged historical outputs; rebuild from the original workbooks to regenerate them."
 }
