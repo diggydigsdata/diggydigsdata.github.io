@@ -1,0 +1,8 @@
+| Competition | Before VAR | After VAR rollout | Change | Change over five seasons each side |
+|:--|--:|--:|--:|--:|
+| Premier League | 0.23 (20 seasons) | 0.28 (5 seasons) | +0.04 | +0.03 |
+| La Liga | 0.29 (19 seasons) | 0.34 (6 seasons) | +0.05 | +0.06 |
+| Bundesliga | 0.25 (18 seasons) | 0.31 (7 seasons) | +0.05 | +0.02 |
+| Serie A | 0.33 (18 seasons) | 0.36 (7 seasons) | +0.03 | +0.05 |
+| Ligue 1 | 0.24 (19 seasons) | 0.36 (6 seasons) | +0.12 | +0.07 |
+| Champions League | 0.23 (19 seasons) | 0.39 (5 seasons) | +0.16 | +0.05 |

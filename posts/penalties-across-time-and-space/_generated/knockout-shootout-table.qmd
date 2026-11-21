@@ -1,0 +1,11 @@
+| Competition | Editions | Tiebreak rule | Shootouts | Knockout games | Shootouts per game |
+|:--|:--|:--|--:|--:|--:|
+| FIFA World Cup | 1982–1994 | Full extra time before golden goal | 11 | 48 | 0.23 |
+| FIFA World Cup | 1998–2002 | Golden goal | 5 | 30 | 0.17 |
+| FIFA World Cup | 2006–2026 | Full extra time after golden goal | 23 | 106 | 0.22 |
+| UEFA EURO | 1976–1992 | Full extra time before golden goal | 3 | 13 | 0.23 |
+| UEFA EURO | 1996–2000 | Golden goal | 5 | 14 | 0.36 |
+| UEFA EURO | 2004 | Silver goal | 2 | 7 | 0.29 |
+| UEFA EURO | 2008–2024 | Full extra time after silver goal | 14 | 59 | 0.24 |
+| Copa América | 2015–2024 | Direct shootout after 90 minutes | 12 | 28 | 0.43 |
+| Copa América | 2015–2024 | Full extra time | 2 | 7 | 0.29 |

@@ -1,0 +1,17 @@
+| Period | League | Seasons | Penalties | Matches | Penalties per match |
+|:--|:--|--:|--:|--:|--:|
+| Latest five seasons | Premier League | 2021–22 to 2025–26 (5) | 484 | 1,900 | 0.25 |
+| All leagues with VAR | Premier League | 2019–20 to 2025–26 (7) | 701 | 2,660 | 0.26 |
+| Since this league introduced VAR | Premier League | 2019–20 to 2025–26 (7) | 701 | 2,660 | 0.26 |
+| Latest five seasons | La Liga | 2021–22 to 2025–26 (5) | 618 | 1,900 | 0.33 |
+| All leagues with VAR | La Liga | 2019–20 to 2025–26 (7) | 908 | 2,660 | 0.34 |
+| Since this league introduced VAR | La Liga | 2018–19 to 2025–26 (8) | 1,038 | 3,040 | 0.34 |
+| Latest five seasons | Bundesliga | 2021–22 to 2025–26 (5) | 486 | 1,530 | 0.32 |
+| All leagues with VAR | Bundesliga | 2019–20 to 2025–26 (7) | 670 | 2,142 | 0.31 |
+| Since this league introduced VAR | Bundesliga | 2017–18 to 2025–26 (9) | 854 | 2,754 | 0.31 |
+| Latest five seasons | Serie A | 2021–22 to 2025–26 (5) | 593 | 1,900 | 0.31 |
+| All leagues with VAR | Serie A | 2019–20 to 2025–26 (7) | 930 | 2,660 | 0.35 |
+| Since this league introduced VAR | Serie A | 2017–18 to 2025–26 (9) | 1,178 | 3,420 | 0.34 |
+| Latest five seasons | Ligue 1 | 2021–22 to 2025–26 (5) | 594 | 1,678 | 0.35 |
+| All leagues with VAR | Ligue 1 | 2019–20 to 2025–26 (7) | 844 | 2,337 | 0.36 |
+| Since this league introduced VAR | Ligue 1 | 2018–19 to 2025–26 (8) | 983 | 2,717 | 0.36 |

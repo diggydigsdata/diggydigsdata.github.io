@@ -1,0 +1,42 @@
+The model uses 150 competition-seasons and 48,130 matches, from 1999–00 through 2023–24. The joint league-effect test gives F(5, 24) = 19.82, p <0.01.
+
+| First competition / second competition | Rate ratio (95% CI) | Adjusted p |
+|:--|--:|--:|
+| Premier League / La Liga | 0.80 (0.73–0.88) | <0.01 |
+| Premier League / Bundesliga | 0.89 (0.80–1.00) | 0.45 |
+| Premier League / Serie A | 0.71 (0.65–0.78) | <0.01 |
+| Premier League / Ligue 1 | 0.89 (0.78–1.01) | 0.54 |
+| Premier League / Champions League | 0.91 (0.73–1.15) | 1.00 |
+| La Liga / Bundesliga | 1.11 (1.01–1.22) | 0.25 |
+| La Liga / Serie A | 0.88 (0.85–0.92) | <0.01 |
+| La Liga / Ligue 1 | 1.11 (0.97–1.26) | 0.76 |
+| La Liga / Champions League | 1.14 (0.90–1.43) | 1.00 |
+| Bundesliga / Serie A | 0.79 (0.72–0.88) | <0.01 |
+| Bundesliga / Ligue 1 | 1.00 (0.89–1.11) | 1.00 |
+| Bundesliga / Champions League | 1.02 (0.84–1.24) | 1.00 |
+| Serie A / Ligue 1 | 1.26 (1.08–1.46) | 0.05 |
+| Serie A / Champions League | 1.29 (1.01–1.64) | 0.37 |
+| Ligue 1 / Champions League | 1.03 (0.91–1.16) | 1.00 |
+
+5 of 15 comparisons have adjusted p < 0.05. The Pearson dispersion statistic is 2.34, above the Poisson benchmark of 1.00.
+
+| Competition | Lag-one residual correlation |
+|:--|--:|
+| Premier League | 0.39 |
+| La Liga | 0.02 |
+| Bundesliga | -0.14 |
+| Serie A | 0.10 |
+| Ligue 1 | 0.17 |
+| Champions League | 0.60 |
+
+#### Count-model sensitivity checks
+
+| Model or uncertainty check | Joint p | Significant pairs / all pairs |
+|:--|--:|--:|
+| Poisson, lag two | <0.01 | 5 / 15 |
+| Poisson, lag one | <0.01 | 5 / 15 |
+| Poisson, lag three | <0.01 | 4 / 15 |
+| Negative binomial, lag two | <0.01 | 5 / 15 |
+| Poisson excluding 2020–21, lag two | <0.01 | 5 / 15 |
+
+The negative-binomial overdispersion estimate is 0.01. Each sensitivity check applies Holm correction across its full set of league pairs.

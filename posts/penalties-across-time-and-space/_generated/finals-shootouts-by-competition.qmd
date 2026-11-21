@@ -1,0 +1,16 @@
+| Competition | Combined | Golden goal | Straight to shootout | Full extra time |
+|:--|--:|--:|--:|--:|
+| Men’s World Cup | 3 / 22 (13.64%) | 0 / 2 (0.00%) | — | 3 / 9 (33.33%) |
+| Men’s EURO | 2 / 17 (11.76%) | 0 / 2 (0.00%) | — | 2 / 10 (20.00%) |
+| Men’s Copa América | 4 / 14 (28.57%) | — | 2 / 7 (28.57%) | 2 / 6 (33.33%) |
+| Champions League | 8 / 34 (23.53%) | 1 / 6 (16.67%) | — | 6 / 26 (23.08%) |
+
+#### Other final tiebreak rules
+
+| Competition | Rule | Shootout finals / total (share) |
+|:--|:--|--:|
+| Men’s World Cup | Replay-era rules | 0 / 11 (0.00%) |
+| Men’s EURO | Silver goal | 0 / 1 (0.00%) |
+| Men’s EURO | Replay-era rules | 0 / 4 (0.00%) |
+| Men’s Copa América | Rule unverified | 0 / 1 (0.00%) |
+| Champions League | Silver goal | 1 / 2 (50.00%) |

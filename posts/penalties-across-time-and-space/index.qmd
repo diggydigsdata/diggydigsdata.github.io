@@ -1,0 +1,179 @@
+---
+title: "Penalties across time and space: Are they more common since VAR, are more tournaments ending in shootouts, and is the EPL more lenient than the rest of the Big Five?"
+author: Diggy
+date: '2026-11-17'
+description: "Penalty trends before and after VAR, finals decided by shootouts, and the Premier League’s lower penalty rate compared with the rest of the Big Five."
+categories: [Football, Analytics, Penalties, Plotly]
+bibliography: references.json
+citeproc: true
+link-citations: true
+---
+
+The 2018 World Cup had 28 penalties in regulation across 64 matches, the highest rate in the tournament’s history. Eight years later, there were just 21 across 104 matches. Put those three most recent World Cups next to the previous twenty and a century of penalty-taking looks more uneven than a steady rise.
+
+European club football shows a more sustained increase, with differences between leagues. Across the Big Five, the 2025–26 penalty rate was above the average for the seasons they share in the 1990s. England’s Premier League (EPL) also had the lowest penalty rate of the five over the latest five completed seasons.
+
+## A World Cup peak that faded
+
+{{< include _generated/international-chart.qmd >}}
+
+The chart starts with **regulation only**, including stoppage time. **Include extra time** adds penalties from the extra periods. The horizontal lines show match-weighted averages before and after VAR, and the dashed lines mark its introduction. Hover for counts or drag to zoom.
+
+The World Cup reached **0.44 penalties per match** in regulation in 2018, its first edition with VAR. That fell to **0.34** in 2022 and **0.20** in 2026, roughly where it stood in 2014. Earlier tournaments had spikes too. Argentina 1978 recorded **0.37 per match**, above Qatar 2022.
+
+The other tournaments add to the uneven picture. EURO 2024 had eleven regulation penalties in 51 matches, one fewer than 2016. Among the five Copa América editions covered, 2019 had the highest rate, with twelve penalties in 26 matches. The post-VAR averages cover three World Cups, two EUROs and three Copa Américas. [Tournament sources and decade totals](#international-coverage)
+
+## European club football has changed more
+
+Across the Big Five, the combined rate rose from **0.27 penalties per match** in 1999–2000 to **0.38** in 2020–21, then fell to **0.32** in 2025–26. All six competitions in the chart recorded their highest rates in either 2019–20 or 2020–21. Serie A reached 0.49 in 2019–20, and the Champions League reached 0.47 the following season.
+
+{{< include _generated/season-chart.qmd >}}
+
+**Full record** shows each competition’s available history. **Shared seasons** uses 1999–2000 through 2023–24 and updates the averages. The horizontal lines show match-weighted pre- and post-VAR rates, with shaded 95% confidence intervals. UCL season totals include extra-time penalties. The extra-time toggle applies to the international chart. See the appendix for [coverage and counting](#club-coverage) and [how the confidence intervals are calculated](#club-confidence-intervals).
+
+{{< include _generated/decade-table.qmd >}}
+
+Rates are penalties per match, with the number of matches in parentheses. The Premier League’s 1990s figures begin with its launch in 1992–93, and the UCL contributes only 1999–2000. The other four leagues cover the full decade. The 2020s run through 2025–26 for the Big Five and 2023–24 for the UCL.
+
+Four of the Big Five recorded a higher rate in the 2020s covered here than in the 1990s. Serie A went from **0.35 to 0.33**, having already had a relatively high rate in the earlier decade. The scale of the change varies considerably between leagues.
+
+### How much changed around VAR?
+
+All six club competitions had a higher average after VAR arrived over the shared comparison window. The immediate change looked different in England and Spain. La Liga went from 113 attempts in 2017–18 to 130 and then 149 in its first two VAR seasons. The Premier League went from 103 to 92 in 2019–20, then jumped to 125 the following season.
+
+Accounting for the existing trend still leaves uncertainty about how much of the change VAR explains. The clearest estimated jumps are in La Liga, Ligue 1 and the UCL, but their uncertainty intervals widen when influential seasons receive greater allowance. Omitting 2020–21 reverses the Premier League’s estimated jump. [Before-and-after rates and rollout models](#var-analysis)
+
+## Is the Premier League more lenient?
+
+Across **2021–22 through 2025–26**, the EPL recorded **0.25 penalties per match**, compared with **0.31 to 0.35** in the other four leagues. The gap persists across **2019–20 through 2025–26**, the seven completed seasons when all five leagues had VAR.
+
+{{< include _generated/modern-league-rates.qmd >}}
+
+Each rate pools all penalties and matches in that period. Match counts appear in parentheses. These are observed rates over the same seasons for every league. The appendix also shows each league’s average since its own VAR introduction, which spans seven to nine seasons. [Recent-period counts and coverage](#modern-league-analysis)
+
+The longer historical comparison also puts the Premier League below the other four after accounting for the number of matches and annual changes shared across leagues. Over **1992–93 through 2025–26**, eight of the ten league pairs differ statistically after allowing for multiple comparisons. All four comparisons involving the Premier League are among them. [Big Five model results and sensitivity checks](#big-five-results)
+
+Over that longer history, the largest difference involving England is with Serie A. The model estimates the Premier League’s rate at **0.68 times Serie A’s**, with a 95% interval of **0.62 to 0.76**. That amounts to roughly a third fewer penalties per match. Serie A has the highest estimated rate over this historical window. In the latest five seasons, Ligue 1 recorded the highest observed rate.
+
+Fewer penalties are consistent with a more lenient approach to incidents in the box. The rate also depends on how often teams enter the penalty area, commit fouls or handle the ball. Establishing a difference in referees’ thresholds would require comparable evidence about those incidents and decisions.
+
+Adding the UCL over the shorter common window gives a less clear comparison with European club football. Each of the UCL’s five individual comparisons remains uncertain after the correction for multiple comparisons. [UCL comparison results and checks](#six-competition-results) · [League comparison method](#league-comparison-method)
+
+## Shootouts depend on the rules
+
+Cup finals can be settled from the spot even when no penalty is awarded during play. Across the **87 finals** in this sample, **17 ended in a shootout**, or **19.54%**. That includes **3 of 22 World Cup finals**, **2 of 17 EURO finals**, **4 of 14 single-match Copa América finals** and **8 of 34 Champions League finals**.
+
+The combined share reached **33.33% in the 2000s**, when six of eighteen finals went to penalties. In the 2020s through 2026, the figure is three of thirteen, or **23.08%**.
+
+There is little sign of a sustained increase in the share of finals ending this way. Starting in 1993, when all four competitions appear in the sample, shootouts decided **9 of 32 finals in 1993–2009 (28.12%)** and **7 of 32 in 2010–2026 (21.88%)**. Those two windows are equally long. The mix of tournaments varies, including an annual Champions League final and less frequent international finals. [Finals by competition and rules](#finals-coverage) · [Finals by decade](#finals-by-decade)
+
+The path to a shootout matters too. Across the five recent Copa América editions, **12 of 28 knockout games** that could go straight to penalties after 90 minutes did so. Among games with full extra time available, the figure was **2 of 7**.
+
+Golden goal produced different patterns in the two European and world tournaments. Shootouts settled **5 of 30 World Cup knockout games** and **5 of 14 EURO knockout games** under that rule. Those small samples describe what happened under each format, with considerable scope for the teams and matches themselves to influence the result. [Knockout rates and tiebreak rules](#knockout-rules)
+
+## Conclusion
+
+All six club competitions averaged more penalties per match after VAR arrived over their shared comparison window. The World Cup’s 2018 peak faded in subsequent editions, and the rollout models leave uncertainty about how much of the club increase VAR explains.
+
+The share of finals settled by shootout has fluctuated over time. It was lower across 2010–2026 than across the preceding seventeen years in the four competitions covered. Tiebreak rules help explain the different routes teams take to a shootout.
+
+The EPL’s lower penalty rate persists in the latest five completed seasons and across the common VAR era. How much that reflects refereeing leniency remains a question about the incidents that generate those penalties.
+
+## Appendix {#appendix}
+
+### International coverage and decade totals {#international-coverage}
+
+The World Cup and EURO counts primarily use Deux-Zéro’s event archives, with FIFA supplying the 2026 World Cup total. Copa América counts use Statbunker’s edition aggregates. [@deuxzero-worldcup; @deuxzero-euro; @fifa-2026-counts; @statbunker-copa2015; @statbunker-copa2016; @statbunker-copa2019; @statbunker-copa2021; @statbunker-copa2024]
+
+The tournament series covers men’s finals tournaments and counts penalties during regular time and extra time, including saves and misses. Qualifiers and shootouts are outside the series. The World Cup series spans 1930–2026, the EURO series 1960–2024 and the Copa América sample 2015–2024. The 1934 World Cup count varies by archive. This chart uses the four kicks documented in the edition’s event list. [@wc-1934-events; @wc-alternative-counts]
+
+The 2016 Copa América total includes Luis Seijas’s missed kick. For 2019, the event tally records nine goals and three misses; CONMEBOL’s technical summary reports nine goals and two misses. The chart uses the event tally. Further source reconciliation is recorded in the repository’s README. [@mls-copa2016; @conmebol-copa2019-report]
+
+The dashed lines mark each tournament’s VAR debut. The World Cup first used it in **2018**, Copa América in **2019**, and the EURO at **EURO 2020**, played in **2021**. [@fifa-var-2018; @conmebol-six-years; @uefa-annual-report]
+
+{{< include _generated/international-decade-table.qmd >}}
+
+Each cell shows regulation penalties per match, pooled across the editions played that decade. The match count is the denominator, and the edition count shows how many tournaments contributed. The 2020s cover completed editions in the data.
+
+### Club coverage and counting {#club-coverage}
+
+The 1990s extension uses the Premier League’s official totals from its launch in 1992–93, BDFutbol for La Liga, and the FuBuLi, Numericalcio and Deux-Zéro archives for the Bundesliga, Serie A and Ligue 1. Match totals reflect the Premier League’s first three 22-team seasons, Germany’s one-off 20-team season in 1991–92 and Spain’s two 22-team seasons. The English First Division’s 1990–91 and 1991–92 penalty totals still need verification. [@pl-penalty-record; @pl-match-totals; @bdfutbol-laliga; @bundesliga-history]
+
+The club chart uses Stathead/FBref snapshots from *No Fear At That Age* and *PKWon* wherever they cover a season. Published league totals supply 1999–2000 through 2015–16 for the Bundesliga, Serie A and Ligue 1, and 2024–25 through 2025–26 for all five domestic leagues. Numericalcio reports Serie A penalties awarded, while the snapshots count attempts. Across the 74 overlapping league-seasons, the new compilation differs from the snapshots on 25 penalty totals. The chart retains the snapshot figures for those seasons. [@fubuli-penalties; @numericalcio-penalties; @deuxzero-ligue1; @bdfutbol-pl; @bdfutbol-laliga; @bdfutbol-seriea]
+
+Rates divide the penalty total by matches played. The combined Big Five rate pools penalties and matches across the five leagues for each season. League totals cover regular league fixtures, including 279 matches in the shortened 2019–20 Ligue 1 season. The Champions League series covers the competition proper from group stage to final, including 119 matches in 2019–20. [@lfp-2020; @uefa-2006-handbook; @uefa-2020-numbers]
+
+The dashed lines mark the first season with VAR. The Bundesliga and Serie A introduced it in **2017–18**, La Liga and Ligue 1 in **2018–19**, and the Premier League in **2019–20**. The Champions League’s **2018–19** marker reflects its round-of-16 debut in February 2019. UEFA extended VAR to the play-offs and all subsequent rounds the following season. [@bundesliga-history; @figc-var; @laliga-report; @ligue1-var; @pl-var; @ucl-var]
+
+The Champions League’s 2018–19 season appears as a point in the chart and is excluded from both averages because it straddles the rollout.
+
+### Confidence intervals around club averages {#club-confidence-intervals}
+
+The club chart’s pre- and post-VAR bands use approximate t intervals for the pooled rate, with seasons as independent observations. The error estimate accounts for the number of matches in each season. The lower bound is zero when the approximate interval would extend below zero.
+
+### Before-and-after rates and VAR rollout models {#var-analysis}
+
+The table compares the Big Five and the Champions League over their shared window from 1999–2000 through 2023–24.
+
+{{< include _generated/period-table.qmd >}}
+
+Rates pool attempts and matches within each period. The five-season comparison uses the last five seasons before VAR and the first five full seasons with VAR. The Champions League’s partial rollout season, 2018–19, is excluded. Changes use unrounded rates.
+
+I fitted an interrupted time series for each competition over the shared window. The domestic fits use 25 seasons each. The Champions League fit uses 24 and puts the break at its first full VAR season in 2019–20. The jump compares the fitted rate at that point with where the pre-VAR trend would put it. The jump is in penalties per match, and the slope change is in the same units per season.
+
+The interrupted time-series regressions fit separate linear trends before and from each rollout. The main table uses approximate 95% Newey–West confidence intervals with one season of lag and a small-sample correction. Only consecutive seasons contribute to the lag-one calculation. HC3 checks sensitivity to influential observations and unequal variance. The omitted-season check reports point estimates. These models estimate changes around rollout, which may also reflect other developments around the same time. [@bernal-its; @statsmodels-ols]
+
+{{< include _generated/interrupted-trend.qmd >}}
+
+The main estimates show the clearest jumps in La Liga, Ligue 1 and the Champions League. All six jump intervals include zero under the HC3 check. Omitting 2020–21 reverses the Premier League’s estimated jump and reduces the Champions League’s from 0.11 to 0.07 penalties per match.
+
+### Modern league comparison {#modern-league-analysis}
+
+{{< include _generated/modern-league-details.qmd >}}
+
+The latest-five window is 2021–22 through 2025–26. The common VAR window starts in 2019–20, when the EPL became the last of the five to adopt it. Both compare identical seasons across leagues. The third calculation starts at each league’s own first VAR season and runs through 2025–26, so it covers different periods. These short-window summaries pool penalties and matches directly. The regression tests and intervals in the following sections apply to their longer historical windows.
+
+### League comparison method {#league-comparison-method}
+
+The league comparison uses a Poisson log-link model with league and season indicators and log matches played as the offset. Its league rate ratios are constant across seasons within each fitted window. The uncertainty estimate sums scores within each season and applies a Bartlett-weighted covariance calculation with two annual lags and a small-sample correction. Approximate t intervals and joint Wald F tests use the number of observed seasons minus one as denominator degrees of freedom. This allows for extra variation, dependence between leagues in the same season and dependence across nearby seasons. Checks use one and three lags, an estimated-dispersion negative-binomial model, and omission of 2020–21. The UCL model uses matches as exposure and includes extra-time penalties. Differences in source coverage and counting conventions remain part of the data limitations. [@statsmodels-glm; @statsmodels-covariance; @statsmodels-nb; @statsmodels-holm]
+
+The 95% intervals describe each pair individually. Adjusted p-values use Holm correction across all ten pairs in the Big Five model and all fifteen in the six-competition model. Tests use unrounded p-values, including when a displayed value rounds to 0.05.
+
+A residual is the difference between the observed penalty count and the model’s prediction. Lag-one residual correlation describes whether the standardized residual in one season tends to persist into the next. Positive values indicate persistence, and negative values indicate a tendency to reverse. The tables report these descriptive correlations alongside the dispersion and sensitivity checks.
+
+### Big Five comparison results {#big-five-results}
+
+{{< include _generated/big-five-comparison.qmd >}}
+
+### Six-competition comparison results {#six-competition-results}
+
+{{< include _generated/six-competition-comparison.qmd >}}
+
+### Finals coverage and rule breakdown {#finals-coverage}
+
+Each cell shows shootout finals out of all finals played under that rule, followed by the percentage. **Combined** includes every final in the sample. A dash means the competition has no finals under that rule.
+
+{{< include _generated/finals-shootouts-by-competition.qmd >}}
+
+The World Cup count excludes 1950, which finished with a round-robin group. Earlier World Cup finals retained a replay provision through 1982. For the EURO, the first four editions used earlier tiebreak rules, and the 2004 edition used silver goal. The Champions League count starts with the 1992–93 rebrand. Its 1997–2002 finals used golden goal, followed by silver goal in 2003 and 2004. [@fifa-finals; @fifa-formats; @wc-1982-final; @uefa-euro-shootouts; @uefa-silver-goal; @as-ucl-rules; @uefa-ucl-finals]
+
+Copa América contributes 14 single-match finals from CONMEBOL’s finals archive. Many editions crowned the champion through a group table, and the 1975, 1979 and 1983 finals used multiple matches. From 1993 to 2007, tied finals went straight to penalties. The finals from 2011 onward used full extra time. The 1987 result counts toward the combined rate, and its tiebreak rule remains unverified. [@conmebol-finals; @uefa-copa-2004; @copa-2011-rules; @copa-2024-rules]
+
+#### All competitions combined by decade {#finals-by-decade}
+
+{{< include _generated/finals-shootouts-by-decade.qmd >}}
+
+The decade is based on the calendar year the title was decided. Each final counts once across the four competitions, including when a replay settled it. Competitions with more finals contribute more to the decade’s rate. The dash marks a decade with zero finals in the sample. The 2020s cover finals played through 2026.
+
+### Knockout games and tiebreak rules {#knockout-rules}
+
+{{< include _generated/knockout-shootout-table.qmd >}}
+
+The denominator includes the final and every earlier knockout game on the path to the title. Qualifiers, group games and third-place games fall outside it. The World Cup series starts in 1982, when the first shootout took place. The EURO series starts in 1976, when it introduced shootouts. [@fifa-shootouts; @fifa-2026-bracket; @uefa-euro-shootouts; @rsssf-shootouts]
+
+Golden goal ended extra time as soon as a team scored. Under EURO 2004’s silver-goal rule, a lead at the end of the first 15-minute period was enough to win. The five Copa América editions shown sent tied quarter-finals straight to penalties. The semi-finals did the same except in 2019, when they used full extra time, as did all five finals. [@fifa-golden-goal; @uefa-silver-goal; @copa-2016-regulations; @copa-2019-regulations; @copa-2021-regulations; @copa-2024-rules]
+
+## References {.unnumbered #references}
+
+::: {#refs}
+:::

@@ -1,0 +1,32 @@
+| Competition | Jump at first full VAR season (95% CI) | Change in yearly slope (95% CI) |
+|:--|--:|--:|
+| Premier League | +0.02 (-0.04 to +0.07) | +0.00 (-0.02 to +0.01) |
+| La Liga | +0.10 (+0.04 to +0.16) | -0.02 (-0.03 to +0.00) |
+| Bundesliga | +0.03 (-0.03 to +0.08) | +0.01 (+0.00 to +0.02) |
+| Serie A | +0.06 (-0.04 to +0.16) | +0.00 (-0.02 to +0.02) |
+| Ligue 1 | +0.06 (+0.01 to +0.11) | -0.01 (-0.02 to +0.00) |
+| Champions League | +0.11 (+0.01 to +0.20) | -0.03 (-0.05 to -0.01) |
+
+#### Sensitivity checks
+
+HC3 adjusts the confidence intervals for seasons that have more influence on the fit.
+
+| Competition | Jump at first full VAR season (95% CI) | Change in yearly slope (95% CI) |
+|:--|--:|--:|
+| Premier League | +0.02 (-0.11 to +0.14) | +0.00 (-0.04 to +0.04) |
+| La Liga | +0.10 (+0.00 to +0.20) | -0.02 (-0.04 to +0.01) |
+| Bundesliga | +0.03 (-0.05 to +0.11) | +0.01 (-0.01 to +0.02) |
+| Serie A | +0.06 (-0.07 to +0.19) | +0.00 (-0.03 to +0.03) |
+| Ligue 1 | +0.06 (-0.02 to +0.14) | -0.01 (-0.02 to +0.01) |
+| Champions League | +0.11 (-0.07 to +0.28) | -0.03 (-0.09 to +0.02) |
+
+The next fit omits 2020–21 and keeps each competition’s rollout date.
+
+| Competition | Jump at first full VAR season | Change in yearly slope |
+|:--|--:|--:|
+| Premier League | -0.01 | +0.01 |
+| La Liga | +0.09 | -0.02 |
+| Bundesliga | +0.02 | +0.01 |
+| Serie A | +0.06 | +0.00 |
+| Ligue 1 | +0.04 | +0.00 |
+| Champions League | +0.07 | -0.02 |

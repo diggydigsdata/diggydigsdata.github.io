@@ -1,0 +1,641 @@
+[
+  {
+    "id": "wc-1934-events",
+    "type": "webpage",
+    "title": "Coupe du monde 1934: penalties",
+    "URL": "https://www.deux-zero.com/coupe-du-monde/penalties-competition/edition-penalties/1934",
+    "author": [
+      {
+        "literal": "Deux-Zéro"
+      }
+    ]
+  },
+  {
+    "id": "wc-alternative-counts",
+    "type": "webpage",
+    "title": "World Cup 2022 penalties",
+    "URL": "https://www.bettingodds.com/news/world-cup-2022-penalties",
+    "author": [
+      {
+        "literal": "BettingOdds.com"
+      }
+    ]
+  },
+  {
+    "id": "fifa-var-2018",
+    "type": "webpage",
+    "title": "Hidden technologies at the 2018 FWC",
+    "URL": "https://inside.fifa.com/innovation/news/hidden-technologies-at-the-2018-fwc",
+    "author": [
+      {
+        "literal": "FIFA"
+      }
+    ]
+  },
+  {
+    "id": "conmebol-six-years",
+    "type": "webpage",
+    "title": "Suplemento: 6 años CONMEBOL",
+    "URL": "https://www.conmebol.com/wp-content/uploads/2022/01/Suplemento-6-An%CC%83os-Conmebol_Esp.pdf",
+    "author": [
+      {
+        "literal": "CONMEBOL"
+      }
+    ]
+  },
+  {
+    "id": "uefa-annual-report",
+    "type": "webpage",
+    "title": "Annual Report 2020/21",
+    "URL": "https://annualreport.uefa.com/2020-21/en/static/_content/UefaAnnualReport202021_ENGLR.pdf",
+    "author": [
+      {
+        "literal": "UEFA"
+      }
+    ]
+  },
+  {
+    "id": "pl-penalty-record",
+    "type": "webpage",
+    "title": "Record of Premier League penalties",
+    "URL": "https://www.premierleague.com/en/news/846226/record-of-premier-league-penalties",
+    "author": [
+      {
+        "literal": "Premier League"
+      }
+    ]
+  },
+  {
+    "id": "pl-match-totals",
+    "type": "webpage",
+    "title": "Record set for goals in a Premier League season",
+    "issued": {"date-parts": [[2023, 5, 28]]},
+    "URL": "https://www.premierleague.com/en/news/3490140",
+    "author": [
+      {
+        "literal": "Premier League"
+      }
+    ]
+  },
+  {
+    "id": "bdfutbol-laliga",
+    "type": "webpage",
+    "title": "La Liga: penalty statistics by season",
+    "URL": "https://www.bdfutbol.com/en/t/trpen1.html",
+    "author": [
+      {
+        "literal": "BDFutbol"
+      }
+    ]
+  },
+  {
+    "id": "bundesliga-history",
+    "type": "webpage",
+    "title": "10 things on the Bundesliga",
+    "URL": "https://www.bundesliga.com/en/faq/10-things-on-the-bundesliga",
+    "author": [
+      {
+        "literal": "Bundesliga"
+      }
+    ]
+  },
+  {
+    "id": "fubuli-penalties",
+    "type": "webpage",
+    "title": "Elfmeter",
+    "URL": "https://fubuli-statistik.de/elfmeter",
+    "author": [
+      {
+        "literal": "FuBuLi-Statistik"
+      }
+    ]
+  },
+  {
+    "id": "numericalcio-penalties",
+    "type": "webpage",
+    "title": "Serie A, tanti i rigori concessi: la media è la più alta della storia. Effetto VAR?",
+    "URL": "https://www.numericalcio.it/serie-a/serie-a-tanti-i-rigori-concessi-la-media-e-la-piu-alta-della-storia-effetto-var/",
+    "author": [
+      {
+        "literal": "Numericalcio"
+      }
+    ]
+  },
+  {
+    "id": "deuxzero-ligue1",
+    "type": "webpage",
+    "title": "Ligue 1: penalties, statistiques par saison",
+    "URL": "https://www.deux-zero.com/ligue-1/penalties-stats-par-saison",
+    "author": [
+      {
+        "literal": "Deux-Zéro"
+      }
+    ]
+  },
+  {
+    "id": "bdfutbol-pl",
+    "type": "webpage",
+    "title": "Premier League: penalty statistics by season",
+    "URL": "https://www.bdfutbol.com/en/t/trpeneng.html",
+    "author": [
+      {
+        "literal": "BDFutbol"
+      }
+    ]
+  },
+  {
+    "id": "bdfutbol-seriea",
+    "type": "webpage",
+    "title": "Serie A: penalty statistics by season",
+    "URL": "https://www.bdfutbol.com/en/t/trpenita.html",
+    "author": [
+      {
+        "literal": "BDFutbol"
+      }
+    ]
+  },
+  {
+    "id": "lfp-2020",
+    "type": "webpage",
+    "title": "Procès-verbal du conseil d’administration du 30 avril 2020",
+    "URL": "https://www.lfp.fr/assets/20200430_PV_Conseil_Administration_LFP_e824a457fa.pdf",
+    "author": [
+      {
+        "literal": "Ligue de Football Professionnel"
+      }
+    ]
+  },
+  {
+    "id": "uefa-2006-handbook",
+    "type": "webpage",
+    "title": "UEFA Champions League: season 2006/2007",
+    "URL": "https://www.uefa.com/newsfiles/461370.pdf",
+    "author": [
+      {
+        "literal": "UEFA"
+      }
+    ]
+  },
+  {
+    "id": "uefa-2020-numbers",
+    "type": "webpage",
+    "title": "Champions League technical report: the key numbers",
+    "URL": "https://www.uefa.com/uefachampionsleague/news/0262-10b41588faa8-c8625af7d07b-1000--champions-league-technical-report-the-key-numbers/",
+    "author": [
+      {
+        "literal": "UEFA"
+      }
+    ]
+  },
+  {
+    "id": "figc-var",
+    "type": "webpage",
+    "title": "Rosetti spiega tutte le novità del VAR",
+    "URL": "https://www.figc.it/it/federazione/news/rosetti-spiega-tutte-le-novita-del-var-scarica-la-presentazione-illustrata-nei-ritiri-di-serie-a-dj0634hz",
+    "author": [
+      {
+        "literal": "FIGC"
+      }
+    ]
+  },
+  {
+    "id": "laliga-report",
+    "type": "webpage",
+    "title": "[LaLiga report: VAR implementation]",
+    "URL": "https://assets.laliga.com/assets/2019/12/03/originals/6e7aeb878a39b98325cf4f74e2bd7cf4.pdf",
+    "author": [
+      {
+        "literal": "LaLiga"
+      }
+    ]
+  },
+  {
+    "id": "ligue1-var",
+    "type": "webpage",
+    "title": "Ce qu’il faut savoir sur la VAR",
+    "URL": "https://ligue1.fr/fr/articles/l1_article_37-ce-qu-il-faut-savoir-sur-la-var",
+    "author": [
+      {
+        "literal": "Ligue 1"
+      }
+    ]
+  },
+  {
+    "id": "pl-var",
+    "type": "webpage",
+    "title": "VAR",
+    "issued": {"date-parts": [[2024, 8, 14]]},
+    "URL": "https://www.premierleague.com/en/news/1293308",
+    "author": [
+      {
+        "literal": "Premier League"
+      }
+    ]
+  },
+  {
+    "id": "ucl-var",
+    "type": "webpage",
+    "title": "VAR to be used in UEFA Champions League knockout phase",
+    "URL": "https://www.uefa.com/news-media/news/024c-0f8e663255eb-684192980f0b-1000--var-to-be-used-in-uefa-champions-league-knockout-phase/",
+    "author": [
+      {
+        "literal": "UEFA"
+      }
+    ]
+  },
+  {
+    "id": "bernal-its",
+    "type": "article-journal",
+    "title": "Interrupted time series regression for the evaluation of public health interventions: a tutorial",
+    "URL": "https://doi.org/10.1093/ije/dyw098",
+    "author": [
+      {
+        "family": "Lopez Bernal",
+        "given": "James"
+      },
+      {
+        "family": "Cummins",
+        "given": "Steven"
+      },
+      {
+        "family": "Gasparrini",
+        "given": "Antonio"
+      }
+    ],
+    "container-title": "International Journal of Epidemiology",
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "volume": "46",
+    "issue": "1",
+    "page": "348–355",
+    "DOI": "10.1093/ije/dyw098"
+  },
+  {
+    "id": "statsmodels-ols",
+    "type": "webpage",
+    "title": "statsmodels.regression.linear_model.OLS.fit",
+    "URL": "https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.OLS.fit.html",
+    "author": [
+      {
+        "literal": "statsmodels developers"
+      }
+    ]
+  },
+  {
+    "id": "statsmodels-glm",
+    "type": "webpage",
+    "title": "statsmodels.genmod.generalized_linear_model.GLM",
+    "URL": "https://www.statsmodels.org/stable/generated/statsmodels.genmod.generalized_linear_model.GLM.html",
+    "author": [
+      {
+        "literal": "statsmodels developers"
+      }
+    ]
+  },
+  {
+    "id": "statsmodels-covariance",
+    "type": "webpage",
+    "title": "statsmodels.stats.sandwich_covariance.cov_nw_groupsum",
+    "URL": "https://www.statsmodels.org/stable/generated/statsmodels.stats.sandwich_covariance.cov_nw_groupsum.html",
+    "author": [
+      {
+        "literal": "statsmodels developers"
+      }
+    ]
+  },
+  {
+    "id": "statsmodels-nb",
+    "type": "webpage",
+    "title": "statsmodels.discrete.discrete_model.NegativeBinomial",
+    "URL": "https://www.statsmodels.org/stable/generated/statsmodels.discrete.discrete_model.NegativeBinomial.html",
+    "author": [
+      {
+        "literal": "statsmodels developers"
+      }
+    ]
+  },
+  {
+    "id": "statsmodels-holm",
+    "type": "webpage",
+    "title": "statsmodels.stats.multitest.multipletests",
+    "URL": "https://www.statsmodels.org/stable/generated/statsmodels.stats.multitest.multipletests.html",
+    "author": [
+      {
+        "literal": "statsmodels developers"
+      }
+    ]
+  },
+  {
+    "id": "fifa-finals",
+    "type": "webpage",
+    "title": "Todas las finales de la Copa Mundial de la FIFA",
+    "URL": "https://www.fifa.com/es/tournaments/mens/worldcup/articles/todas-las-finales-de-la-copa-mundial-de-la-fifa",
+    "author": [
+      {
+        "literal": "FIFA"
+      }
+    ]
+  },
+  {
+    "id": "fifa-formats",
+    "type": "webpage",
+    "title": "World Cup format: evolution, change and history, 1930–2026",
+    "URL": "https://www.fifa.com/en/tournaments/mens/worldcup/articles/world-cup-format-evolution-change-history-1930-2026",
+    "author": [
+      {
+        "literal": "FIFA"
+      }
+    ]
+  },
+  {
+    "id": "wc-1982-final",
+    "type": "webpage",
+    "title": "1982 FIFA World Cup final: details",
+    "URL": "https://en.wikipedia.org/wiki/1982_FIFA_World_Cup_final#Details",
+    "author": [
+      {
+        "literal": "Wikipedia contributors"
+      }
+    ]
+  },
+  {
+    "id": "uefa-euro-shootouts",
+    "type": "webpage",
+    "title": "EURO penalty shoot-out history",
+    "URL": "https://www.uefa.com/uefaeuro/history/news/0259-0e74d6e5f08a-91b1b93ffe14-1000/",
+    "author": [
+      {
+        "literal": "UEFA"
+      }
+    ]
+  },
+  {
+    "id": "uefa-silver-goal",
+    "type": "webpage",
+    "title": "[Silver-goal rule: UEFA publication]",
+    "URL": "https://www.uefa.com/newsfiles/279824.pdf",
+    "author": [
+      {
+        "literal": "UEFA"
+      }
+    ]
+  },
+  {
+    "id": "as-ucl-rules",
+    "type": "webpage",
+    "title": "What happens if the Champions League final ends in a draw? Extra time, penalties",
+    "URL": "https://en.as.com/soccer/what-happens-if-the-champions-league-final-ends-in-a-draw-extra-time-penalties-n/",
+    "author": [
+      {
+        "literal": "Diario AS"
+      }
+    ]
+  },
+  {
+    "id": "uefa-ucl-finals",
+    "type": "webpage",
+    "title": "Champions League final records and statistics",
+    "URL": "https://www.uefa.com/uefachampionsleague/news/0252-0e98c715bb79-dea77f56e2bd-1000--champions-league-final-records-and-statistics/",
+    "author": [
+      {
+        "literal": "UEFA"
+      }
+    ]
+  },
+  {
+    "id": "conmebol-finals",
+    "type": "webpage",
+    "title": "Copa América: every final in history",
+    "URL": "https://copaamerica.com/en/news/copa-america-every-final-history-conmebol",
+    "author": [
+      {
+        "literal": "CONMEBOL"
+      }
+    ]
+  },
+  {
+    "id": "uefa-copa-2004",
+    "type": "webpage",
+    "title": "Brazil savour shoot-out success",
+    "URL": "https://www.uefa.com/news-media/news/019f-0e6c2da3251c-cdcc5139cda1-1000--brazil-savour-shoot-out-success/",
+    "author": [
+      {
+        "literal": "UEFA"
+      }
+    ]
+  },
+  {
+    "id": "copa-2011-rules",
+    "type": "webpage",
+    "title": "Habrá alargue antes de los penales",
+    "URL": "https://www.elobservador.com.uy/nota/habra-alargue-antes-de-los-penales-201162417310",
+    "author": [
+      {
+        "literal": "El Observador"
+      }
+    ]
+  },
+  {
+    "id": "copa-2024-rules",
+    "type": "webpage",
+    "title": "Rules: penalties and extra time at Copa América 2024",
+    "URL": "https://copaamerica.com/en/news/rules-penalties-extra-time-copa-america-2024",
+    "author": [
+      {
+        "literal": "CONMEBOL"
+      }
+    ]
+  },
+  {
+    "id": "fifa-shootouts",
+    "type": "webpage",
+    "title": "Penalty shootouts in the World Cup",
+    "URL": "https://www.plus.fifa.com/en/showcase/penalty-shootouts-in-the-world-cup/2c2e37cb-3018-44f5-bd55-0ab2bb173f82",
+    "author": [
+      {
+        "literal": "FIFA"
+      }
+    ]
+  },
+  {
+    "id": "fifa-2026-bracket",
+    "type": "webpage",
+    "title": "World Cup 2026 knockout-stage match schedule and bracket",
+    "URL": "https://www.fifa.com/en/tournaments/mens/worldcup/2026/articles/knockout-stage-match-schedule-bracket",
+    "author": [
+      {
+        "literal": "FIFA"
+      }
+    ]
+  },
+  {
+    "id": "rsssf-shootouts",
+    "type": "webpage",
+    "title": "Penalty shoot-outs in international tournaments",
+    "URL": "https://www.rsssf.org/miscellaneous/penaltiestour.html",
+    "author": [
+      {
+        "literal": "RSSSF"
+      }
+    ]
+  },
+  {
+    "id": "fifa-golden-goal",
+    "type": "webpage",
+    "title": "100 grandes momentos: Ilhan Mansiz y el gol de oro de 2002",
+    "URL": "https://www.fifa.com/es/articles/100-grandes-momentos-copa-mundial-qatar-2022-35-ilhan-mansiz-gol-de-oro-2002",
+    "author": [
+      {
+        "literal": "FIFA"
+      }
+    ]
+  },
+  {
+    "id": "copa-2016-regulations",
+    "type": "webpage",
+    "title": "Regulations: Copa América Centenario 2016",
+    "URL": "https://tyrospitch.com/docs/Regulations%202016%20Copa%20America%20Centenario.pdf",
+    "author": [
+      {
+        "literal": "CONMEBOL"
+      }
+    ]
+  },
+  {
+    "id": "copa-2019-regulations",
+    "type": "webpage",
+    "title": "Reglamento: CONMEBOL Copa América Brasil 2019",
+    "URL": "https://cdn.conmebol.com/wp-content/uploads/documents/reglamento-ca2019.pdf",
+    "author": [
+      {
+        "literal": "CONMEBOL"
+      }
+    ]
+  },
+  {
+    "id": "copa-2021-regulations",
+    "type": "webpage",
+    "title": "Reglamento: CONMEBOL Copa América 2021",
+    "URL": "https://canalshowsport.com.ar/wp-content/uploads/2021/05/507689266-Reglamento-Copa-America-2021.pdf",
+    "author": [
+      {
+        "literal": "CONMEBOL"
+      }
+    ]
+  },
+  {
+    "id": "deuxzero-worldcup",
+    "type": "webpage",
+    "title": "Coupe du monde: penalties, statistiques par édition",
+    "author": [
+      {
+        "literal": "Deux-Zéro"
+      }
+    ],
+    "URL": "https://www.deux-zero.com/coupe-du-monde/penalties-stats-par-edition"
+  },
+  {
+    "id": "deuxzero-euro",
+    "type": "webpage",
+    "title": "EURO: penalties, statistiques par édition",
+    "author": [
+      {
+        "literal": "Deux-Zéro"
+      }
+    ],
+    "URL": "https://www.deux-zero.com/euro/penalties-stats-par-edition"
+  },
+  {
+    "id": "fifa-2026-counts",
+    "type": "webpage",
+    "title": "FIFA World Cup 2026 by the numbers: on the pitch",
+    "author": [
+      {
+        "literal": "FIFA"
+      }
+    ],
+    "URL": "https://inside.fifa.com/tournament-organisation/fifa-world-cup-2026-by-the-numbers/on-the-pitch"
+  },
+  {
+    "id": "statbunker-copa2015",
+    "type": "webpage",
+    "title": "Copa América 2015: penalties",
+    "author": [
+      {
+        "literal": "Statbunker"
+      }
+    ],
+    "URL": "https://ww.statbunker.com/competitions/Penalties?comp_id=512"
+  },
+  {
+    "id": "statbunker-copa2016",
+    "type": "webpage",
+    "title": "Copa América 2016: penalties",
+    "author": [
+      {
+        "literal": "Statbunker"
+      }
+    ],
+    "URL": "https://statbunker.com/competitions/ForPenalty?comp_id=555"
+  },
+  {
+    "id": "statbunker-copa2019",
+    "type": "webpage",
+    "title": "Copa América 2019: penalties",
+    "author": [
+      {
+        "literal": "Statbunker"
+      }
+    ],
+    "URL": "https://www.statbunker.com/competitions/Penalties?comp_id=637"
+  },
+  {
+    "id": "statbunker-copa2021",
+    "type": "webpage",
+    "title": "Copa América 2021: penalties",
+    "author": [
+      {
+        "literal": "Statbunker"
+      }
+    ],
+    "URL": "https://www.statbunker.com/competitions/Penalties?comp_id=693"
+  },
+  {
+    "id": "statbunker-copa2024",
+    "type": "webpage",
+    "title": "Copa América 2024: penalties",
+    "author": [
+      {
+        "literal": "Statbunker"
+      }
+    ],
+    "URL": "https://www.statbunker.com/competitions/ForPenalty?comp_id=595"
+  },
+  {
+    "id": "mls-copa2016",
+    "type": "webpage",
+    "title": "Argentina 4, Venezuela 1: Copa América Centenario match recap",
+    "author": [
+      {
+        "literal": "Major League Soccer"
+      }
+    ],
+    "URL": "https://www.mlssoccer.com/news/argentina-4-venezuela-1-copa-america-centenario-match-recap"
+  },
+  {
+    "id": "conmebol-copa2019-report",
+    "type": "webpage",
+    "title": "Copa América Brasil 2019: informe técnico",
+    "author": [
+      {
+        "literal": "CONMEBOL"
+      }
+    ],
+    "URL": "https://cdn.conmebol.com/wp-content/uploads/2025/02/GET_CA_2019_ESP.pdf"
+  }
+]

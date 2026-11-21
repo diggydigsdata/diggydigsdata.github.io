@@ -1,0 +1,11 @@
+| Decade | World Cup | EURO | Copa América |
+|:--|--:|--:|--:|
+| 1930s | 0.25 (53 matches, 3 editions) | — | — |
+| 1950s | 0.25 (83 matches, 3 editions) | — | — |
+| 1960s | 0.25 (64 matches, 2 editions) | 0.08 (13 matches, 3 editions) | — |
+| 1970s | 0.25 (108 matches, 3 editions) | 0.25 (8 matches, 2 editions) | — |
+| 1980s | 0.23 (104 matches, 2 editions) | 0.34 (44 matches, 3 editions) | — |
+| 1990s | 0.29 (168 matches, 3 editions) | 0.24 (46 matches, 2 editions) | — |
+| 2000s | 0.27 (128 matches, 2 editions) | 0.27 (93 matches, 3 editions) | — |
+| 2010s | 0.29 (192 matches, 3 editions) | 0.20 (82 matches, 2 editions) | 0.29 (84 matches, 3 editions) |
+| 2020s | 0.26 (168 matches, 2 editions) | 0.26 (102 matches, 2 editions) | 0.27 (60 matches, 2 editions) |
