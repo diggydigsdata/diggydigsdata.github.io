@@ -1,0 +1,56 @@
+---
+title: "What counts as a penalty?"
+author: Diggy
+description: "How four curated datasets support different comparisons, from VAR-era rates to finals decided by a shootout."
+categories: [Football, Analytics, Football Data Platform]
+draft: true
+execute:
+  enabled: false
+---
+
+Part 6 of [Building a football data platform](../football-data-platform/index.qmd).
+
+EURO 2020 was played in 2021. In the dataset for my prevalence article, that edition has 16 penalties in regulation and 17 including extra time, over 51 matches. The extra-time attempt was Harry Kane’s saved penalty against Denmark. His goal from the rebound counts separately from the attempt. [UEFA tournament totals](https://www.uefa.com/uefaeuro/history/news/025d-0f61f16ed9f5-26b9070ddf4a-1000--how-many-penalties-have-there-been-at-euro-final-tournaments/) · [UEFA match report](https://www.uefa.com/uefaeuro/history/news/026b-12b391b62c24-a88f4434b578-1000--england-2-1-denmark-aet-kane-steers-england-to-the-final/)
+
+This is the data preparation behind [Penalties across time and space](../penalties-across-time-and-space/index.qmd).
+
+## Where the counts come from
+
+The club file combines existing research snapshots with published extensions. The article documents the official Premier League historical series and other league sources. The tournament file draws on organiser records and match or event archives. The warehouse preserves the four curated CSVs and the calculation scripts as received. The notes explain where coverage was extended. I can still improve the record of which earlier source supplied each individual row.
+
+| File | What one row describes | What I divide by |
+| --- | --- | --- |
+| `penalties_by_season.csv` | A club competition and season | Matches in that competition-season |
+| `international_penalties.csv` | A tournament edition with separate regulation and extra-time counts | Matches played in the edition |
+| `international_knockout_shootouts.csv` | An edition’s knockout matches under a particular tiebreak rule | Eligible knockout matches in that subset, for the share decided by shootout |
+| `cup_finals.csv` | A recorded final in a competition and year | Finals in the selected group, for the share decided by shootout |
+
+The saved files contain 203, 45, 35 and 87 rows respectively. The importer checks the expected club-season grid, unique keys, positive match counts and the reconciliation of regulation plus extra time to the in-match total. Several editions legitimately have more than one tiebreak subset. Finals can carry an unverified rule. I preserve that status and leave the edition link empty when the mapping can’t be established.
+
+## How the comparison works
+
+EURO 2020 produces about 0.314 penalties per match in regulation and 0.333 including extra time. The match denominator is 51 in both cases. Regulation includes stoppage time under the article’s definition. The penalty-count series exclude shootouts, which belong to the knockout and finals work.
+
+```sql
+SELECT edition, played_year, scope_id, penalty_count, matches_played,
+       ROUND(penalties_per_match, 3) AS per_match
+FROM football.rpt_prevalence_edition_rates
+WHERE competition_id = 'uefa-euros' AND edition = 2020
+ORDER BY scope_id;
+```
+
+For the club VAR comparison, I use the shared season window from 1999–2000 through 2023–24. The Champions League’s partial rollout season, 2018–19, is excluded from its pre/post averages. The reported pooled rate adds penalties and matches within each group before dividing. The article’s fitted models and sensitivity checks remain in the research workflow.
+
+## Which season total to report
+
+Use prevalence for competition-season totals where it has coverage. For the 1992–93 Premier League, its 92 penalties match the league's published total. The listed English seasons have that official reference. Other competitions need their own sources. The No Fear sample remains the basis of its observed age-conversion rates. [Premier League penalty record](https://www.premierleague.com/en/news/846226/record-of-premier-league-penalties)
+
+## Reproduce and update this workflow
+
+Run `build-combined` with `--prevalence-project` pointing at the checkout containing the saved CSVs. The [release walkthrough](../football-data-verification/index.qmd) gives the full command. Check the two EURO rows in `marts/prevalence/edition_rates.parquet`, and find the eight differing totals across 84 overlapping competition-seasons in `audits/penalty_source_comparison.csv` when both studies are included.
+
+For a correction, start with the file at the right grain. Record the source, scope and reason for changing a count. Recheck the denominator, then compare the rates, windows and pooled summaries that use it. To extend the club series, update the expected season grid as well as the source file. A new provider needs a definition and coverage check before it can extend an existing series.
+
+The platform maintainer guide is `docs/projects/penalty-prevalence.md`. It identifies which curated input and rate checks to review for each type of correction.
+
+Next, [how four projects fit into one DuckDB schema](../football-data-constellation/index.qmd).

@@ -1,0 +1,68 @@
+---
+title: "Proving the rebuild before switching a dashboard"
+author: Diggy
+description: "The checks I ran on the four-project migration and how to inspect, select or roll back a saved release."
+categories: [Football, Analytics, Football Data Platform]
+draft: true
+execute:
+  enabled: false
+---
+
+Part 8 of [Building a football data platform](../football-data-platform/index.qmd).
+
+After replacing a pipeline, I want to be able to ask what changed and get a more specific answer than “the chart looks the same.” I built the warehouse as a new release alongside the previous one, then compared the datasets that the projects and dashboards rely on.
+
+## Replay the saved inputs
+
+My reference build is `football-all-projects-01`. From the platform checkout, I use the Python environment prepared with `uv sync --locked` and the separately installed local dbt v2 CLI. `build-combined` takes an Attendance platform release that passed comparison with its legacy baseline, a complete per-team PKWon release with its source checkout, and the source checkouts for the two studies. Substitute your paths to these saved inputs. Using a fresh release ID leaves the older release available for comparison.
+
+```powershell
+$warehouse = Join-Path $PWD '.venv\Scripts\football-data-platform.exe'
+$attendance = Join-Path $PWD 'data\releases\attendance-parity-04'
+$pkwon = 'C:\path\to\pkwon'
+$nofear = 'C:\path\to\no_fear_at_that_age'
+$prevalence = 'C:\path\to\penalty prevalence'
+
+& $warehouse build-combined `
+  --attendance-release $attendance `
+  --pkwon-project $pkwon `
+  --pkwon-release "$pkwon\data\releases\streamlit-prototype-2026-11-10-v4" `
+  --nofear-project $nofear `
+  --prevalence-project $prevalence `
+  --release-id 'football-replay-example'
+```
+
+The full command and environment setup are in the platform’s `README.md`. The action reads saved inputs and writes a new candidate. Collection, a dashboard refresh and a site render are separate operations.
+
+## What I checked
+
+| Check | What it establishes |
+| --- | --- |
+| Input and output manifests | The files match the recorded byte hashes. |
+| dbt tests and database constraints | The model runs and its tested key, population and relationship rules hold. |
+| Keyed report comparisons | Rows and values agree at the intended grain, including duplicates or missing values where the contract requires them. |
+| CSV and Parquet read-back | Both formats represent the same report values after their documented type conversions. |
+| Consumer acceptance | A dashboard or article actually refreshes and behaves as expected using the candidate. This is a separate check for each consumer. |
+
+The four-project candidate ran dbt 2.0.12 and passed 48 dbt tests. I also ran the 39-test Python suite. All 13 new study reports matched their saved-source calculations, and their CSV and Parquet representations agreed. Of the previous 40 tables, 39 had the same rows, including row multiplicities. The season dimension kept its existing rows and gained the additional seasons used by the studies.
+
+Here’s how I inspect the saved candidate. `describe` reads the release and reports table names, grains, counts and columns. `verify` checks the files and receipts against the manifest.
+
+```powershell
+$release = Join-Path $PWD 'data\releases\football-all-projects-01'
+(& $warehouse verify $release | ConvertFrom-Json).status
+(& $warehouse describe $release | ConvertFrom-Json).tables |
+  Format-Table table, rows, grain
+```
+
+For a concrete trace, open `marts/nofear/conversion_by_age.parquet` and find the youngest band. Its 152 goals and 201 attempts should match the saved-source calculation. `audits/penalty_study_validation.json` records the table comparison. `audits/nofear_exclusions.csv` and the input receipt give me a route back to the saved CSV and preparation decision.
+
+## Switch a consumer and roll it back
+
+For a consumer that reads files by path, point its data settings at one candidate directory, using that directory for all the related tables. Refresh a local copy of the dashboard or render an article preview. Check the filters and measures you rely on and keep the previous release path. Rollback is a move back to that retained path followed by another refresh.
+
+The warehouse also offers local selectors, `select-attendance` and `select-pkwon`, for clients that use those pointers. Use `current-attendance` or `current-pkwon` to identify the existing selection if there is one. Then pass a validated release ID to the matching selector. To roll back, pass the previous ID to that selector. Refresh the consumer separately and confirm that it resolves the intended release. The four-project release was validated at the warehouse level and retained as a local candidate for consumer testing.
+
+For the current maintainer commands, see `docs/operations.md` in the platform repository. The portfolio repository’s `PUBLISHING.md` explains how a reviewed Quarto render reaches GitHub Pages.
+
+Next, [what happens when the data changes?](../football-data-updates/index.qmd).

@@ -1,0 +1,66 @@
+---
+title: "Turning an attendance workbook into a relegation panel"
+author: Diggy
+description: "How a single workbook row becomes four observations, and why the same club-season can appear in two relegation windows."
+categories: [Football, Analytics, Football Data Platform]
+draft: true
+execute:
+  enabled: false
+---
+
+Part 3 of [Building a football data platform](../football-data-platform/index.qmd).
+
+Birmingham City drew an average of 22,274 in 2006–07 in the saved data. That season appears twice in my relegation panel. It was the season after the club’s 2005–06 relegation and the season before its 2007–08 relegation. Those are two observations about different events. Each uses a different comparison crowd.
+
+This is the data preparation behind my [post-relegation attendance analysis](../post-relegation-attendance/index.ipynb) and [attendance dataset](../../datasets/too-messy-to-melt/index.ipynb).
+
+## From the workbook to four rows
+
+I compiled season-average attendances in a workbook from European Football Statistics. I paired them with league tiers and end-of-season standings from the Fjelstul English Football Database and a saved recent supplement. The original Attendance project can also collect stadium data from selected Wikipedia pages. The release uses a saved stadium CSV, with separate reviewed fills for missing stadium or capacity fields. [European Football Statistics](https://www.european-football-statistics.co.uk/index1.htm) · [Fjelstul English Football Database](https://github.com/jfjelstul/englishfootball)
+
+One workbook row puts several seasons in neighbouring columns. The parser gives each season its own row with a relative year. The published panel keeps four years, from the season before relegation (`−1`) to the second season after (`+2`). The transformation can consult a further season to determine the last retained year’s outcome. It keeps the workbook sheet and row coordinates in the source table so I can trace the observation back.
+
+The joins start with the club and the relevant season. I normalise labels and use reviewed aliases for identities. An unresolved club goes to review. I also check the standings key before joining, since two standings rows for the same club-season could double a crowd observation. A pending reconciliation preserves the recorded figure. A provisional or validated replacement applies to every event window containing that club-season, and the validated status requires a source URL.
+
+## Follow Birmingham City
+
+Workbook rows 43 and 50 anchor the two relegation events in the candidate. Here is the same crowd figure in both contexts.
+
+| Relegation event | Role of 2006–07 | Crowd in 2006–07 | Event’s baseline crowd | Change |
+| --- | --- | ---: | ---: | ---: |
+| Birmingham City, 2005–06 | One season after | 22,274 | 27,392 | −18.68% |
+| Birmingham City, 2007–08 | One season before | 22,274 | 26,181 | −14.92% |
+
+The calculation is `(crowd − baseline) / baseline`. The reporting export has both a fraction and a display percentage. The analysis keeps usable post-relegation rows with a known outcome group and excludes flagged structural anomalies. Thus the 2006–07 row for the first event can enter the analysis, while the row for the second event serves as pre-event context.
+
+Here’s the lookup I used against the four-project candidate.
+
+```sql
+SELECT Event_Season, Season, Year_vs_Relegation, Attendance,
+       Baseline_Attendance, ROUND(Pct_Change_vs_Baseline_Display, 2) AS pct
+FROM football.rpt_attendance_gold
+WHERE Team = 'Birmingham City' AND Season = '2006-07'
+ORDER BY Event_Season;
+```
+
+## When the relegation-season crowd is missing
+
+The relegation season normally supplies the baseline. For 2020–21 relegations, the workflow can use the previous season if the tier agrees and the stadium and capacity fields compare equal. When both years lack a stadium or capacity value, the rule can still allow substitution and flags the case for review. If the comparison fails, the workflow falls back to the relegation-season value. That value is missing for all three 2020–21 events in this release, and their baselines are missing too.
+
+## Reproduce and update this workflow
+
+From the warehouse checkout, use `build-attendance` with the saved input directory and its verified legacy baseline. Substitute the path to your copy of the legacy release.
+
+```powershell
+$baseline = 'C:\path\to\attendance\outputs\releases\20261107T004657842984Z-549a75f2'
+uv run --locked football-data-platform build-attendance `
+  --input-dir "$baseline\inputs" --baseline $baseline
+```
+
+Start with `marts/attendance/gold_relegation_attendance.parquet`. The preserved baseline has 400 rows across 100 events. Look for both Birmingham City rows above, then check the reconciliation and exclusion audits alongside the output. You can also inspect the shared candidate using the [release walkthrough](../football-data-verification/index.qmd).
+
+To add a season, save the updated workbook and standings as a new input set, update mappings where needed, and review the configured coverage horizon. To correct a historical observation, record the evidence in the reconciliation input and compare every affected event. The command above is a parity replay against the old input bytes. For a standalone structural check of revised files, use `build-attendance` without `--baseline`. A combined release requires an Attendance release that passed comparison against a matching legacy baseline. See [how a data update propagates](../football-data-updates/index.qmd).
+
+The platform maintainer guide is `docs/projects/attendance.md`. Use it with the field dictionary when changing a reconciliation decision or checking an export.
+
+Next, [PKWon and the problem of missing attribution](../football-data-pkwon/index.qmd).

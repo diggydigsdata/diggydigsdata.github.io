@@ -1,0 +1,62 @@
+---
+title: "PKWon and the problem of missing attribution"
+author: Diggy
+description: "How I check penalty data coverage and estimate player credit when the team totals leave attempts unattributed."
+categories: [Football, Analytics, Football Data Platform]
+draft: true
+execute:
+  enabled: false
+---
+
+Part 4 of [Building a football data platform](../football-data-platform/index.qmd).
+
+Suppose a team takes six penalties in a season and the source credits players with winning three. I can estimate how to distribute the remaining three across the team's players when calculating adjusted goals. The data keeps recorded credit and modelled credit in separate fields.
+
+This is the pipeline behind [The Winner Takes Them All](../winner-takes-them-all/index.qmd).
+
+## The inputs and the coverage decision
+
+The original pipeline pairs standard and miscellaneous FBref data. It normalises fields, removes repeated headers and combined-transfer rows from the team-level population, and checks that the paired records join one-to-one. Sportmonks collection adds another route. I check available competitions and statistic types, save season and match responses, and review completed fixtures when a season total needs recovery. The provider selection policy can retain FBref in overlapping competition-seasons and use Sportmonks to fill gaps.
+
+Coverage is checked before treating a sparse blank as zero. If an entire required statistic is absent, or the source gives attempts without evidence that penalties won were recorded, that competition-season needs further work before admission. The admission file records the result. Where available, provider IDs and reviewed mappings help reconcile identities. A transfer can legitimately leave the player with several team rows in the same season.
+
+The warehouse starts with the admitted snapshot. One row represents a player’s original team, competition and performance season. The snapshot also brings in coverage, imputation and source flags. Keeping that population separate from the dashboard gives me a place to inspect the inputs even when a player falls outside the report’s selection.
+
+## Six attempts, three without recorded attribution
+
+In this hypothetical team, one player takes four kicks and two others take one each. The first gets `3 × 4/6 = 2` in modelled credit. The other two get `3 × 1/6 = 0.5` each. The allocations add back to the three unattributed attempts. The warehouse does this separately for each team, competition and season before applying the dashboard's player eligibility filter. This keeps the denominator complete when the report later excludes a player.
+
+To inspect a real example, run this query for Cardiff City in the 2018–19 Premier League. Its players took four attempts in total, and the source credits two penalties won. The query shows recorded and modelled credit by player.
+
+```sql
+SELECT player_name, pens_attempted, pkwon AS recorded_won,
+       modeled_unallocated_penalties AS modelled
+FROM football.rpt_pkwon_player_penalty_allocation_audit
+WHERE team_name = 'Cardiff City'
+  AND comp_name = 'EPL'
+  AND season_name = '2018-2019'
+  AND (pens_attempted > 0 OR pkwon > 0)
+ORDER BY pens_attempted DESC, player_name;
+```
+
+A negative residual is kept in the audit and allocates zero. Players with zero attempts get zero modelled credit. Allocation for other players requires a complete team context. For eligible records with complete penalty attribution inputs, the weighted goals measure adds `0.757 × (recorded + modelled penalties won)` to non-penalty goals. The selected-context calculation applies a floor at actual goals only when summed non-penalty goals plus recorded penalties won reach actual goals and the required totals are known.
+
+## Reproduce and update this workflow
+
+Use the admitted PKWon snapshot and the saved comparison release with `build-combined`, as shown in the [release walkthrough](../football-data-verification/index.qmd). In the four-project candidate, the admitted player fact has 52,086 rows and the dashboard fact has 34,079. Cardiff City’s figures are in the team context and player allocation audit. Use the dashboard fact for underlying totals. The slices table carries four display projections for each fact.
+
+To extend coverage, start in the PKWon checkout. Its `docs/sportmonks.md` shows the collection and recovery commands. The existing CLI can discover what is available and run a coverage audit before collecting a season. These collector commands use the Sportmonks access configured locally.
+
+```powershell
+$runDir = 'data/sportmonks/coverage-review'
+uv run --locked football sportmonks discover --run-dir $runDir
+uv run --locked football sportmonks audit --run-dir $runDir --scope core --from-year 2024
+```
+
+Review the provider and admission decisions, then produce a complete per-team PKWon release that records the new admitted snapshot. The combined build uses the source hashes and reporting outputs from that release. Check all players in any team-season whose residual changes. Dashboard eligibility is evaluated across the chosen snapshot, so a player’s first recorded goal or penalty won can also bring their older contexts into the report. The report retains players with unknown eligibility inputs and flags the uncertainty.
+
+To change the metric, give the new allocation rule a version, keep the same input snapshot for the comparison, and compare both the per-player audit and selected-context rankings. That isolates the effect of the formula from a change in provider coverage.
+
+The platform maintainer guide is `docs/projects/pkwon.md`. It points to the original PKWon collection, admission and consumer guides where those commands still run.
+
+Next, [how I prepared the data for No Fear at That Age](../football-data-no-fear/index.qmd).

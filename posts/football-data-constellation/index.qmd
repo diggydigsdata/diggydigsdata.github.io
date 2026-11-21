@@ -1,0 +1,54 @@
+---
+title: "How four projects fit into one DuckDB schema"
+author: Diggy
+description: "Why the warehouse has one SQL schema, several fact tables, and shared dimensions with explicit keys."
+categories: [Football, Analytics, Football Data Platform]
+draft: true
+execute:
+  enabled: false
+---
+
+Part 7 of [Building a football data platform](../football-data-platform/index.qmd).
+
+When I put Attendance and PKWon together, I wanted the same club to have a consistent identity wherever I had a reliable mapping. Burnley, for example, uses the same team ID in both facts. A crowd in a relegation window and a player’s season statistics still describe different events. That led me to a fact constellation, where facts at different grains share dimensions where the relationship is established.
+
+## One physical schema, three processing stages
+
+All the persistent tables in the candidate live under `football` in DuckDB. Bronze, Silver and Gold describe stages of the build. Bronze is outside the SQL schema, in the saved input files. Silver includes typed tables such as `slv_attendance_workbook`. Gold includes dimensional tables, facts and project reports. Names such as `dim_`, `fct_` and `rpt_` tell me what role a table plays without looking up a separate namespace.
+
+| Table | What a row represents | What it can share |
+| --- | --- | --- |
+| `fct_attendance_event_observation` | One relegation event and relative year | Team, season and competition when available |
+| `fct_player_team_season` | One admitted player, original team, competition and performance season | Player, team, competition and season |
+| `fct_competition_penalty_observation` | One penalty count per source series, snapshot, competition period and measurement scope | Competition period and scope |
+| `fct_match_denominator` | One match count per source series, snapshot, competition period and measurement scope | Competition period and scope |
+| `fct_knockout_shootout_observation` | One competition-edition-tiebreak subset in a snapshot | Competition, period and scope |
+| `fct_final_outcome` | One curated final in a competition and year within a snapshot | Competition, scope and period when mapped |
+
+A tournament edition has its own identifier and a separate played year. The competition-period dimension can describe a regular football season or a tournament edition. I can store both without forcing an international edition into the league season convention.
+
+## What makes a row unique?
+
+I start with the real-world combination that identifies the observation. An Attendance row needs the event and relative year. A club and season alone can legitimately appear again in another event window. Its observation ID encodes the event and relative year as text, and the database separately enforces uniqueness on those two fields.
+
+The period ID `eng-premier-league:season:1992` also encodes the relevant fields as text. The shared penalty count and match denominator IDs hash the source series, snapshot, period and scope. These four fields stay on the row and together are unique. A new snapshot can give me a new observation of an existing period. PKWon’s compatibility competition and season IDs come from sorted row numbers, so a change in the release population can renumber them. I keep all related compatibility exports from one release together.
+
+The build installs keys and selected same-schema foreign keys before export. That catches duplicate keys and broken references. A nullable relationship is useful when the source lacks a reliable identity or period link. The test suite also checks properties of the analysis, such as whether the trend receives the expected denominator.
+
+## Compare at the grain you need
+
+I use the prevalence club rates for competition totals where they exist. For the 1992–93 Premier League the shared period identifies the season, while the source supplies the total and match exposure.
+
+```sql
+SELECT league, season_start, penalty_attempts, matches_played
+FROM football.rpt_prevalence_club_rates
+WHERE league = 'Premier League' AND season_start = 1992;
+```
+
+For a new comparison that starts with detailed facts, I aggregate each fact to the reporting grain before joining. Joining player rows straight to match counts repeats the exposure. Joining the PKWon display slices without a view filter repeats the fact population four times. In this saved release, the underlying dashboard fact sums to 56,210 goals and all the slices sum to 224,840. The fourfold difference is a feature of the display design.
+
+To inspect a table before writing a join, run `describe` on the candidate. The [release walkthrough](../football-data-verification/index.qmd) shows the command. The warehouse repository’s `docs/schema-all-projects.md` records the study grains, references and denominator rules.
+
+The platform repository's `docs/architecture.md` compares the constellation with independent stars and one season-summary table. `docs/schema.md` is the current table inventory and join reference.
+
+Next, [proving the rebuild before switching a dashboard](../football-data-verification/index.qmd).

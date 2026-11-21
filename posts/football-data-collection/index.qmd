@@ -1,0 +1,49 @@
+---
+title: "Where the football data comes from"
+author: Diggy
+description: "A workbook, a Stathead export, API snapshots and curated CSVs all enter the warehouse at different points in their history."
+categories: [Football, Analytics, Football Data Platform]
+draft: true
+execute:
+  enabled: false
+---
+
+Part 2 of [Building a football data platform](../football-data-platform/index.qmd).
+
+If I rerun a chart next year, I want to know which file it used. With a workbook that’s fairly easy to picture. With API pages, provider switches and coverage decisions, the file that reaches the analysis may be several steps removed from what someone first downloaded. I record where the platform takes over for each project.
+
+## Four ways to get data into the build
+
+| Project | How the source was collected | What the platform receives |
+| --- | --- | --- |
+| Attendance | I compiled season-average crowds from European Football Statistics. The Fjelstul English Football Database supplies historical standings. An optional script in the Attendance project extracts stadium and capacity information from Wikipedia season pages. | The workbook, standings and named reference CSVs. The stadium scraper keeps an extracted CSV, a checkpoint and an issues report. I can establish which saved stadium file was used in a build. |
+| PKWon | The upstream workflow pairs FBref standard and miscellaneous tables. The Sportmonks CLI discovers available data, checks coverage, and collects squads and completed-match inputs for review or recovery. | The admitted player-season Parquet, admission CSV, award rankings and reviewable display references. Collection, provider selection and admission still run in the PKWon project. |
+| No Fear at That Age | The starting point is a player-season Stathead/FBref export. The notebooks hold the preparation and the separate hard-coded competition-season match counts. | The exact saved CSV and the original and corrected notebooks. The saved material leaves the precise query filters, extraction date and completeness open. |
+| Penalty prevalence | The article combines historical totals, published extensions and tournament records. The source notes describe the choices behind the compilation. | Four curated CSVs and the relevant calculation scripts. The immediate source for a number is traceable to a saved file and row. For some counts the earlier source trail is incomplete. |
+
+For an example of the existing FBref collection work, see my [ScraperFC notes](../scraper-fc-api-doc/index.qmd). I used the saved exports for this migration. A future ScraperFC adapter would need a coverage check for the exact competitions, seasons and event types I wanted to collect.
+
+## What I mean by Bronze
+
+The attendance workbook is raw **as received by the platform**. Someone already transcribed the football figures into it. The prevalence CSVs are also Bronze inputs even though their values are curated. A PKWon reporting build begins even later, at the admitted snapshot. Earlier Sportmonks caches live upstream and may be redacted, re-serialised responses. The label I give an input needs to reflect which representation I actually have.
+
+Here’s what I look for in an input receipt.
+
+| Question | Evidence I can keep |
+| --- | --- |
+| Which file entered the build? | The received filename and its content hash |
+| Which football population was requested? | The export filters or a non-secret query description, where available |
+| When and how much did I collect? | Retrieval time, expected scope, pagination and completion evidence when the collector provides them |
+| Which rules produced a prepared file? | The collector or preparation version and the admission or reconciliation decisions |
+
+A hash tells me whether the same bytes came back. It can’t tell me whether qualifying rounds were included or a page of results went missing.
+
+## Where things run
+
+The original PKWon collector runs in the PKWon checkout and writes to the run directory I give it. Attendance has its own optional stadium script. A manual export starts with a saved file. I launch the platform build locally from the warehouse checkout and point it to known saved inputs. The platform copies those files into the candidate’s `inputs/` directory. For example, No Fear’s `inputs/nofear/input_receipt.json` records the input paths and hashes for the export and both notebooks. The resulting warehouse and marts stay together under the configured local data root.
+
+A source refresh should produce a new version of an input. A warehouse replay should read specific versions. Keeping those operations separate lets me investigate an old chart even if a provider has since changed its site or revised a count. The [release walkthrough](../football-data-verification/index.qmd) shows how to do that from a saved candidate.
+
+The platform's `docs/acquisition-guide.md` records where collection runs and which saved files feed a build. It is the place to check the handoff before adding a source.
+
+Next, [turning an attendance workbook into a relegation panel](../football-data-attendance/index.qmd).

@@ -1,0 +1,48 @@
+---
+title: "Building a football data platform"
+author: Diggy
+description: "How four football projects came to share a warehouse, and why it kept two different totals for the same Premier League season."
+categories: [Football, Analytics, Football Data Platform]
+draft: true
+execute:
+  enabled: false
+---
+
+How many penalties were taken in the Premier League in 1992–93? The league records 92, which matches my prevalence data. I use prevalence for competition-season totals where it has coverage. The age-conversion study asks a different question and uses its own observed player attempts. [Premier League penalty record](https://www.premierleague.com/en/news/846226/record-of-premier-league-penalties)
+
+The discrepancy shows what I want from a warehouse. I want to be able to trace a number back to its saved source, see what we know about its coverage, and identify the reports that use it. If I find an error in a shared input or rule, I can fix it once and rebuild every report that depends on it.
+
+## The four questions
+
+| Project | Football question | What the project starts with |
+| --- | --- | --- |
+| Attendance | What happens to crowds after a club is relegated? | A hand-compiled workbook and saved standings and reference files |
+| PKWon | How might player rankings change if players received credit for winning penalties? | Saved FBref and Sportmonks data, with reviewed coverage and identities |
+| No Fear at That Age | How does penalty conversion vary with a taker’s recorded age? | A saved Stathead/FBref export and a notebook with match-count references |
+| Penalty prevalence | How often are penalties taken, and how often are games decided by shootouts? | Four curated files with different kinds of counts |
+
+The questions explain the shape of the data. One row in Attendance describes a club at a particular point in a relegation window. One row in PKWon describes a player’s statistics for a team, competition and season. One row in the prevalence finals file describes the outcome of a final. If I want those projects to share a competition or a season, I first need to preserve what each row means.
+
+## From a saved file to a report
+
+Each release keeps an unchanged copy of the files it actually used. That can mean an original workbook, a data export, or a file already prepared by a project. The release records the version we received. Python reads and checks those files, then dbt builds and tests the SQL models in DuckDB. The result contains shared reference tables and separate facts in the `football` schema, plus selected CSV and Parquet outputs.
+
+I use Bronze, Silver and Gold as names for the stages. Bronze holds the files as received. Silver contains useful, typed records with source references and documented exclusions. Gold contains the facts, dimensions and reporting tables. Power BI, Streamlit, notebooks and Quarto can each read the outputs they need from a chosen release.
+
+The first four-project build, `football-all-projects-01`, contains 67 tables. I rebuilt the four projects using files already saved on disk, then checked that the consolidated pipeline reproduced the expected outputs. Holding the input files fixed made it possible to tell whether the migration itself changed a result. The saved release also gives me a reference point when I later correct a source or update a dashboard.
+
+## The series
+
+1. **Building a football data platform**. The overview you’re reading.
+2. [Where the football data comes from](../football-data-collection/index.qmd). The four collection routes and what gets preserved.
+3. [Turning an attendance workbook into a relegation panel](../football-data-attendance/index.qmd). Follow one club through two overlapping event windows.
+4. [PKWon and the problem of missing attribution](../football-data-pkwon/index.qmd). Follow a team’s penalty counts through the allocation model.
+5. [How I prepared the data for No Fear at That Age](../football-data-no-fear/index.qmd). Reproduce an age-band conversion rate and a seasonal trend.
+6. [What counts as a penalty?](../football-data-penalty-prevalence/index.qmd). Compare the two disputed counts and work through the tournament denominators.
+7. [How four projects fit into one DuckDB schema](../football-data-constellation/index.qmd). Get to grips with keys, periods and safe joins.
+8. [Proving the rebuild before switching a dashboard](../football-data-verification/index.qmd). Inspect the build, test results and release controls.
+9. [What happens when the data changes?](../football-data-updates/index.qmd). Trace an update and see what I plan to make easier.
+
+For maintainers with the platform checkout, start at its `README.md`. The current rationale lives in `docs/architecture.md` and the release workflow lives in `docs/operations.md`.
+
+Each project post includes a route back from the report to the input, plus the steps I’d take to extend a season, change a rule or repair a mistake. Start with the collection post if you want to see what actually enters the platform. Start with a project if you already know the football question.

@@ -1,0 +1,55 @@
+---
+title: "How I prepared the data for No Fear at That Age"
+author: Diggy
+description: "From a saved Stathead export to pooled age-band conversion rates, with different coverage for the trend and conversion analyses."
+categories: [Football, Analytics, Football Data Platform]
+draft: true
+execute:
+  enabled: false
+---
+
+Part 5 of [Building a football data platform](../football-data-platform/index.qmd).
+
+The youngest group in my saved penalty data scored 152 times from 201 attempts, a conversion rate of 75.62%. That figure is easy to calculate once I know which rows belong in the group. Getting to those rows meant working through the export, preserving a small correction, and deciding which match counts I needed for a different question about trends.
+
+This is the preparation behind [No Fear at That Age](../no-fear-at-that-age/index.qmd).
+
+## What the export contains
+
+The saved Stathead/FBref file groups players by team, competition and season. It covers the Premier League, La Liga and Champions League in this study, with different starting seasons. The file includes recorded age and counts for attempts, goals and misses. I kept the original and corrected analysis notebooks. This warehouse release uses the corrected review copy as its reproduction baseline. A future refresh still needs to establish the precise Stathead filters, extraction date and full coverage.
+
+The saved bytes contain both UTF-8 and Windows-1252 text. After decoding them, I remove two spreadsheet footer rows and one reviewed exact duplicate for Robbie Fowler. The exclusions audit retains the source row and reason. The prepared record must have a unique player, team, competition and season context within the export. I also test that attempts are positive integers and that goals plus misses equals attempts. The result is 3,327 prepared rows containing 6,772 attempts, 5,281 goals and 1,491 misses.
+
+The source labels can support this study’s grouping. Unresolved player and team IDs stay empty in the warehouse, which prevents a name match from silently joining these records to a different player’s PKWon history.
+
+## Two questions, two denominators
+
+For conversion I add up the goals and attempts in each recorded-age band, then divide the two totals. Each kick contributes one attempt to the denominator. The bands are 20 and under, 21–23, 24–26, 27–29, 30–32 and 33 and over. The age-band table can be read directly from the candidate.
+
+```sql
+SELECT attempts, scored, missed, ROUND(100 * conversion_rate, 2) AS conversion_pct
+FROM football.rpt_nofear_conversion_by_age
+WHERE age_band LIKE '<=20:%';
+```
+
+For the trend I divide attempts by **matches**, at competition-season level. The match counts come from the corrected notebook’s versioned reference. Its Premier League denominator drops from 462 in 1994–95 to 380 in 1995–96 as the league changes format. The candidate’s trend covers 82 competition-seasons through 2023–24. Conversion uses the supplied counts through 2024–25 and doesn’t depend on the match reference. [Premier League match totals](https://www.premierleague.com/en/news/3490140)
+
+```sql
+SELECT season_id, attempts, matches_played,
+       ROUND(penalties_per_match, 4) AS per_match
+FROM football.rpt_nofear_season_trend
+WHERE competition_id = 'eng-premier-league' AND season_id IN (1994, 1995)
+ORDER BY season_id;
+```
+
+The warehouse also prepares grouped binomial model inputs by study player label, competition and age band. The statistical fit belongs to the research analysis. The saved export has enough information to compare the groups in this sample. It lacks fixture, stage, score and kick-time detail, so I can’t separate late equalisers, knockout kicks or shootout pressure from these rows.
+
+## Reproduce and update this workflow
+
+Run `build-combined` with `--nofear-project` pointing to the source checkout with the corrected review copy. The importer reads the saved export at `review-copy/data/raw/NoFearAtThatAge.csv` and parses the match reference from the corrected notebook without running its cells. Follow the [release walkthrough](../football-data-verification/index.qmd) for the full command. Check `marts/nofear/conversion_by_age.parquet` for the 152 goals from 201 attempts and `audits/nofear_exclusions.csv` for the three source rows removed.
+
+To add a season, save the new export and record its filters and extraction date. Extend the match reference and trend cutoff if the new season should appear in the trend. A proposed change to age bands or duplicate treatment deserves a versioned preparation or reporting policy, since it can move historical results even with identical source bytes. Formalising those settings would make the next refresh easier.
+
+The platform maintainer guide is `docs/projects/no-fear.md`. Its architecture link follows the match denominator into the trend model and shows what can fail when a join drops a season.
+
+Next, [what counts as a penalty?](../football-data-penalty-prevalence/index.qmd).

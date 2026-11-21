@@ -1,0 +1,49 @@
+---
+title: "What happens when the data changes?"
+author: Diggy
+description: "How to extend each project, trace an update through the warehouse and decide which consumers should adopt it."
+categories: [Football, Analytics, Football Data Platform]
+draft: true
+execute:
+  enabled: false
+---
+
+Part 9 of [Building a football data platform](../football-data-platform/index.qmd).
+
+A correction to a crowd figure can affect several relegation windows. A new player-season can change who appears in PKWon’s dashboard. A newly recorded penalty miss can change one study’s trend while a second study keeps its own sourced count. The update I make depends on where the data or decision lives.
+
+## Where I make the change
+
+| Project | A routine refresh | A change to the method |
+| --- | --- | --- |
+| Attendance | Save a new workbook and standings set, update reviewed reference files as needed and extend the season horizon. For a historical correction, record it in the reconciliation input. | Version a new outcome or baseline rule and compare all event windows using the affected club-seasons. |
+| PKWon | Collect or recover the competition-season upstream, review provider selection and admission, then use the admitted snapshot. | Version an allocation or eligibility rule. Compare the full team-season audit, the dashboard population and selected-context rankings. |
+| No Fear | Save a new export with the query scope and extraction date. Extend the match reference and trend cutoff if the new season belongs in the trend. | Version a change to an age band or preparation decision. Compare conversion and model inputs on the same source bytes to see the method’s effect. |
+| Penalty prevalence | Edit the curated input at the appropriate grain, record the evidence, and review the fixed coverage checks or VAR windows when extending the club series. | Version a change to the count definition or comparison window and trace it through season, period and pooled rates. |
+
+## Follow one update through the pipeline
+
+Suppose you find a source that supports changing Birmingham City's 2006–07 crowd from 22,274 to 22,300. This is a hypothetical correction. The published reference still records 22,274.
+
+1. Copy the named Attendance input set for a new run and add the reviewed decision to its `attendance_reconciliation.csv`, recording the source. Keep editing that input set while you gather changes for the next release.
+2. When you want updated outputs, run `build-attendance` on the new input set for a standalone check. The importer joins the decision by club and season. It applies the same approved value to both Birmingham City event windows and records each affected row in the reconciliation audit. dbt recalculates each window's percentage, then the runner writes new files.
+3. For a combined release, use a matching verified legacy Attendance baseline. The current combined runner builds a new DuckDB file and recomputes all enabled dbt models from the chosen saved inputs. It can reuse the same source files for unaffected projects. It does not recollect their data. You can batch several corrections into a single release.
+4. Inspect the audit and both revised Birmingham City rows. A change to article prose or dashboard layout with the same data usually needs only a render or dashboard change. To adopt a revised dataset, refresh the consumer using the new verified release path. Keep the previous release path for rollback.
+
+## Two ways an update travels
+
+During a build, the change travels through the model dependencies. The current combined build creates a fresh candidate from saved inputs and recomputes its enabled models. A shared change such as a team or competition mapping deserves a broader comparison because several projects may use it.
+
+After validation, the update travels through **release selection**. A consumer using a pinned release keeps reading that release until it adopts another one. This lets me try a change in one dashboard or article first. For a comparison across projects, I use all relevant tables from the same combined release.
+
+## What I want to make easier
+
+The next step is a build manifest that explicitly pins one input version per project. The current release preserves the input copies it used, but the study flags take source project paths. Being able to declare “new No Fear export, previous inputs for everything else” before a build would make routine updates easier to review and replay.
+
+I’d also move refresh settings such as season horizons and coverage windows into versioned configuration, and generate a change report between releases keyed to the grain of each table. That report should make it easy to see what changed, why I expected it and which downstream reports use it.
+
+A new collector would be an extension of ingestion. It would save a source snapshot and receipt, then let a separate build validate and parse it. A new question can also extend the analytical model. To study penalty pressure, I would need a fixture and an individual attempt record for scored and missed kicks, with stage and match state and a distinct shootout sequence. I’d audit coverage before adding the study. The existing season totals and shootout outcome tables can help describe the football context while the attempt-level evidence is collected.
+
+The platform's `docs/operations.md` covers the current replay and comparison workflow. `docs/decisions.md` tracks improvements still to implement, including input pinning and release change reports.
+
+[Return to the series index](../football-data-platform/index.qmd).
