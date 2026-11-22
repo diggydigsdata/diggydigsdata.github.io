@@ -1,43 +1,166 @@
 ---
-title: "The Winner Takes Them All (Project Map with Power BI Dashboard)"
-date: 2026-01-15 02:02 +0000
-description: "A custom penalties-won goals metric, Python data preparation, MySQL storage and a prototype Power BI dashboard comparing player rankings."
+title: "The Winner Takes Them All"
+date: 2026-11-22
+published-title: "Last updated:"
+description: "A custom metric that reallocates penalty goals to players who drew the foul. Includes a Streamlit app and a Power BI dashboard."
 image: "featured.png"
 image-alt: "Screenshot of a Power BI dashboard showing player rankings based on penalty-won-adjusted goals metrics."
 categories: [Football, Analytics, Python, Power BI, Penalties]
-tags: [data, analytics, hypotheticals, rule changes, basketball, penalties, soccer, football, Power BI]
+tags: [data, analytics, hypotheticals, penalties, soccer, football, Power BI, Streamlit]
 license: "CC BY"
 execute:
+  freeze: false
   echo: false
   output: false
-jupyter: python3
+engine: markdown
 ---
 
-Football credits the *taker* of a penalty, not the player who *won* it. That's why we end up with nicknames like "Penaldo".
+What do Raheem Sterling and Shaquille O'Neal have in common? Quite a lot, actually.
+
+Raheem is the Premier League's greatest ever winner of penalties - with 26. Raheem is also one of the PL's greatest ever goalscorers; with 123 goals, he ranks 20th all-time. Meanwhile, Shaq is one of basketball's greatest ever free throw foul-drawers. He ranks 4th all-time:
+
+1.	Karl Malone	13188
+2.	Wilt Chamberlain	11862
+3.	LeBron James	11735
+4.	Shaquille O'Neal	11252
+
+Source: [https://www.basketball-reference.com/leaders/fta_career.html](https://www.basketball-reference.com/leaders/fta_career.html)
+
+But Shaq and Raheem are also historically bad at converting the chances their drawn fouls create. O'Neal only succeeded with 52% of his attempts. In Premier League play, Sterling has converted 43%. That is abysmal considering the average success rate in the Premier League era is **NOTE - this should be a variable that updates not an absolute: 78.9%.**
+
+Despite Shaq's poor shooting from the free throw line, he was still able to rack up the points. As of 22nd November, 2026 He is the 9th-highest scoring player in NBA history (**still true?**). Where would he rank if Kobe Bryant had taken all of Shaq's fouls? Not as far as you might think, because he was so catastrophically bad at free throws and so prolific at scoring from the field. But games he participated in would have changed dramatically. For the better, one might argue. The phenomenon of 'Hack-A-Shaq' emerged. In essence, it became smarter to foul Shaq and let him miss 1/2 from the free throw line than to let him dunk it for 2 points. But this article takes the view that another problem would have emerged. If Kobe Bryant had taken all of Shaq's free throws, then NBA scoring contests would have been exceptionally dull. He would have topped the statlines year-in, year-out. And this is basically the case in football. Case in point: Harry Kane. Granted, Kane has been excellent for Bayern Munich. But some of the hyperbole around his goalscoring has been overblown. When you have Olise, Musiala and Davies dribbling at defenders, you will win an extraordinary volume of penalties.
+
+And sure enough, Harry was way out in front of the Bundesliga scoring charts in 2024/25. With 26 goals, he surpassed Serhou Guirassy and Patrick Schick by 5 goals (both scored 21). But he's not first if you take away everyone's penalties. That would be Patrick Schick (20), then Guirassy (18), then Harry (17), just 1 ahead of Jonathan Burkardt of Mainz 05, a player I had never heard of. But we aren't here to just count non-penalty goals. We're here to account for all the penalties a team earned that Harry Kane and other designated takers gobble up and fatten their stats with.
+
+Here's how it works.
+Kane won 2 penalties that season, so I am giving him those. But not as goals, as a probability of a goal. Because Kane doesn't alway score. Currently, every player gets 0.757 of a goal, which is the global conversion rate. (Note that this is a temporary solution, and I plan to introduce a smoothed conversion rate that uses a player's individual conversion rate while accounting for their total number of attempts over time.)
+
+So he now has 17 + (2*0.757).
+
+But what happens to those other 6 penalties that he scored? as well as the x number that he missed? he didn't win those, so those goals should go to someone else, right?
+
+Probably. But the PKwon metric that we are using for these calculation only factors fouls. You didn't win a penalty if someone hand-balled your shot. So after we assign players 0.757 of a goal for all their PKwons, we are left with a lot of unaccounted penalties. We subtract the number of PKwons from the total of penalty attempts for every team. Whatever is left (unallocated penalties) are then re-allocated to players based on the likelihood that they would have been handed the ball. Therefore, hand-ball penalties and others that aren't a foul on an individual player are assignined proportionately to a team's designated takers. In the case of Bayern Kane, they took 10 penalties in the Bundesliga. Harry Kane took 9, while Serge Gnabry took 1. 6 of those penalties could be attributed to a player winning them (Kane 2, Olise 2, Sane 1, Musiala 1). The remainder is 4. And that is divided proportionately among Bayern's penalty takers that season, so Kane gets 90% (3.6 penalties), and Gnabry gets 10% (0.4). These are also multiplied by our conversion rate of 0.757.
+
+That gives Harry Kane an adjusted goals total of:
+17 non-penalty goals + 0.757 * (2 penalties won + 3.6 penalties allocated), which is 21.24 goals. Kane still benefits enormously from Bayern's propensity to win penalties even if they aren't accounted for. He gets 2.73 goals that way, exactly twice as many as the second-most fortunate player: Hugo Ekitike..
+
+Consequently, while Kane lags behind Patrick Schick on non-penalty goals plus penalties won (18.51 to 20.76), he does end the season as the leading adjusted goals scorer with 21.24, versus Schick's 21.00, Guirhassy's 20.02 and Burkardt's 17.14.
+
+Now back to Raheem. Despite Sterling winning lots of penalties, he very rarely got to take them. He has only taken 7 in the Premier League; typically, the ball was whipped away from him by Steven Gerrard (32 PL penalties converted at a rate of 78%), or Sergio Aguero (27 PL penalties scored for 81.82% success). Raheem currently ranks 30 in the all-time PL scoring charts with 123 goals. If he took all those penalties, where would he rank?
+
+If we use Raheem's non-penalty goals as a base (120) then add the only penalties he would be entitled to take - 26 - then work out his `PwxG`, or Penalties won to expected goals, he'd have scored 26 * 0.757 more goals or 19.68. Now on 139.68, he'd jump above Son, Anelka, Robbie Keane and Jimmy Floyd Hasselbaink (all of whom took their fair share of penalties) and he'd sit in 16th on 134 PL goals, just behind Jamie Vardy. Oh wait, hasn't Jamie Vardy scored 27 penalties? But he only won 25 of them. So shouldn't his `G-PK+xPwg` be 25 * 0.757 (P.S. If you think Vardy took enough penalties in his career to have a personal, I agree. See Upcoming Features and Current Limitations). He's only *entitled* to 18.92 penalty goals. So he loses 6 and he's down to 138.92 PL goals. Behind Raheem.
+
+| Player   | PL goals incl. pens | Non-pen goals | `PkWon` | PK Conversion % | `xPwG` | `G-PK+xPwG` |
+| -------- | ------------------- | ------------- | ------- | --------------- | ------ | ----------- |
+| Vardy    | 145                 | 118           | 25      | 79.4              | 18.81  | 134.81      |
+| Sterling | 123                 | 120           | 26      | 43              | 11.18  | 131.18      |
+
+## Limitations and Upcoming Fixes
+
+Why do Raheem Sterling and Jamie Vardy get the same **75.7% conversion rate** in the model? Sterling scored **3 of 7** Premier League penalties (42.9%), while Vardy scored **27 of 34** (79.4%). Seven attempts give me much less evidence about Sterling’s ability from the spot than 34 give me about Vardy’s. [Sterling’s Premier League record](https://fbref.com/en/stathead/player_comparison.cgi?comp_type=spec&player_id1=b400bde0&request=1&spec_comps=9) · [Vardy’s Premier League record](https://fbref.com/en/players/45963054/Jamie-Vardy)
+
+Take Gerard Moreno. He also scored **3 of his first 7** league penalties. If I’d used his raw rate at that point, I’d have given him a 42.9% chance of scoring his next kick. He went on to score **20 of his next 23**, bringing his La Liga record to **23 of 30 (76.7%)** by the end of 2025–26. That’s how much a player’s record can move when they keep taking penalties. [Moreno’s La Liga penalty record](https://www.transfermarkt.com/gerard-moreno/elfmetertore/spieler/177467/wettbewerb_id/ES1)
+
+That’s why I plan to use a **smoothed conversion rate**. For a player with only a few attempts, the estimate will lean more heavily on the league average. As a player takes more penalties, their own record will carry more weight. Vardy’s 34 attempts would therefore have more influence on his estimate than Sterling’s seven would have on his.
+
+
+While I am continuing to enrich the dataset (see my article on building a football-analytics data warehouse for more information on the data provenance and engineering behind these projects), the data currently only I don’t have PkWon data further back than 2016/17; otherwise, Alan Shearer’s PL goals record would be under threat from Andy Cole. Only 1 of Cole’s 187 PL goals came from the spot. Whereas 58 of Shearer’s 260 came from the spot. That's a 15 goal buffer. But Cole won a lot of penalties. Nevertheless, we’re going to rewrite the record books as much as possible.
+
+I strongly recommend the Streamlit app nested at the end of this page. Alternatively, if you'd rather use Power BI, I have a dashboard for that too.
+
+If you'd like some clearer direction, here are some interesting vignettes I dug out from my own inspection of the data.
+
+Rewriting Premier League's Top Scorers
+
+ And why stop there? Unfortunately, 
+
+Vignettes
+
+## Limitations
+
+- Data Availability:
+As well as the fact that not every penalty has a PKwon, not every year has the statistic. I originally acquired this metric via FBref, and then supplemented it for more recent seasons via Sportmonks (because FBref no longer supports this statistic). But  this data for the Premier League as far back as the 2016/17 season. My tally from Raheem Sterling includes earlier years - I guess that data exists somewhere because Opta has an article about it. But I don't have those numbers. Anyway, for La Liga, FBref have it untl 2015/16.
+
+- Conversion Rates:
+Hypothetically, if this new rule really came into place, then the specialist penalty takers would necessarily be the players who are most likely to win penalties - that is, attacking players. The data backs this up.
+
+Those players could assume they will win their fair share, whereas defensive players wouldn't. Specialisation would have to fall in line accordingly. Therefore, I will propose assigning a conversion rate based on player positions. *To Do: Get this into SQL so I can join datasets for each year and group by position. In addition, I need to group by position for penalty taking success*. Note: I will do a mini dashboard piece about success rate by position.
+
+Unfortunately, I haven't added positional data for the datasets I downloaded. For wingers and forwards I will assign a value based on the specialists' average: - 78%. For everyone else the value will be based on a middle ground between specialists in club comps and the pressure cooker penalty shootout success rate - that middle ground is roughly 75.75%.
+
+This means that an attacking midfield or forward player who wins a penalty will be treated a specialist and assigned 0.78 expected goals. Everyone else will get 0.7575 expected goals.
+
+Let's take an example. In 2023/24 Anthony Gordon won an extraordinary 6 penalties for Newcastle. As a winger, he gets a 0.78 expected goals value. That means his `xPwG` is 0.78*6, or 4.68 goals.
+
+On the other hand, Jarrad Branthwaite won 1 penalty for Everton. He is a defender, so he gets 0.7575*1 for an `xPwG` of 0.7575 goals.
+
+### **`xPwG`**
+`xPwG`, or Expected penalties won leading to goals, needs some unpacking. I have assigned a value of 0.75% to each penalty. Why?
+
+#### Penalty Conversion Rates
+For another project - No Fear At That Age - I compiled penalty data from:
+
+- Every normal time penalty taken in the Premier League - in other words, since the 1992/1993 season
+- Every normal time penalty taken in the Champions League since the 1999/2000 season
+- Every normal time penalty taken in La Liga since the 1999/2000 season
+
+For this project, I am adding:
+- Every penalty taken in the shootout of a major international tournament.
+
+Interesting that I have 7 less years from La Liga than the Premier League, but 64 more penalties.
+
+* The club data was taken from FBref while the international shootout data comes from [RSSSF](https://www.rsssf.org/miscellaneous/penaltiestour.html)
+
+
+| **League**       | **Total Penalties** |
+| ---------------- | ------------------- |
+| Premier League   | 2892                |
+| La Liga          | 2956                |
+| Champions League | 925                 |
+| Int. Shootouts   | 1907                |
+| **Total**        | **6773**            |
+
+And when it comes to conversion rates, all three leagues are roughly equivalent:
+
+| Competition      | Conversion Rate (%) |
+| ---------------- | ------------------- |
+| Club Comps       | 77.99               |
+| Champions League | 77.19               |
+| Premier League   | 78.84               |
+| La Liga          | 77.40               |
+| Int. Shootouts   | 73.52               |
+
+Unsurprisingly, the international shootouts have worse conversion. Players are more nervous *and* many penalty takers are non-specialist; i.e. they don't take penalties for their club sides.
+
+
+### **`G-PK+xPwg`**
+If we now take Anthony Gordon's non-penalty goals - 11 - and add his `xPwG` we get his `G-PK+xPwg`: 11+4.68. If Anthony Gordon took the penalties he won in 2023/24 we could expect him to score 15.68 goals.
+
+In my analysis to come, I will also deploy `xAG` - expected Assists Leading to Goals. This is not a stat of my own invention and it's a close cousin of expected assists. I will quote the [NY Times](https://www.nytimes.com/athletic/6214991/2025/03/20/erling-haaland-assists-premier-league/) on this:
+>"Where expected assists (xA) considers all passes and the probability that they may ultimately lead to a scoring chance, xAG solely focuses on the passes that directly contribute to an expected goal." 
+
+If Kobe took Shaq's free throws, he would tumble down the scoring charts. Although not by quite as much as you might expect. Shaq was so bad at shooting when 15 feet from the basket - a little over two Shaq's laid head to toe to head to toe - that a new tactic was invented: 'Hack-a-Shaq'. The idea was that if you simply fouled Shaq and put him at the free throw line, he would likely score less points - 1 from his 2 free throw attempts - than if you took the risk of letting the play continue because he'd probably manage to pivot and dunk for 2 points. So, if teams knew Kobe was stepping up with his 83.7% shooting then Shaq would have been hacked a heck of a lot less.
+
+Shaq may be long gone, but this tactic has evolved into a huge problem for the sport.
+
+
+would give him an additional which is a metric I have invented for this article.
+
+And yet, football might stand to learn something from it. No, I'm not about to propose that players deliberately foul each other, but the basic principle of NBA free throws - that the fouled player takes the shot, would be a fascinating addition to the sport. Moreover, I think it would allow for better performance comparisions and minimise the effects of statistics padding caused by players who feast on penalties that their team-mates have earned for them.
 
 This project asks a simple counterfactual:
 
 What would happen if penalties were allocated back to the players who won them? How would that change the way we look at player statlines across seasons, careers or during Balon d'Or discussons?
 
-And why not just give them the full goals? Because this is a counterfactual allocation problem, we have to account for the possibility that they would miss. So my made-up metric is Expected Goals from Penalties Won (xGpw), which is currently fixed at 0.757 for every player, though I do plan to tweak this. Explanation of all that to follow.
-
----
-
-So far, the workflow is:
-
-1. **Bulk scrape** FBref season/competition player data from years where Penalty Kicks Won (PkWon) data is either tracked or deducible. This is the Big 5 Leagues plus the Champions League from 2016/2017.
-2. **Clean + transform** in **pandas** (consistency checks, joins, derived metrics)
-3. **Load into MySQL** using **SQLAlchemy** (from pandas → MySQL)
-4. **Schema work** (dimensions/facts + keys so the model is scalable)
-5. **Publish a demo layer** in **Power BI** (prototype dashboard)
-
-This isn't intended as a one-off analysis — it's a pipeline project. Long-term, I plan to transition this pipeline to a paid football API to ensure scalability and commercial compliance. The data I scraped is just for my experimentation with the above workflow. In future, I intend to make a Shiny dashboard that automatically refreshes data, and fully explorable by site visitors. I will periodically publish small vignettes based on my own exploration. 
-
 ---
 
 ## Dashboard (prototype)
-Here is a small prototype I made in Power Bi.
+Here is a Streamlit dashboard. Prefer Power BI? [Click here](https://app.powerbi.com/view?r=eyJrIjoiNDJkODQ5M2ItMjM4ZC00MzEwLWIzMzgtNWFhOTZjZjQ1M2I1IiwidCI6ImE1MmIxMmI5LTdkYzktNGE3MS05YzQ5LTliZTkyOTIwNzAyZiJ9).
 
-{{< include /_includes/dashboards/pkwon_dashboard.html >}}
+::: {.column-screen}
 
+```{=html}
+{{< include /_includes/dashboards/pkwon-streamlit.html >}}
+```
 
+:::
