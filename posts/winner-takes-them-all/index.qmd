@@ -2,7 +2,7 @@
 title: "The Winner Takes Them All"
 date: 2026-12-01
 published-title: "Last updated:"
-description: "A custom metric that reallocates penalty goals to players who drew the foul. Includes a Streamlit app and a Power BI dashboard."
+description: "Introducing a custom metric that reallocates penalty goals to players who drew the foul. Includes a Streamlit app and a Power BI dashboard."
 image: "featured.png"
 image-alt: "Screenshot of a Power BI dashboard showing player rankings based on penalty-won-adjusted goals metrics."
 categories: [Football, Analytics, Python, Power BI, Penalties]
@@ -12,33 +12,42 @@ execute:
   freeze: false
   echo: false
   output: false
-engine: markdown
+jupyter: python3
 ---
 
-What do Raheem Sterling and Shaquille O'Neal have in common?
+At first glance, the 170 cm Raheem Sterling and 216 cm Shaquille O'Neal don't have much in common. What they do share is their ability to make others foul them (although it's Raheem who stands head and shoulders above the competition here), paired with an inability to score with the resultant shot.  
 
-Raheem Sterling is the Premier League's greatest ever winner of penalties (26, per [Opta](https://theanalyst.com/articles/who-has-won-the-most-penalties-premier-league)). And he's also one of its greatest ever goalscorers, with 123 goals ([Premier League](https://www.premierleague.com/en/news/4455995/erling-haaland-scores-100th-premier-league-goal-in-record-number-of-matches)). Shaq is one of basketball's greatest ever free throw foul-drawers (4th all-time).
+Raheem Sterling is the Premier League's greatest ever winner of penalties (26, per [Opta](https://theanalyst.com/articles/who-has-won-the-most-penalties-premier-league)). Shaq is basketball's 4th greatest free throw foul-drawer (4th all-time). But O'Neal only succeeded with 52% of his attempts, while Sterling has converted 43%. That is abysmal considering the average success rate across Shaq's career in the league was 74.9%, and the Premier League's was 78.84% up to 2023/24. The difference, however, is that Shaq kept taking those free throws when he was fouled. Despite Shaq's poor shooting from the free throw line, he was able to rack up enough points to be, at time of writing, the 10th-highest scoring player in NBA history [^1]. 
 
-And both players have proven historically bad at converting the chances their drawn fouls created. O'Neal only succeeded with 52% of his attempts, while Sterling has converted 43%. That is abysmal considering the average success rate in the Premier League era up to 2023/24 was 78.84%. The difference, however, is that Shaq kept taking those free throws when he was fouled, whereas Sterling kept winning penalties but very rarely got the chance to bolster his goalscoring record because he played alongside 2 specialists:
+[^1]: Imagine if Kobe Bryant had taken all of Shaq's fouls? How far down the list would he have fallen? Not as far as you might think, given he was so catastrophically bad at free throws and so prolific at scoring from the field Despite Shaq taking 1,241 more free throws than Kobe, so bad was his shooting that he actually scored 2,443 less free throws.  
 
-- Gerrard converted 32 league penalties at a rate of 78%, per [FBref](https://fbref.com/en/players/caeb5442/Steven-Gerrard).
-- Sergio Agüero converted 27 at 81.8%, per [FBref](https://fbref.com/en/players/4d034881/Sergio-Aguero).
+  Nevertheless, games he participated in would have changed dramatically. For the better, one might argue, since the the phenomenon of \['Hack-A-Shaq'\](https://en.wikipedia.org/wiki/Hack-a-Shaq) emerged. In essence, it became smarter to foul Shaq and let him miss 1 of 2 from the free throw line than to let him dunk it for 2 points. However, this article takes the view that another problem may have emerged if Kobe Bryant had taken all of Shaq's free throws. Granted, teams would have fouled Shaq less and there'd have been less free throws for him to take. But Kobe would probably have been the league's top scorer every year. As it happened, he didn't finish as regular season top scorer once while the duo played together at the La Lakers.
 
-This project aims to answer the hypothetical: what would happen in an NBA-style system where the fouled player had to take the shot? Was CR7's Penaldo nickname fair? Were flops like Timo Werner mislabeled? And should any Ballon d'Ors have gone to a different player?
+Sterling, by contrast, has had to surrender penalty opportunities to others throughout his career, particularly Steven Gerrard and Sergio Aguero Gerrard and Aguero [^2]. He remains one of its greatest ever goalscorers, with 123 goals ([Premier League](https://www.premierleague.com/en/news/4455995/erling-haaland-scores-100th-premier-league-goal-in-record-number-of-matches)). But should be higher? By my estimates, he perhaps ought to be at least 13th.
 
-This project uses the rarely-spotted PKwon metric (Penalty kicks won as a result of drawn fouls) or calculates it where unavailable via event data. To demonstrate how my counterfactual analysis works, let's use an example.
+[^2]: Gerrard converted 32 league penalties at a rate of 78%, per [FBref](https://fbref.com/en/players/caeb5442/Steven-Gerrard). Sergio Agüero converted 27 at 81.8%, per [FBref](https://fbref.com/en/players/4d034881/Sergio-Aguero). 
+
+Sterling, by contrast kept winning penalties but very rarely got the chance to bolster his goalscoring record because he played alongside 2 specialists in 
+
+Had Sterling taken all the penalties he won and other players only taken those that they had won, I estimate that he would be
+
+## Project Goals
+
+This project aims to answer the hypothetical: what would happen in an NBA-style system where the fouled player has to take the penalty? It endeavours to answer questions like: Was CR7's Penaldo nickname fair? Were flops like Timo Werner mislabeled? Are designated penalty takers actually better than the average player? And should any Ballon d'Ors have gone to a different player?
+
+Especially since VAR, it has felt like penalties are taking over the game. In another article [Penalties through time and space](..\penalties-across-time-and-space\index.qmd), I explore whether this gut feeling I have is true or not. But If we look back through the history backs, we can see how inflated this has made goalscoring stats. For example, the average penalty ratio for the Pichici, Golden Boot and Capocannoniere follows this trendline. The influence of penalties has completely exploded statlines. There are vastly more penalties in the game today. See plot below. And I don't see that changing with VAR in the picture and the murkiness of handball rules.
+
+I use the rarely-spotted PKwon metric (Penalty kicks won as a result of drawn fouls) or calculate it where unavailable via event data. To demonstrate how my counterfactual analysis works, let's use an example.
 
 ## Harry Kane
 
-Granted, Harry Kane has been excellent for Bayern Munich. But some of the hyperbole around his goalscoring has been overblown. When you have Michael Olise, Jamal Musiala and Alphonso Davies dribbling at defenders, you get to feast on a lot of penalties.
+Harry Kane has been so good for Bayern Munich that he just won the Balon d'Or. That said, some of the hyperbole around his goalscoring has been overblown. When you have Michael Olise, Jamal Musiala and Alphonso Davies dribbling at defenders, you get to feast on a lot of penalties.
 
 Sure enough, Harry was way out in front of the Bundesliga scoring charts in 2024–25. With 26 goals, he surpassed Serhou Guirassy and Patrik Schick by five goals (both scored 21, per the [Bundesliga scoring chart](https://www.bundesliga.com/en/bundesliga/stats/players/goals/2024-2025)). Kane scored nine league penalties ([Bundesliga penalty stats](https://www.bundesliga.com/en/bundesliga/stats/players/penalties-scored/2024-2025)). But he's not first if you take away everyone's penalties. That would be Schick (20), then Guirassy (18), then Harry (17), just one ahead of Jonathan Burkardt from Mainz 05, a player I had never heard of.
 
 But we aren't here to just count non-penalty goals. We're here to account for all the penalties a team earned that Harry Kane and other designated takers gobble up and fatten their stats with. Here's how it works.
 
-Kane won two penalties that season, so I am giving him those.[^shaq] But not as goals, as a probability of a goal. Because Kane doesn't always score. *Currently*, every player gets 0.757 of a goal per penalty won. So he now has `17 + (2 × 0.757) = 18.51` goals, rounded.
-
-[^shaq]: In basketball, the fouled player usually takes the free throws ([NBA rules](https://official.nba.com/rule-no-9-free-throws-and-penalties/)). In football, a teammate can take the penalty ([IFAB](https://www.theifab.com/laws/latest/the-penalty-kick/)). Where would Shaquille O’Neal rank if Kobe Bryant had taken all of Shaq’s free throws? O’Neal only succeeded with 52.7% of his attempts ([NBA stats](https://www.nba.com/stats/alltime-leaders?PerMode=Totals&SeasonType=Regular+Season&StatCategory=FTA)).
+Kane won two penalties that season, so I am giving him those. But not as goals, as a probability of a goal. Because Kane doesn't always score. *Currently*, every player gets 0.757 of a goal per penalty won. So he now has `17 + (2 × 0.757) = 18.51` goals, rounded.
 
 But can we give the rest to the players who earned them? Maybe. Truthfully, I don't know. Statistically speaking, you didn't *win* a penalty if someone handled your shot. So after we assign players 0.757 of a goal for all their recorded penalties won, we are left with some unaccounted penalties.
 
@@ -58,16 +67,16 @@ Now let's apply it to the Premier League's all-time top scorers list to demonstr
 
 Despite winning 26 penalties in the Premier League, Sterling only took 7 ([FBref](https://fbref.com/en/players/b400bde0/all_comps/)).
 
-If we use Raheem's non-penalty goals as a base (120) and give him credit for the 26 penalties he won, he'd have scored `26 × 0.757` more goals, or 19.68. Now he's on 139.68 Premier League goals.
+Raheem Sterling is joint 20th on the Premier League’s all-time scoring list with 123 goals. If we use his non-penalty goals as a base (120) and give him credit for the 26 penalties he won, he'd have scored `26 × 0.757` more goals, or 19.68. Now he's on 139.68 Premier League goals.
 
-By contrast, Jamie Vardy has scored 27 penalties, but *only* won 25 (Opta). So he's *entitled* to 18.93 penalty goals. That puts him on 136.93. *Behind* Raheem.
+Jamie Vardy is 14th with 145 goals. He scored 27 penalties and won 25 (Opta), which gives him 18.93 goals of credit and an adjusted total of 136.93. Replacing just their two totals on the all-time list puts Sterling 15th and Vardy 16th.
 
-| Player          | Premier League goals | Non-penalty goals | Penalties won | Credit for recorded wins | Goals with recorded-wins credit |
-| --------------- | -------------------: | ----------------: | ------------: | -----------------------: | -----------------------------: |
-| Raheem Sterling |                  123 |               120 |            26 |                    19.68 |                         139.68 |
-| Jamie Vardy     |                  145 |               118 |            25 |                    18.93 |                         136.93 |
+| Player | Premier League goals | Non-penalty goals | Penalties won | Credit for recorded wins | Goals with recorded-wins credit |
+|------------|-----------:|-----------:|-----------:|-----------:|-----------:|
+| Raheem Sterling | 123 | 120 | 26 | 19.68 | 139.68 |
+| Jamie Vardy | 145 | 118 | 25 | 18.93 | 136.93 |
 
-If it strikes you as unfair that Vardy and Sterling get the same conversion rate despite their demonstrated penalty taking abilities, I agree and you should see Limitation 1.
+If it strikes you as unfair that Vardy and Sterling get the same conversion rate despite their demonstrated penalty taking abilities, I agree and you should see [Limitation 1](#limitation-1). If you're wondering why I haven't included allocated penalties, see [Limitation 2](#limitation-2).
 
 Career goals from the [Premier League](https://www.premierleague.com/en/news/4455995/erling-haaland-scores-100th-premier-league-goal-in-record-number-of-matches), non-penalty goals from FBref’s [Sterling](https://fbref.com/en/players/b400bde0/all_comps/) and [Vardy](https://fbref.com/en/players/45963054/Jamie-Vardy) records, and penalties won from [Opta](https://theanalyst.com/articles/who-has-won-the-most-penalties-premier-league).
 
@@ -77,14 +86,211 @@ We can't rewrite the whole Premier League record books with the data I have beca
 
 Shearer's record of 260 includes 56 from the spot. While his non-penalty total is still well ahead of Cole (204 to 186, per the [Premier League](https://www.premierleague.com/en/news/3972306)), it's a lot closer than you might think. And it turns the tide in favour of Cole on a per-90 basis (minutes from FBref’s [Cole](https://fbref.com/en/players/b6638a2c/all_comps/Andy-Cole-Stats---All-Competitions) and [Shearer](https://fbref.com/en/players/438b3a51/Alan-Shearer) records).
 
-| Player       | Premier League goals per 90 | Premier League non-penalty goals per 90 |
-| ------------ | --------------------------: | --------------------------------------: |
-| Andy Cole    |                       0.532 |                               **0.529** |
-| Alan Shearer |                   **0.612** |                                   0.480 |
+| Player | Premier League goals per 90 | Premier League non-penalty goals per 90 |
+|------------------|---------------------:|-------------------------------:|
+| Andy Cole | 0.532 | **0.529** |
+| Alan Shearer | **0.612** | 0.480 |
+
+## How much do top scorers rely on penalties?
+
+From 1992/93 to 2025/26, I looked at the share of goals scored from penalties by the leading scorers in the Premier League, La Liga and Serie A. Hover over a season to see the winners and their goal totals. When players tie for top scorer, I average their penalty shares first. The dashed line gives each league equal weight.
+
+```{python}
+#| label: fig-top-scorer-penalty-share
+#| fig-cap: "Season-by-season penalty shares for each league, with the three-league average in each panel."
+#| echo: true
+#| code-fold: true
+#| output: true
+
+from html import escape
+from pathlib import Path
+
+from IPython.display import HTML, display
+import pandas as pd
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
+
+winners = pd.read_csv(Path("top-scorer-penalties.csv"))
+winners["penalty_share"] = winners["penalty_goals"] / winners["goals"]
+winners["hover"] = [
+    f"{escape(row.player)}: {row.penalty_goals} penalty goals / {row.goals} goals"
+    for row in winners.itertuples(index=False)
+]
+
+# Each joint winner counts equally within their league and season.
+league_seasons = winners.groupby(["season_start", "league"]).agg(
+    penalty_share=("penalty_share", "mean"),
+    hover=("hover", "<br>".join),
+)
+shares = league_seasons["penalty_share"].unstack()
+league_colors = {
+    "Premier League": "#1d5b9c",
+    "La Liga": "#b64721",
+    "Serie A": "#1b7461",
+}
+average = "Three-league average"
+colors = {**league_colors, average: "#34343a"}
+shares[average] = shares[list(league_colors)].mean(axis=1, skipna=False)
+
+season_starts = shares.index
+seasons = [f"{year}/{(year + 1) % 100:02d}" for year in season_starts]
+tick_seasons = [*seasons[::5], seasons[-1]]
+tooltips = league_seasons["hover"].unstack()
+tooltips[average] = tooltips.apply(
+    lambda row: "<br><br>".join(
+        f"<b>{league}</b><br>{row[league]}" for league in league_colors
+    ),
+    axis=1,
+)
+
+fig = make_subplots(
+    rows=3, cols=1, shared_xaxes=True, shared_yaxes="all",
+    subplot_titles=list(league_colors), vertical_spacing=0.09,
+)
+for row, league in enumerate(league_colors, start=1):
+    for label in (league, average):
+        is_average = label == average
+        fig.add_scatter(
+            name=label,
+            x=seasons,
+            y=shares[label],
+            customdata=tooltips[label],
+            mode="lines+markers",
+            line=dict(color=colors[label], width=2, dash="dash" if is_average else "solid"),
+            marker=dict(size=5),
+            showlegend=is_average and row == 1,
+            hovertemplate=(
+                f"<b>{label} · %{{x}}</b><br>"
+                "Penalty share: %{y:.1%}<br><br>"
+                "%{customdata}<extra></extra>"
+            ),
+            row=row,
+            col=1,
+        )
+
+fig.update_xaxes(type="category", tickvals=tick_seasons)
+fig.update_xaxes(title_text="Season", row=3, col=1)
+fig.update_yaxes(tickformat=".0%", range=[0, shares.max().max() * 1.06], showticklabels=True)
+fig.update_yaxes(title_text="Share of goals from penalties", row=2, col=1)
+fig.update_layout(
+    template="plotly_white",
+    height=790,
+    hovermode="closest",
+    legend=dict(orientation="h", x=0, y=1.05, yanchor="bottom",
+                itemclick=False, itemdoubleclick=False),
+    margin=dict(l=68, r=18, t=86, b=60),
+)
+display(HTML(fig.to_html(
+    full_html=False,
+    include_plotlyjs=True,
+    div_id="top-scorer-penalty-share",
+    config=dict(responsive=True, displaylogo=False, scrollZoom=False),
+)))
+```
+
+Each panel below shows a centered five-season moving average for one league and the three-league average. All use the same percentage scale. The first and last points use three seasons, and the points next to them use four.
+
+```{python}
+#| label: fig-top-scorer-penalty-trends
+#| fig-cap: "Five-season moving averages, with the three-league average dashed in each panel."
+#| fig-alt: "Three stacked panels share a percentage scale. Each compares a league’s smoothed penalty share with the three-league average."
+#| echo: true
+#| code-fold: true
+#| output: true
+
+import matplotlib.pyplot as plt
+from matplotlib.ticker import PercentFormatter
+
+smoothed_shares = shares.rolling(window=5, center=True, min_periods=3).mean()
+trend, axes = plt.subplots(
+    3, 1, figsize=(9, 7.5), sharex=True, sharey=True, layout="constrained"
+)
+for ax, (league, color) in zip(axes, league_colors.items(), strict=True):
+    ax.plot(season_starts, smoothed_shares[league], color=color, linewidth=2)
+    ax.plot(
+        season_starts,
+        smoothed_shares[average],
+        color=colors[average],
+        linewidth=1.8,
+        linestyle="--",
+    )
+    ax.set_title(league, loc="left")
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.tick_params(axis="both", length=0)
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", color="#e1e4e6")
+
+shared_axis = axes[0]
+tick_years = [*season_starts[::10], season_starts[-1]]
+shared_axis.set_xticks(tick_years, [*seasons[::10], seasons[-1]])
+shared_axis.set_xlim(season_starts[0], season_starts[-1])
+shared_axis.set_ylim(bottom=0)
+shared_axis.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+trend.supxlabel("Season")
+trend.supylabel("Share of goals from penalties")
+plt.show()
+```
+
+*Sources:* [Eurofotbal's historical scorer tables](https://noproxy.eurofotbal.cz/laliga/1992-1993/statistiky/tabulka-strelcu/) and [Transfermarkt match events via Kaggle](https://www.kaggle.com/datasets/davidcariboo/player-scores). The 1992/93 La Liga figure uses Eurofotbal's six penalties for Bebeto. A [contemporary EFE report](https://prensahistorica.mcu.es/ca/catalogo_imagenes/grupo.do?path=8020064#page=28) gives five.
+
+### Before and after VAR
+
+I compared the seven seasons before VAR with the first seven seasons using it in each league. VAR started in [2019/20 in the Premier League](https://www.premierleague.com/en/news/1293198), [2018/19 in La Liga](https://assets.laliga.com/assets/2019/12/03/originals/6e7aeb878a39b98325cf4f74e2bd7cf4.pdf#page=54), and [2017/18 in Serie A](https://www.figc.it/media/155462/2021_bi_ingl_completo_web.pdf#page=131).
+
+```{python}
+#| label: var-era-comparison
+#| echo: true
+#| code-fold: true
+#| output: true
+
+from IPython.display import Markdown
+import statsmodels.formula.api as smf
+
+var_starts = {"Premier League": 2019, "La Liga": 2018, "Serie A": 2017}
+aligned = pd.concat(
+    {league: shares[league].rename(index=lambda year: year - debut)
+     for league, debut in var_starts.items()},
+    axis=1,
+)
+var_data = (100 * aligned.mean(axis=1, skipna=False)).to_frame("share")
+var_data["var_era"] = (var_data.index >= 0).astype(int)
+
+def compare_eras(window):
+    model = smf.ols("share ~ var_era", data=window).fit(
+        cov_type="HAC", cov_kwds={"maxlags": 1, "use_correction": True}, use_t=True
+    )
+    pre, post = window.groupby("var_era")["share"].mean()
+    difference = model.params["var_era"]
+    low, high = model.conf_int().loc["var_era"]
+    return pre, post, difference, low, high, model.pvalues["var_era"]
+
+pre, post, difference, low, high, p = compare_eras(var_data.loc[-7:6])
+without_debut = var_data.loc[-6:6].drop(index=0)
+_, _, sensitivity, sensitivity_low, sensitivity_high, _ = compare_eras(without_debut)
+
+display(Markdown(
+    f"Across the three leagues, penalties accounted for **{pre:.2f}%** of top scorers’ "
+    f"goals before VAR and **{post:.2f}%** in the VAR era. The difference was "
+    f"**{difference:.2f} percentage points** (95% confidence interval "
+    f"{low:.2f} to {high:.2f}, p = {p:.3f}), using standard errors that allow "
+    "for correlation between adjacent season observations.\n\n"
+    f"Comparing six seasons on either side and skipping the debut, the difference "
+    f"was **{sensitivity:.2f} percentage points** (95% confidence interval "
+    f"{sensitivity_low:.2f} to {sensitivity_high:.2f}). The comparison measures "
+    "the difference between the two eras. Other changes over the same period "
+    "could also have contributed."
+))
+```
+
+## Coverage
+
+The dataset I constructed contains PKwon data for the Big 5 leagues (France, Spain, Germany, Italy, England), the Champions League, and the 3 biggest international competitions (World Cup, Copa America, European Championships). It runs from 2016/17 to 2025/26.
 
 ## Limitations and upcoming fixes
 
-1. Why do Raheem Sterling and Jamie Vardy get the same **75.7% conversion rate** in the model? Sterling scored **3 of 7** Premier League penalties (42.9%, per [FBref](https://fbref.com/en/players/b400bde0/all_comps/)), while Vardy scored **27 of 34** (79.4%, per [FBref](https://fbref.com/en/players/45963054/Jamie-Vardy)). Seven attempts give me much less evidence about Sterling’s ability from the spot than 34 give me about Vardy’s. However, the sample sizes (particularly Sterling's) remain low. And that's a problem. Here's Gerard Moreno to explain.
+### Limitation 1. Fixed conversion rates {#limitation-1}
+
+Why do Raheem Sterling and Jamie Vardy get the same **75.7% conversion rate** in the model? Sterling scored **3 of 7** Premier League penalties (42.9%, per [FBref](https://fbref.com/en/players/b400bde0/all_comps/)), while Vardy scored **27 of 34** (79.4%, per [FBref](https://fbref.com/en/players/45963054/Jamie-Vardy)). Seven attempts give me much less evidence about Sterling’s ability from the spot than 34 give me about Vardy’s. However, the sample sizes (particularly Sterling's) remain low. And that's a problem. Here's Gerard Moreno to explain.
 
 <!-- TODO: Generate the Premier League benchmark and its coverage period from the source data when the sample is refreshed. -->
 
@@ -94,23 +300,23 @@ To mitigate this, I plan to use a **smoothed conversion rate**. For a player wit
 
 A conversion curve for players who have no penalty history at all could be based on positions. Hypothetically, if this NBA-style rule really came into place, then the specialist penalty takers would be the players who are most likely to win penalties - that is, attacking players. Those players could assume they will win their fair share, whereas defensive players wouldn't. Conversion would likely respond, such that position could be used to better predict success.
 
-2. My Premier League PKWon data starts in 2016–17. Coverage varies by competition and season. The dashboard calculates adjusted goals where the data supplies the team penalty attempts and the recorded penalties won needed for the allocation.
+### Limitation 2. Data coverage and penalty allocation {#limitation-2}
 
-That's when I could first find the PKwon statistic (or compute it from event data), but clearly Opta and others have data that stretches further back. For example, I am missing the 6 PKwons from Jamie Vardy's title-winning 2015/16 season. And I'm missing 5 penalties that Sterling won across his spells at Liverpool and City. While I am continuing to enrich the dataset (see my article on building a football-analytics data warehouse for more information on the data provenance and engineering behind these projects), I'm not sure I will get reliable data that predates 2016. But I know it's out there, because Opta records Andrew Johnson's 8 penalties won from the 2004/05 season as its all-time single-season record.
+My Premier League PKWon data starts in 2016–17. Coverage varies by competition and season. The dashboard calculates adjusted goals where the data supplies the team penalty attempts and the recorded penalties won needed for the allocation.
 
-For the Sterling–Vardy career comparison, I used Opta’s published Premier League totals for penalties won. I don't have granular data across a whole season and so I can't allocate the leftover penalty residual (for example, Jamie Vardy has a residual of 2, which I can't allocate). Opta credits Vardy with seven penalties won in Leicester’s title-winning 2015–16 season, a year before my coverage starts ([Opta’s single-season figures](https://theanalyst.com/articles/who-has-won-the-most-penalties-premier-league)), so the data might be out there but I just have scattered aggregates.
+That's when I could first find the PKwon statistic (or compute it from event data), but Opta’s coverage stretches further back. For example, Opta credits Jamie Vardy with seven penalties won in Leicester’s title-winning 2015/16 season and Andrew Johnson with a single-season record of eight in 2004/05. And I'm missing 5 penalties that Sterling won across his spells at Liverpool and City. While I am continuing to enrich the dataset (see my article on building a football-analytics data warehouse for more information on the data provenance and engineering behind these projects), I'm not sure I will get reliable data that predates 2016. [Opta’s single-season figures](https://theanalyst.com/articles/who-has-won-the-most-penalties-premier-league)
 
-## Coverage
-
-The dataset I constructed contains PKwon data for the Big 5 leagues (France, Spain, Germany, Italy, England), the Champions League, and the 3 biggest international competitions (World Cup, Copa America, European Championships). It runs from 2016/17 to 2025/26.
+For the Sterling–Vardy career comparison, I used Opta’s published Premier League totals for penalties won. I don't have granular data across a whole season and so I can't allocate the leftover penalty residual (for example, Jamie Vardy has a residual of 2, which I can't allocate).
 
 ## Explore the data
 
 If you can look past those limitations, you might like to explore the data. To do your own data-digging, I suggest [the Streamlit app](https://winner-takes-them-all.streamlit.app/). But if you'd rather use Power BI, I have [a dashboard for that too](https://app.powerbi.com/view?r=eyJrIjoiNDJkODQ5M2ItMjM4ZC00MzEwLWIzMzgtNWFhOTZjZjQ1M2I1IiwidCI6ImE1MmIxMmI5LTdkYzktNGE3MS05YzQ5LTliZTkyOTIwNzAyZiJ9).
 
-*Data sources:* The club data was taken from FBref, while the international shootout data comes from [RSSSF](https://www.rsssf.org/miscellaneous/penaltiestour.html).
+*Data sources:* The club data was taken from FBref and Sportmonks while the international shootout data comes from [RSSSF](https://www.rsssf.org/miscellaneous/penaltiestour.html).
 
-If you're interested in reading some vignettes that I plucked out from my own deep-dives, check out these posts:
+I will shortly publish four follow-up vignettes:
 
-- "Was Timo Werner Actually Better than Cole Palmer?"
-- "Ballon D'Out of Order"
+-   "Was Timo Werner Actually Better than Cole Palmer?"
+-   "Ballon D'Out of Order"
+-   "Are ‘designated’ penalty takers any better than the deputies?"
+-   "Rewriting the record books: The PL's Top 25 Scorers"

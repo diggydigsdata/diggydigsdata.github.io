@@ -212,7 +212,7 @@ The metric that is the easiest to isolate as a corollary for fear is the penalty
 
 This is part of a series of analyses I'm doing where I fixate on penalties. It just drives me crazy how prevalent they are. It increasingly like every final is decided on penalties and every match a penalty is awarded. And it's not just because of VAR. These increases have been ongoing for some time. See @fig-penalties-per-match. Or the interactive version @fig-penalties-per-match-plotly, though I haven't added many leagues so there's not much to play around with. At time of writing, Harry Kane is having the season of his life - so the story goes - with 14 goals in 7 games. Astonishing, yes, but 6 of those have been penalties... Without penalties he's at 8 in 7, which is still very good but well short of his current Dixie Dean trajectory. Anyway, I digress. If you're interested, my main project is this one:
 
-1. What would happen if players who won the penalties were the only ones who got to take them? https://eoind.github.io/analytics/football/penalty_takers/
+1. What would happen if players who won the penalties were the only ones who got to take them? See (..\winner-takes-them-all\index.qmd)
 2. And now for... are young players really fearless? What does the penalty data say? (read on to find out!)
 
 ```{python}

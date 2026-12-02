@@ -5,6 +5,7 @@ date: '2026-11-17'
 description: "Penalty trends before and after VAR, finals decided by shootouts, and the Premier League’s lower penalty rate compared with the rest of the Big Five."
 categories: [Football, Analytics, Penalties, Plotly]
 bibliography: references.json
+draft: true
 citeproc: true
 link-citations: true
 ---
@@ -13,7 +14,7 @@ The 2018 World Cup had 28 penalties in regulation across 64 matches, the highest
 
 European club football shows a more sustained increase, with differences between leagues. Across the Big Five, the 2025–26 penalty rate was above the average for the seasons they share in the 1990s. England’s Premier League (EPL) also had the lowest penalty rate of the five over the latest five completed seasons.
 
-## A World Cup peak that faded
+## VAR Spikes
 
 {{< include _generated/international-chart.qmd >}}
 
