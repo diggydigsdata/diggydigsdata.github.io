@@ -19,16 +19,8 @@ format:
 website:
   repo-actions: false
 ---
-
-<div class="project-meta" aria-label="Project details">
-  <span><strong>MSc Data Science</strong></span>
-  <span>Completed portfolio project</span>
-  <span>Python · Power BI</span>
-  <span>Data through December 2025</span>
-</div>
-
 ::: {.callout-note}
-This Power BI dashboard has recently been updated, so it contains data until June 2026. The below content still needs to be updated a it reflects the earlier dashboard which stopped on December 31 2025. Detailed documentation of the data engineering for this dataset will follow in a separate article.
+This Power BI dashboard has recently been updated, so it contains data until June 2026. The below content still needs to be updated as it reflects the earlier dashboard which stopped on December 31 2025. Detailed documentation of the data engineering for this dataset will follow in a separate article.
 :::  
 
 I completed this project as part of my MSc in Data Science to explore the size of Northern Ireland's hospital waiting lists, the distribution of long waits and differences between trusts and services. My work brought together Python data preparation, a reporting model and an interactive Power BI dashboard.
@@ -45,7 +37,7 @@ The report below examines the **position at 31 December 2025**, using releases p
 {{< include /_includes/dashboards/waiting_lists_dashboard.html >}}
 :::
 
-[Open the dashboard in Power BI](https://app.powerbi.com/view?r=eyJrIjoiYzE0YjY4MjgtODlkZC00NTk4LWE5ZjQtNjI0NmYxODhhZDRmIiwidCI6ImE1MmIxMmI5LTdkYzktNGE3MS05YzQ5LTliZTkyOTIwNzAyZiJ9) for a larger view, or if the embedded report does not load. Explore trust, specialty and diagnostic-service breakdowns, with the selected quarter and population in view.
+[Open the dashboard in Power BI](https://app.powerbi.com/view?r=eyJrIjoiNGJkMzVjZTUtODg3Mi00ZGYyLWE1NTEtODgwZjdkNzVhNDc2IiwidCI6ImE1MmIxMmI5LTdkYzktNGE3MS05YzQ5LTliZTkyOTIwNzAyZiJ9&pageName=e554da5e6255d1eedd86) for a larger view, or if the embedded report does not load. Explore trust, specialty and diagnostic-service breakdowns, with the selected quarter and population in view.
 
 ## Main findings {#conclusions}
 
