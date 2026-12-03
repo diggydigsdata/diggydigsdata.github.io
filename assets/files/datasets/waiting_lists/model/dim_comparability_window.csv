@@ -1,0 +1,5 @@
+comparability_window_id,comparability_flag,start,end,purpose
+1,pre_benchmark_window,2018-09-30,2023-09-30,Historical pre-transition context
+2,transition_caveat,2023-12-31,2025-06-30,"Transition period, observational only"
+3,encompass_comparable,2025-09-30,,All comparable encompass quarters (>= ENCOMPASS_START)
+4,out_of_scope,,,Outside benchmark and encompass comparable windows

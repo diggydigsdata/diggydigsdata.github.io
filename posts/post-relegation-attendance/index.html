@@ -8,9 +8,9 @@
 
 <meta name="author" content="Diggy">
 <meta name="dcterms.date" content="2025-11-01">
-<meta name="description" content="Dishing the data dirt on post-relegation loyalty.">
+<meta name="description" content="A relegation-attendance dataset build, Python analysis and Power BI dashboard, with the football story, methodology, data dictionary and downloadable tables.">
 
-<title>Fair-Weather Fans? – Diggy Digs Data</title>
+<title>Fair-Weather Fans? Relegation and Attendance Churn – Diggy Digs Data</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -89,11 +89,14 @@ gtag('config', 'G-HNQKPVKC29', { 'anonymize_ip': true});
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
-<meta property="og:title" content="Fair-Weather Fans? – Diggy Digs Data">
-<meta property="og:description" content="Dishing the data dirt on post-relegation loyalty.">
-<meta property="og:image" content="https://diggydigsdata.github.io/posts/post-relegation-attendance/featured.jpg">
+<link rel="stylesheet" href="../../assets/css/project.css">
+<meta property="og:title" content="Fair-Weather Fans? Relegation and Attendance Churn – Diggy Digs Data">
+<meta property="og:description" content="A relegation-attendance dataset build, Python analysis and Power BI dashboard, with the football story, methodology, data dictionary and downloadable tables.">
+<meta property="og:image" content="https://diggydigsdata.github.io/posts/post-relegation-attendance/dashboard.png">
 <meta property="og:site_name" content="Diggy Digs Data">
-<meta property="og:image:alt" content="A picture of Stadion Za Lužánkami, formerly the 50,000 capacity home ground of Zbrojovka Brno, and now an overgrown jungle.">
+<meta property="og:image:height" content="827">
+<meta property="og:image:width" content="1399">
+<meta property="og:image:alt" content="A snapshot of the Power BI dashboard used in this story.">
 </head>
 
 <body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -277,8 +280,8 @@ gtag('config', 'G-HNQKPVKC29', { 'anonymize_ip': true});
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../datasets/index.html"> 
-<span class="menu-text">Datasets</span></a>
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Articles</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../about.html"> 
@@ -311,15 +314,18 @@ gtag('config', 'G-HNQKPVKC29', { 'anonymize_ip': true});
 <header id="title-block-header" class="quarto-title-block default page-columns page-full">
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
-      <h1 class="title">Fair-Weather Fans?</h1>
+      <h1 class="title">Fair-Weather Fans? Relegation and Attendance Churn</h1>
                   <div>
         <div class="description">
-          Dishing the data dirt on post-relegation loyalty.
+          A relegation-attendance dataset build, Python analysis and Power BI dashboard, with the football story, methodology, data dictionary and downloadable tables.
         </div>
       </div>
                           <div class="quarto-categories">
                 <div class="quarto-category">Football</div>
                 <div class="quarto-category">Analytics</div>
+                <div class="quarto-category">Data Engineering</div>
+                <div class="quarto-category">Python</div>
+                <div class="quarto-category">Power BI</div>
               </div>
                   </div>
   </div>
@@ -341,6 +347,12 @@ gtag('config', 'G-HNQKPVKC29', { 'anonymize_ip': true});
       </div>
     </div>
     
+      <div>
+      <div class="quarto-title-meta-heading">Modified</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date-modified">November 7, 2026</p>
+      </div>
+    </div>
       
     </div>
     
@@ -350,54 +362,38 @@ gtag('config', 'G-HNQKPVKC29', { 'anonymize_ip': true});
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
+    <h2 id="toc-title">On this project</h2>
    
-  <ul>
-  <li><a href="#yoyometer" id="toc-yoyometer" class="nav-link active" data-scroll-target="#yoyometer">Yoyometer</a></li>
-  <li><a href="#methodology" id="toc-methodology" class="nav-link" data-scroll-target="#methodology">Methodology</a>
   <ul class="collapse">
-  <li><a href="#data-collection" id="toc-data-collection" class="nav-link" data-scroll-target="#data-collection">Data Collection</a></li>
-  <li><a href="#dataset" id="toc-dataset" class="nav-link" data-scroll-target="#dataset">Dataset</a></li>
-  </ul></li>
-  <li><a href="#analysis" id="toc-analysis" class="nav-link" data-scroll-target="#analysis">Analysis</a>
-  <ul class="collapse">
-  <li><a href="#increased-attendance-after-relegation" id="toc-increased-attendance-after-relegation" class="nav-link" data-scroll-target="#increased-attendance-after-relegation">Increased attendance after relegation?</a></li>
-  </ul></li>
-  <li><a href="#anomalies" id="toc-anomalies" class="nav-link" data-scroll-target="#anomalies">Anomalies</a>
-  <ul class="collapse">
-  <li><a href="#outlier-hunt-using-the-1.5-iqr-rule" id="toc-outlier-hunt-using-the-1.5-iqr-rule" class="nav-link" data-scroll-target="#outlier-hunt-using-the-1.5-iqr-rule">Outlier Hunt Using the 1.5 * IQR Rule</a></li>
-  <li><a href="#case-by-case-anomaly-handling" id="toc-case-by-case-anomaly-handling" class="nav-link" data-scroll-target="#case-by-case-anomaly-handling">Case-by-Case Anomaly Handling</a></li>
-  </ul></li>
-  <li><a href="#the-toxicity-factor-when-loyalty-snaps-and-when-it-doesnt" id="toc-the-toxicity-factor-when-loyalty-snaps-and-when-it-doesnt" class="nav-link" data-scroll-target="#the-toxicity-factor-when-loyalty-snaps-and-when-it-doesnt">The Toxicity Factor: When Loyalty Snaps (and When It Doesn’t)</a></li>
-  <li><a href="#a-results-business" id="toc-a-results-business" class="nav-link" data-scroll-target="#a-results-business">A Results Business</a></li>
-  <li><a href="#would-champagne-football-help" id="toc-would-champagne-football-help" class="nav-link" data-scroll-target="#would-champagne-football-help">Would champagne football help?</a></li>
-  <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions">Conclusions</a></li>
-  <li><a href="#sources-1" id="toc-sources-1" class="nav-link" data-scroll-target="#sources-1">Sources:</a></li>
+  <li><a href="#dashboard" id="toc-dashboard" class="nav-link active" data-scroll-target="#dashboard">Explore the dashboard</a></li>
+  <li><a href="#findings" id="toc-findings" class="nav-link" data-scroll-target="#findings">Main findings</a></li>
+  <li><a href="#analysis" id="toc-analysis" class="nav-link" data-scroll-target="#analysis">The relegation story</a></li>
+  <li><a href="#interpretation" id="toc-interpretation" class="nav-link" data-scroll-target="#interpretation">Interpretation and limitations</a></li>
+  <li><a href="#dataset-build" id="toc-dataset-build" class="nav-link" data-scroll-target="#dataset-build">Building the dataset</a></li>
+  <li><a href="#resources" id="toc-resources" class="nav-link" data-scroll-target="#resources">Data, code and references</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/diggydigsdata/diggydigsdata.github.io/blob/main/posts/post-relegation-attendance/index.ipynb" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
+<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/diggydigsdata/diggydigsdata.github.io/blob/main/posts/post-relegation-attendance/index.ipynb" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content quarto-banner-title-block" id="quarto-document-content">
+<main class="content quarto-banner-title-block page-columns page-full" id="quarto-document-content">
 
 
 
 
 
 
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<div class="project-meta" aria-label="Project details">
+<p><span><strong>Football analytics</strong></span> <span>Analysis and dataset build</span> <span>Python · Power BI</span> <span>Season-level attendance</span></p>
 </div>
-<div class="callout-title-container flex-fill">
-Important
+<p>What happens to a club’s home crowds when it leaves the Premier League? This project combines the relegation story in <strong>Fair-Weather Fans?</strong> with the dataset build documented in <strong>Too Messy to Melt</strong>. I assembled a four-season event panel, prepared it in Python and explored the results through analysis and a Power BI dashboard.</p>
+<div class="project-jumps">
+<p><a href="#findings">Main findings</a> · <a href="#analysis">The relegation story</a> · <a href="#interpretation">Interpretation</a> · <a href="#dataset-build">Dataset build</a> · <a href="#resources">Data and code</a></p>
 </div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Dataset Versioning: v0.1 (Deprecated) → v0.2 (Beta)</strong> This dataset is currently being upgraded to include bug fixes and new features. While the data linked below is the source for the original <a href="../../posts/post-relegation-attendance/index.html">Relegation Attendance Churn article</a>, the post will be updated once the stable v0.2 release is finalized.</p>
-<p><strong>Preview</strong>: A Power BI dashboard is available using the v0.2 Beta.</p>
+<section id="dashboard" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="dashboard">Explore the dashboard</h2>
+<div class="column-page project-dashboard">
 <div class="pbi-container">
-<p><iframe title="attendance churn 1 page" src="https://app.powerbi.com/view?r=eyJrIjoiMWU0MWE1NDAtMjQyZS00NWFhLTlmMzEtNjQzNTU2Zjg5MWVlIiwidCI6ImE1MmIxMmI5LTdkYzktNGE3MS05YzQ5LTliZTkyOTIwNzAyZiJ9&amp;pageName=c4059cc5f8204c0a41b7" allowfullscreen="true"> </iframe></p>
+<p><iframe title="Premier League relegation and attendance dashboard" src="https://app.powerbi.com/view?r=eyJrIjoiMWU0MWE1NDAtMjQyZS00NWFhLTlmMzEtNjQzNTU2Zjg5MWVlIiwidCI6ImE1MmIxMmI5LTdkYzktNGE3MS05YzQ5LTliZTkyOTIwNzAyZiJ9&amp;pageName=c4059cc5f8204c0a41b7" allowfullscreen="true"> </iframe></p>
 </div>
 <style>
   .pbi-container {
@@ -418,281 +414,116 @@ Important
     border: 0;
   }
 </style>
-<p>Full release notes and documentation for the v0.1 to v0.2 transition will be included when v0.2 is stable.</p>
-<p><strong>Beta Downloads:</strong><br>
-- Patch file for 24/25 performance data: <a href="assets/files/datasets/too_messy_to_melt/standings24_25.csv">standings24_25.csv</a><br>
-- Silver (tidy): <a href="assets/files/datasets/too_messy_to_melt/silver_relegation_attendance.csv">silver_relegation_attendance.csv</a><br>
-- Stadium capacities: <a href="assets/files/datasets/too_messy_to_melt/gold_dim_stadiums_pyramid.csv">gold_dim_stadiums_pyramid.csv</a><br>
-- Gold (analytics-ready): <a href="assets/files/datasets/too_messy_to_melt/gold_relegation_attendance.parquet">gold_relegation_attendance.parquet</a></p>
-<p><em>Note: The pipeline utilises Databricks’ <a href="https://www.databricks.com/glossary/medallion-architecture">Medallion Architecure</a> (Bronze/Silver/Gold).</em></p>
 </div>
-</div>
-<p>I’m a Burnley fan - and, with our recent promotion to the Premier League (and impending relegation), we are firmly consolidated as a yoyo club par excellence. In fact, we rank joint-4th with Sunderland on the Yoyo-meter (below). So what better time to assess of the impacts of relegation from the Premier League? Because it’s never too early to plan ahead.</p>
-<p>In this article, I’ll be exploring if, how and for how long Premier League relegation disrupts attendances. We’ll also examine some mitigating factors. Does attractive football help maintain attendances? Is mid-table mediocrity worse for attendances than being mired in a relegation dogfight?</p>
-<p>The dataset I have designed for this project combines a few different online resources and also engineers some variables. You can read an in-depth article about how it was produced and download it <a href="../too-messy-to-melt/">here</a>. This article gives a much briefer overview of my methodology, the dataset design and some limitations. Of course, you can also skip straight to the <a href="#analysis">analysis section</a>.</p>
-<section id="yoyometer" class="level3">
-<h3 class="anchored" data-anchor-id="yoyometer">Yoyometer</h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 27%">
-<col style="width: 20%">
-<col style="width: 31%">
-<col style="width: 20%">
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Club</strong></th>
-<th><strong>PL Relegations</strong></th>
-<th><strong>Championship Promotions</strong></th>
-<th><strong>Current League</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Norwich City</strong></td>
-<td>6</td>
-<td>5</td>
-<td>Championship</td>
-</tr>
-<tr class="even">
-<td><strong>Burnley</strong></td>
-<td>5</td>
-<td>5</td>
-<td>Championship</td>
-</tr>
-<tr class="odd">
-<td><strong>Leicester City</strong></td>
-<td>5</td>
-<td>5</td>
-<td>League 1</td>
-</tr>
-<tr class="even">
-<td><strong>West Bromwich Albion</strong></td>
-<td>5</td>
-<td>5</td>
-<td>Championship</td>
-</tr>
-<tr class="odd">
-<td><strong>West Ham United</strong></td>
-<td>5</td>
-<td>3</td>
-<td>Championship</td>
-</tr>
-<tr class="even">
-<td><strong>Sunderland</strong></td>
-<td>4</td>
-<td>5</td>
-<td>Premier League</td>
-</tr>
-<tr class="odd">
-<td><strong>Crystal Palace</strong></td>
-<td>4</td>
-<td>4</td>
-<td>Premier League</td>
-</tr>
-<tr class="even">
-<td><strong>Middlesbrough</strong></td>
-<td>4</td>
-<td>4</td>
-<td>Championship</td>
-</tr>
-<tr class="odd">
-<td><strong>Watford</strong></td>
-<td>4</td>
-<td>4</td>
-<td>Championship</td>
-</tr>
-<tr class="even">
-<td><strong>Sheffield United</strong></td>
-<td>4</td>
-<td>3</td>
-<td>Championship</td>
-</tr>
-<tr class="odd">
-<td><strong>Hull</strong></td>
-<td>3</td>
-<td>4</td>
-<td>Premier League</td>
-</tr>
-<tr class="even">
-<td><strong>Wolves</strong></td>
-<td>3</td>
-<td>3</td>
-<td>Championship</td>
-</tr>
-</tbody>
-</table>
+<p><a href="https://app.powerbi.com/view?r=eyJrIjoiMWU0MWE1NDAtMjQyZS00NWFhLTlmMzEtNjQzNTU2Zjg5MWVlIiwidCI6ImE1MmIxMmI5LTdkYzktNGE3MS05YzQ5LTliZTkyOTIwNzAyZiJ9&amp;pageName=c4059cc5f8204c0a41b7">Open the dashboard in Power BI</a> for a larger view, or if the embedded report does not load.</p>
 </section>
-<section id="methodology" class="level2">
-<h2 class="anchored" data-anchor-id="methodology">Methodology</h2>
-<section id="data-collection" class="level3">
-<h3 class="anchored" data-anchor-id="data-collection">Data Collection</h3>
-<p>For this project, I gathered attendance, league position, and performance data for every club relegated from the Premier League, spanning a four-year period for each event:</p>
-<ol type="1">
-<li>Year -1: The season before the Premier League relegation season.</li>
-<li>Year 0: The Premier League season that resulted in relegation.</li>
-<li>Year +1: The first season after relegation (in the Championship).</li>
-<li>Year +2: The second season after relegation.</li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>A temporary fifth year of data (Year +3) was programmatically generated to extract the league tier, which is used to determine the final outcome of the Year +2 season. After achieving that, the temporary Year +3 data was dropped.</p>
-</div>
-</div>
-<section id="sources" class="level4">
-<h4 class="anchored" data-anchor-id="sources">Sources</h4>
-<ol type="1">
-<li><p>For <strong>Attendance data</strong>, I referenced <a href="https://www.european-football-statistics.co.uk/index1.htm">European-Football-Statistics.co.uk</a>.</p></li>
-<li><p>For both <strong>Position</strong> and <strong>Performance</strong> data I relied on the <a href="https://www.github.com/jfjelstul/englishfootball">Fjelstul English Football Database</a>, which is a comprehensive catalogue of English Football from 1888-2024. I used a small section from the standings dataset, but he also has datasets covering seasons, teams, matches, and appearances. Worth a look if you have a project in mind.</p></li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Dr.&nbsp;Fjelstul’s database is copyrighted (“© 2024 Joshua C. Fjelstul, Ph.D.”) but accessible via the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode">CC-BY-SA 4.0 license</a>. I will also be making my own dataset available under the same CC-BY-SA 4.0 license.</p>
-</div>
-</div>
-</section>
-</section>
-<section id="dataset" class="level3">
-<h3 class="anchored" data-anchor-id="dataset">Dataset</h3>
-<p>In addition to merging attendance data with position data and performance data, some key features of the dataset had to be engineered. I needed <code>Year_vs_Relegation</code> and <code>Year_End_Outcome</code> columns in order to group by season outcomes and to track attendance over time. Below is a snapshot of the final, tidy dataset. The current panel contains 400 observations across 100 relegation events.</p>
-<section id="limitations" class="level4">
-<h4 class="anchored" data-anchor-id="limitations">Limitations</h4>
-<p>As tidy as it is, there are still some pretty big limitations to this dataset:</p>
-<p><strong>Season-Level Granularity</strong>:<br>
-- The dataset aggregates data at the season level, meaning any within-season events—such as managerial changes, mid-season form swings, or cup runs—are not captured.</p>
-<p><strong>Loss of Match-Level Variability</strong>:<br>
-- Attendance figures are averaged per season, so high- or low-attendance matches (e.g., local derbies) are smoothed out.</p>
-<p><strong>External Influences Aren’t Captured</strong> (with the exception of COVID) - Factors such as weather, ticket pricing, fan protests, or extraordinary events (e.g., stadium closures) are not included. These could all contribute to unexplained variance in attendance. However, I do think that over a season, these sorts of things tend to balance themselves out. Except for COVID and stadium reconstructions, which both need special handling.</p>
-<p><strong>Handling COVID-19</strong><br>
-- A quick note on the elephant in the stadium: the 2019-20 and 2020-21 seasons. Since many games were played with zero or partial attendance, including them as “0” would catastrophically skew the averages. To prevent this, the data cleaning pipeline explicitly searches for any attendance data marked “COVID” and converts it to a null value (<code>pd.NA</code>). All subsequent averaging functions automatically ignore these null values, so the analysis is not contaminated by seasons played behind closed doors.</p>
-<p><strong>Handling Stadium Anomalies</strong> The pipeline flags 4 major structural anomalies where attendance was dictated by stadium construction, not fan sentiment or on-pitch performance:</p>
-<ol type="1">
-<li><p>Middlesbrough (1993-94): Attendance artificially plummeted due to a stadium rebuild.</p></li>
-<li><p>Sunderland (1997-98): Attendance saw a massive, artificial spike from moving to the new Stadium of Light.</p></li>
-<li><p>Leicester City (2002-03): A similar spike occurred when the club moved to the Walkers Stadium (now called the King Power Stadium).</p></li>
-<li><p>Bolton Wanderers (1997-98): Attendance increased after the move to the Reebok Stadium.</p></li>
-</ol>
-<p>To prevent these outliers from skewing my interpretations, the corresponding relegation events were flagged and excluded from the filtered plots. Unless I specifically mention their inclusion, you can safely assume they were filtered out of the analysis.</p>
-</section>
-<section id="downloadable" class="level4">
-<h4 class="anchored" data-anchor-id="downloadable">Downloadable</h4>
-<p>If you still want the dataset for analysis after all that, or you’re wondering why I keep calling things tidy, then check out <a href="../too-messy-to-melt/">Too Messy to Melt</a> for a technical guide to how this dataset was constructed. Or you can inspect the data dictionary and grab the downloadable dataset straight from my GitHub.</p>
-</section>
-</section>
+<section id="findings" class="level2">
+<h2 class="anchored" data-anchor-id="findings">Main findings</h2>
+<ul>
+<li><strong>Crowds did not always fall after relegation.</strong> In the saved panel, 10 events had higher average attendance in the first post-relegation season. Stadium changes and club circumstances matter when interpreting those increases.</li>
+<li><strong>The outcome groups tell different stories.</strong> The analysis compares clubs that returned to the Premier League, stayed in the Championship or dropped into League One, with structural stadium anomalies excluded from the grouped comparisons.</li>
+<li><strong>The dataset is part of the project.</strong> The panel contains 400 rows across 100 relegation events, pairing attendance with season performance, event-relative years, baseline choices and reporting flags.</li>
+</ul>
 </section>
 <section id="analysis" class="level2">
-<h2 class="anchored" data-anchor-id="analysis">Analysis</h2>
+<h2 class="anchored" data-anchor-id="analysis">The relegation story</h2>
+<p>I’m a Burnley fan, so the relationship between relegation, promotion and supporter loyalty is personal. I wanted to investigate if, how and for how long leaving the Premier League disrupts attendances. Does attractive football help maintain crowds? Do clubs that bounce straight back have a different experience from those that remain in the Championship?</p>
+<p>The analysis follows the relegation season and the two seasons after it, using the event panel described in the <a href="../..\datasets/too-messy-to-melt/">dataset-build write-up</a>.</p>
 <section id="increased-attendance-after-relegation" class="level3">
 <h3 class="anchored" data-anchor-id="increased-attendance-after-relegation">Increased attendance after relegation?</h3>
 <p>Let’s start on a positive note. On 10 occasions, teams managed to increase their average attendance in the first season (Y+1) immediately following relegation.</p>
-<div id="cell-8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-08T19:00:59.909996Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-08T19:00:59.909012Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-08T19:01:00.106476Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-08T19:01:00.102579Z&quot;}}" data-cap="Table 1: Teams with Increased Attendance in Year +1" data-execution_count="3">
-<div class="cell-output cell-output-display" data-execution_count="3">
+<div id="cell-04" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-08T19:00:59.909996Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-08T19:00:59.909012Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-08T19:01:00.106476Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-08T19:01:00.102579Z&quot;}}" data-cap="Table 1: Teams with Increased Attendance in Year +1" data-execution_count="2">
+<div class="cell-output cell-output-display" data-execution_count="2">
 <style type="text/css">
 </style>
 
-<table id="T_876f7" class="caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<table id="T_9a9e3" class="caption-top table table-sm table-striped small" data-quarto-postprocess="true">
 <thead>
 <tr class="header">
-<th id="T_876f7_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Team</th>
-<th id="T_876f7_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Championship Season</th>
-<th id="T_876f7_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Attendance</th>
-<th id="T_876f7_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Previous Year (PL)</th>
-<th id="T_876f7_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Increase (%)</th>
+<th id="T_9a9e3_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Team</th>
+<th id="T_9a9e3_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Championship Season</th>
+<th id="T_9a9e3_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Attendance</th>
+<th id="T_9a9e3_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Previous Year (PL)</th>
+<th id="T_9a9e3_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Increase (%)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td id="T_876f7_row0_col0" class="data row0 col0">Sunderland</td>
-<td id="T_876f7_row0_col1" class="data row0 col1">1997-98</td>
-<td id="T_876f7_row0_col2" class="data row0 col2">33,492</td>
-<td id="T_876f7_row0_col3" class="data row0 col3">20,865</td>
-<td id="T_876f7_row0_col4" class="data row0 col4">60.52</td>
+<td id="T_9a9e3_row0_col0" class="data row0 col0">Sunderland</td>
+<td id="T_9a9e3_row0_col1" class="data row0 col1">1997-98</td>
+<td id="T_9a9e3_row0_col2" class="data row0 col2">33,492</td>
+<td id="T_9a9e3_row0_col3" class="data row0 col3">20,865</td>
+<td id="T_9a9e3_row0_col4" class="data row0 col4">60.52</td>
 </tr>
 <tr class="even">
-<td id="T_876f7_row1_col0" class="data row1 col0">Leicester City</td>
-<td id="T_876f7_row1_col1" class="data row1 col1">2002-03</td>
-<td id="T_876f7_row1_col2" class="data row1 col2">29,231</td>
-<td id="T_876f7_row1_col3" class="data row1 col3">19,835</td>
-<td id="T_876f7_row1_col4" class="data row1 col4">47.37</td>
+<td id="T_9a9e3_row1_col0" class="data row1 col0">Leicester City</td>
+<td id="T_9a9e3_row1_col1" class="data row1 col1">2002-03</td>
+<td id="T_9a9e3_row1_col2" class="data row1 col2">29,231</td>
+<td id="T_9a9e3_row1_col3" class="data row1 col3">19,835</td>
+<td id="T_9a9e3_row1_col4" class="data row1 col4">47.37</td>
 </tr>
 <tr class="odd">
-<td id="T_876f7_row2_col0" class="data row2 col0">Nottingham Forest</td>
-<td id="T_876f7_row2_col1" class="data row2 col1">1993-94</td>
-<td id="T_876f7_row2_col2" class="data row2 col2">23,051</td>
-<td id="T_876f7_row2_col3" class="data row2 col3">21,910</td>
-<td id="T_876f7_row2_col4" class="data row2 col4">5.21</td>
+<td id="T_9a9e3_row2_col0" class="data row2 col0">Nottingham Forest</td>
+<td id="T_9a9e3_row2_col1" class="data row2 col1">1993-94</td>
+<td id="T_9a9e3_row2_col2" class="data row2 col2">23,051</td>
+<td id="T_9a9e3_row2_col3" class="data row2 col3">21,910</td>
+<td id="T_9a9e3_row2_col4" class="data row2 col4">5.21</td>
 </tr>
 <tr class="even">
-<td id="T_876f7_row3_col0" class="data row3 col0">Ipswich Town</td>
-<td id="T_876f7_row3_col1" class="data row3 col1">2002-03</td>
-<td id="T_876f7_row3_col2" class="data row3 col2">25,455</td>
-<td id="T_876f7_row3_col3" class="data row3 col3">24,426</td>
-<td id="T_876f7_row3_col4" class="data row3 col4">4.21</td>
+<td id="T_9a9e3_row3_col0" class="data row3 col0">Ipswich Town</td>
+<td id="T_9a9e3_row3_col1" class="data row3 col1">2002-03</td>
+<td id="T_9a9e3_row3_col2" class="data row3 col2">25,455</td>
+<td id="T_9a9e3_row3_col3" class="data row3 col3">24,426</td>
+<td id="T_9a9e3_row3_col4" class="data row3 col4">4.21</td>
 </tr>
 <tr class="odd">
-<td id="T_876f7_row4_col0" class="data row4 col0">Burnley</td>
-<td id="T_876f7_row4_col1" class="data row4 col1">2022-23</td>
-<td id="T_876f7_row4_col2" class="data row4 col2">19,953</td>
-<td id="T_876f7_row4_col3" class="data row4 col3">19,399</td>
-<td id="T_876f7_row4_col4" class="data row4 col4">2.86</td>
+<td id="T_9a9e3_row4_col0" class="data row4 col0">Burnley</td>
+<td id="T_9a9e3_row4_col1" class="data row4 col1">2022-23</td>
+<td id="T_9a9e3_row4_col2" class="data row4 col2">19,953</td>
+<td id="T_9a9e3_row4_col3" class="data row4 col3">19,399</td>
+<td id="T_9a9e3_row4_col4" class="data row4 col4">2.86</td>
 </tr>
 <tr class="even">
-<td id="T_876f7_row5_col0" class="data row5 col0">Newcastle United</td>
-<td id="T_876f7_row5_col1" class="data row5 col1">2016-17</td>
-<td id="T_876f7_row5_col2" class="data row5 col2">51,106</td>
-<td id="T_876f7_row5_col3" class="data row5 col3">49,754</td>
-<td id="T_876f7_row5_col4" class="data row5 col4">2.72</td>
+<td id="T_9a9e3_row5_col0" class="data row5 col0">Newcastle United</td>
+<td id="T_9a9e3_row5_col1" class="data row5 col1">2016-17</td>
+<td id="T_9a9e3_row5_col2" class="data row5 col2">51,106</td>
+<td id="T_9a9e3_row5_col3" class="data row5 col3">49,754</td>
+<td id="T_9a9e3_row5_col4" class="data row5 col4">2.72</td>
 </tr>
 <tr class="odd">
-<td id="T_876f7_row6_col0" class="data row6 col0">Norwich City</td>
-<td id="T_876f7_row6_col1" class="data row6 col1">2005-06</td>
-<td id="T_876f7_row6_col2" class="data row6 col2">24,952</td>
-<td id="T_876f7_row6_col3" class="data row6 col3">24,350</td>
-<td id="T_876f7_row6_col4" class="data row6 col4">2.47</td>
+<td id="T_9a9e3_row6_col0" class="data row6 col0">Norwich City</td>
+<td id="T_9a9e3_row6_col1" class="data row6 col1">2005-06</td>
+<td id="T_9a9e3_row6_col2" class="data row6 col2">24,952</td>
+<td id="T_9a9e3_row6_col3" class="data row6 col3">24,350</td>
+<td id="T_9a9e3_row6_col4" class="data row6 col4">2.47</td>
 </tr>
 <tr class="even">
-<td id="T_876f7_row7_col0" class="data row7 col0">Crystal Palace</td>
-<td id="T_876f7_row7_col1" class="data row7 col1">1995-96</td>
-<td id="T_876f7_row7_col2" class="data row7 col2">15,248</td>
-<td id="T_876f7_row7_col3" class="data row7 col3">14,992</td>
-<td id="T_876f7_row7_col4" class="data row7 col4">1.71</td>
+<td id="T_9a9e3_row7_col0" class="data row7 col0">Crystal Palace</td>
+<td id="T_9a9e3_row7_col1" class="data row7 col1">1995-96</td>
+<td id="T_9a9e3_row7_col2" class="data row7 col2">15,248</td>
+<td id="T_9a9e3_row7_col3" class="data row7 col3">14,992</td>
+<td id="T_9a9e3_row7_col4" class="data row7 col4">1.71</td>
 </tr>
 <tr class="odd">
-<td id="T_876f7_row8_col0" class="data row8 col0">Luton Town</td>
-<td id="T_876f7_row8_col1" class="data row8 col1">2024-25</td>
-<td id="T_876f7_row8_col2" class="data row8 col2">11,420</td>
-<td id="T_876f7_row8_col3" class="data row8 col3">11,244</td>
-<td id="T_876f7_row8_col4" class="data row8 col4">1.57</td>
+<td id="T_9a9e3_row8_col0" class="data row8 col0">Luton Town</td>
+<td id="T_9a9e3_row8_col1" class="data row8 col1">2024-25</td>
+<td id="T_9a9e3_row8_col2" class="data row8 col2">11,420</td>
+<td id="T_9a9e3_row8_col3" class="data row8 col3">11,244</td>
+<td id="T_9a9e3_row8_col4" class="data row8 col4">1.57</td>
 </tr>
 <tr class="even">
-<td id="T_876f7_row9_col0" class="data row9 col0">Middlesbrough</td>
-<td id="T_876f7_row9_col1" class="data row9 col1">1997-98</td>
-<td id="T_876f7_row9_col2" class="data row9 col2">29,994</td>
-<td id="T_876f7_row9_col3" class="data row9 col3">29,848</td>
-<td id="T_876f7_row9_col4" class="data row9 col4">0.49</td>
+<td id="T_9a9e3_row9_col0" class="data row9 col0">Middlesbrough</td>
+<td id="T_9a9e3_row9_col1" class="data row9 col1">1997-98</td>
+<td id="T_9a9e3_row9_col2" class="data row9 col2">29,994</td>
+<td id="T_9a9e3_row9_col3" class="data row9 col3">29,848</td>
+<td id="T_9a9e3_row9_col4" class="data row9 col4">0.49</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 <p>And I have to give a shoutout to Burnley and, indeed, to Vincent Kompany because he certainly galvanised the supporters that season.</p>
-<p>A couple teams really jump out. Both Sunderland and Leicester City moved into new stadia the year after their relegation, and this gave them a considerable bump. They must have been absolutely packing out their stadia the season prior and had supporters banging down the doors to get in. Sunderland even managed to add 5,253 supporters to their tally the season after relegation, despite the fact that they were still stuck in the Championship. Leicester also increased attendances in 2003-04, by 1,752 to 30,983. But they spent that season in the Premier League, so it’s less startling to see an increase.</p>
+<p>A couple teams really jump out. Both Sunderland and Leicester City moved into new stadia the year after their relegation, and this gave them a considerable bump. They must have been absolutely packing out their stadia the season prior and had supporters banging down the doors to get in. Sunderland even managed to add 5,253 supporters between the first and second post-relegation seasons, despite remaining in the Championship. Leicester also increased attendances in 2003-04, by 1,752 to 30,983. But they spent that season in the Premier League, so it’s less startling to see an increase.</p>
 <p>Newcastle also catch the eye, but not just because their 51,106 fans in 2016-17 is an extraordinary number - everyone knows Newcastle is a football-mad city. What’s truly insightful is comparing their two most recent relegations.</p>
 <ul>
 <li><p>After relegation in 2009, the club saw a significant 11.0% <em>drop</em> in average attendance.</p></li>
@@ -703,123 +534,126 @@ Note
 <p>2016-17 was the polar opposite. Similar to how Burnley fell under the spell of Vincent Kompany in 2022/23, Newcastle fans had a great relationship with Rafael Benitez, even if Mike Ashley was still as loathed as ever. Benitez was hired towards the end of their 2015/16 relegation season and it was considered quite a coup to attract this Champions League-winning manager to a Championship-bound club. So the fans showed their appreciation during his first full season in charge with record-breaking attendances.</p>
 <!--Typically, we start to see the cracks in season 2 outside the top flight. Filtering out teams like Leicester who were promoted at the first attempt and had Premier League fixtures to pull in the fans, only 6 teams see attendance figures in the black by season 2.-->
 </section>
-</section>
-<section id="anomalies" class="level2">
-<h2 class="anchored" data-anchor-id="anomalies">Anomalies</h2>
+<section id="anomalies" class="level3">
+<h3 class="anchored" data-anchor-id="anomalies">Anomalies</h3>
 <p>Those positive stories are, unfortunately, anomalies. And they are not the only ones. A box plot of all post-relegation data (Y+1 and Y+2) shows the wild variance in outcomes.</p>
-<div id="cell-11" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-08T19:01:00.115101Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-08T19:01:00.113851Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-08T19:01:00.961813Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-08T19:01:00.957257Z&quot;}}" data-fig-format="png" data-execution_count="4">
+<div id="cell-07" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-08T19:01:00.115101Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-08T19:01:00.113851Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-08T19:01:00.961813Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-08T19:01:00.957257Z&quot;}}" data-fig-format="png" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="index_files/figure-html/cell-5-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="index_files/figure-html/cell-4-output-1.png" class="img-fluid figure-img"></p>
 <figcaption>Distribution of attendance change (Y+1 &amp; Y+2) by outcome, including all outliers and sample sizes.</figcaption>
 </figure>
 </div>
 </div>
 </div>
+<details class="project-detail">
+<summary>
+How the outliers and stadium cases were reviewed
+</summary>
 <p>The plot above clearly shows several extreme statistical outliers (the dots) that are skewing the data. To understand what they are, we can use the <code>1.5 * IQR</code> rule (the same logic the box plot uses) to print a list of them.</p>
-<section id="outlier-hunt-using-the-1.5-iqr-rule" class="level3">
-<h3 class="anchored" data-anchor-id="outlier-hunt-using-the-1.5-iqr-rule">Outlier Hunt Using the 1.5 * IQR Rule</h3>
-<div id="cell-13" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-08T19:01:00.969205Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-08T19:01:00.968204Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-08T19:01:01.090196Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-08T19:01:01.087258Z&quot;}}" data-execution_count="5">
-<div class="cell-output cell-output-display" data-execution_count="5">
+<section id="outlier-hunt-using-the-1.5-iqr-rule" class="level4">
+<h4 class="anchored" data-anchor-id="outlier-hunt-using-the-1.5-iqr-rule">Outlier Hunt Using the 1.5 * IQR Rule</h4>
+<div id="cell-10" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-08T19:01:00.969205Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-08T19:01:00.968204Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-08T19:01:01.090196Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-08T19:01:01.087258Z&quot;}}" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="4">
 <style type="text/css">
 </style>
 
-<table id="T_950cf" class="caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<table id="T_287ea" class="caption-top table table-sm table-striped small" data-quarto-postprocess="true">
 <thead>
 <tr class="header">
-<th id="T_950cf_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Outcome</th>
-<th id="T_950cf_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Team</th>
-<th id="T_950cf_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Season</th>
-<th id="T_950cf_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Year</th>
-<th id="T_950cf_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Change vs baseline (%)</th>
+<th id="T_287ea_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Outcome</th>
+<th id="T_287ea_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Team</th>
+<th id="T_287ea_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Season</th>
+<th id="T_287ea_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Year</th>
+<th id="T_287ea_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Change vs baseline (%)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td id="T_950cf_row0_col0" class="data row0 col0">Survived</td>
-<td id="T_950cf_row0_col1" class="data row0 col1">Sunderland</td>
-<td id="T_950cf_row0_col2" class="data row0 col2">1998-99</td>
-<td id="T_950cf_row0_col3" class="data row0 col3">2</td>
-<td id="T_950cf_row0_col4" class="data row0 col4">+85.7</td>
+<td id="T_287ea_row0_col0" class="data row0 col0">Survived</td>
+<td id="T_287ea_row0_col1" class="data row0 col1">Sunderland</td>
+<td id="T_287ea_row0_col2" class="data row0 col2">1998-99</td>
+<td id="T_287ea_row0_col3" class="data row0 col3">2</td>
+<td id="T_287ea_row0_col4" class="data row0 col4">+85.7</td>
 </tr>
 <tr class="even">
-<td id="T_950cf_row1_col0" class="data row1 col0">Survived</td>
-<td id="T_950cf_row1_col1" class="data row1 col1">Sunderland</td>
-<td id="T_950cf_row1_col2" class="data row1 col2">1997-98</td>
-<td id="T_950cf_row1_col3" class="data row1 col3">1</td>
-<td id="T_950cf_row1_col4" class="data row1 col4">+60.5</td>
+<td id="T_287ea_row1_col0" class="data row1 col0">Survived</td>
+<td id="T_287ea_row1_col1" class="data row1 col1">Sunderland</td>
+<td id="T_287ea_row1_col2" class="data row1 col2">1997-98</td>
+<td id="T_287ea_row1_col3" class="data row1 col3">1</td>
+<td id="T_287ea_row1_col4" class="data row1 col4">+60.5</td>
 </tr>
 <tr class="odd">
-<td id="T_950cf_row2_col0" class="data row2 col0">Promoted</td>
-<td id="T_950cf_row2_col1" class="data row2 col1">Leicester City</td>
-<td id="T_950cf_row2_col2" class="data row2 col2">2003-04</td>
-<td id="T_950cf_row2_col3" class="data row2 col3">2</td>
-<td id="T_950cf_row2_col4" class="data row2 col4">+56.2</td>
+<td id="T_287ea_row2_col0" class="data row2 col0">Promoted</td>
+<td id="T_287ea_row2_col1" class="data row2 col1">Leicester City</td>
+<td id="T_287ea_row2_col2" class="data row2 col2">2003-04</td>
+<td id="T_287ea_row2_col3" class="data row2 col3">2</td>
+<td id="T_287ea_row2_col4" class="data row2 col4">+56.2</td>
 </tr>
 <tr class="even">
-<td id="T_950cf_row3_col0" class="data row3 col0">Promoted</td>
-<td id="T_950cf_row3_col1" class="data row3 col1">Leicester City</td>
-<td id="T_950cf_row3_col2" class="data row3 col2">2002-03</td>
-<td id="T_950cf_row3_col3" class="data row3 col3">1</td>
-<td id="T_950cf_row3_col4" class="data row3 col4">+47.4</td>
+<td id="T_287ea_row3_col0" class="data row3 col0">Promoted</td>
+<td id="T_287ea_row3_col1" class="data row3 col1">Leicester City</td>
+<td id="T_287ea_row3_col2" class="data row3 col2">2002-03</td>
+<td id="T_287ea_row3_col3" class="data row3 col3">1</td>
+<td id="T_287ea_row3_col4" class="data row3 col4">+47.4</td>
 </tr>
 <tr class="odd">
-<td id="T_950cf_row4_col0" class="data row4 col0">Promoted</td>
-<td id="T_950cf_row4_col1" class="data row4 col1">Bolton Wanderers</td>
-<td id="T_950cf_row4_col2" class="data row4 col2">1997-98</td>
-<td id="T_950cf_row4_col3" class="data row4 col3">2</td>
-<td id="T_950cf_row4_col4" class="data row4 col4">+29.4</td>
+<td id="T_287ea_row4_col0" class="data row4 col0">Promoted</td>
+<td id="T_287ea_row4_col1" class="data row4 col1">Bolton Wanderers</td>
+<td id="T_287ea_row4_col2" class="data row4 col2">1997-98</td>
+<td id="T_287ea_row4_col3" class="data row4 col3">2</td>
+<td id="T_287ea_row4_col4" class="data row4 col4">+29.4</td>
 </tr>
 <tr class="even">
-<td id="T_950cf_row5_col0" class="data row5 col0">Promoted</td>
-<td id="T_950cf_row5_col1" class="data row5 col1">Sunderland</td>
-<td id="T_950cf_row5_col2" class="data row5 col2">2007-08</td>
-<td id="T_950cf_row5_col3" class="data row5 col3">2</td>
-<td id="T_950cf_row5_col4" class="data row5 col4">+27.8</td>
+<td id="T_287ea_row5_col0" class="data row5 col0">Promoted</td>
+<td id="T_287ea_row5_col1" class="data row5 col1">Sunderland</td>
+<td id="T_287ea_row5_col2" class="data row5 col2">2007-08</td>
+<td id="T_287ea_row5_col3" class="data row5 col3">2</td>
+<td id="T_287ea_row5_col4" class="data row5 col4">+27.8</td>
 </tr>
 <tr class="odd">
-<td id="T_950cf_row6_col0" class="data row6 col0">Promoted</td>
-<td id="T_950cf_row6_col1" class="data row6 col1">Fulham</td>
-<td id="T_950cf_row6_col2" class="data row6 col2">2019-20</td>
-<td id="T_950cf_row6_col3" class="data row6 col3">1</td>
-<td id="T_950cf_row6_col4" class="data row6 col4">-25.3</td>
+<td id="T_287ea_row6_col0" class="data row6 col0">Promoted</td>
+<td id="T_287ea_row6_col1" class="data row6 col1">Fulham</td>
+<td id="T_287ea_row6_col2" class="data row6 col2">2019-20</td>
+<td id="T_287ea_row6_col3" class="data row6 col3">1</td>
+<td id="T_287ea_row6_col4" class="data row6 col4">-25.3</td>
 </tr>
 <tr class="even">
-<td id="T_950cf_row7_col0" class="data row7 col0">Promoted</td>
-<td id="T_950cf_row7_col1" class="data row7 col1">Hull City</td>
-<td id="T_950cf_row7_col2" class="data row7 col2">2015-16</td>
-<td id="T_950cf_row7_col3" class="data row7 col3">1</td>
-<td id="T_950cf_row7_col4" class="data row7 col4">-27.0</td>
+<td id="T_287ea_row7_col0" class="data row7 col0">Promoted</td>
+<td id="T_287ea_row7_col1" class="data row7 col1">Hull City</td>
+<td id="T_287ea_row7_col2" class="data row7 col2">2015-16</td>
+<td id="T_287ea_row7_col3" class="data row7 col3">1</td>
+<td id="T_287ea_row7_col4" class="data row7 col4">-27.0</td>
 </tr>
 <tr class="odd">
-<td id="T_950cf_row8_col0" class="data row8 col0">Promoted</td>
-<td id="T_950cf_row8_col1" class="data row8 col1">Birmingham City</td>
-<td id="T_950cf_row8_col2" class="data row8 col2">2008-09</td>
-<td id="T_950cf_row8_col3" class="data row8 col3">1</td>
-<td id="T_950cf_row8_col4" class="data row8 col4">-27.1</td>
+<td id="T_287ea_row8_col0" class="data row8 col0">Promoted</td>
+<td id="T_287ea_row8_col1" class="data row8 col1">Birmingham City</td>
+<td id="T_287ea_row8_col2" class="data row8 col2">2008-09</td>
+<td id="T_287ea_row8_col3" class="data row8 col3">1</td>
+<td id="T_287ea_row8_col4" class="data row8 col4">-27.1</td>
 </tr>
 <tr class="even">
-<td id="T_950cf_row9_col0" class="data row9 col0">Survived</td>
-<td id="T_950cf_row9_col1" class="data row9 col1">Wimbledon</td>
-<td id="T_950cf_row9_col2" class="data row9 col2">2000-01</td>
-<td id="T_950cf_row9_col3" class="data row9 col3">1</td>
-<td id="T_950cf_row9_col4" class="data row9 col4">-53.9</td>
+<td id="T_287ea_row9_col0" class="data row9 col0">Survived</td>
+<td id="T_287ea_row9_col1" class="data row9 col1">Wimbledon</td>
+<td id="T_287ea_row9_col2" class="data row9 col2">2000-01</td>
+<td id="T_287ea_row9_col3" class="data row9 col3">1</td>
+<td id="T_287ea_row9_col4" class="data row9 col4">-53.9</td>
 </tr>
 <tr class="odd">
-<td id="T_950cf_row10_col0" class="data row10 col0">Survived</td>
-<td id="T_950cf_row10_col1" class="data row10 col1">Wimbledon</td>
-<td id="T_950cf_row10_col2" class="data row10 col2">2001-02</td>
-<td id="T_950cf_row10_col3" class="data row10 col3">2</td>
-<td id="T_950cf_row10_col4" class="data row10 col4">-59.4</td>
+<td id="T_287ea_row10_col0" class="data row10 col0">Survived</td>
+<td id="T_287ea_row10_col1" class="data row10 col1">Wimbledon</td>
+<td id="T_287ea_row10_col2" class="data row10 col2">2001-02</td>
+<td id="T_287ea_row10_col3" class="data row10 col3">2</td>
+<td id="T_287ea_row10_col4" class="data row10 col4">-59.4</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 </section>
-<section id="case-by-case-anomaly-handling" class="level3">
-<h3 class="anchored" data-anchor-id="case-by-case-anomaly-handling">Case-by-Case Anomaly Handling</h3>
+<section id="case-by-case-anomaly-handling" class="level4">
+<h4 class="anchored" data-anchor-id="case-by-case-anomaly-handling">Case-by-Case Anomaly Handling</h4>
 <p>This list gives us a clear action plan. To understand the true relationship between performance and attendance, we must filter out cases where attendance was driven by external structural factors, not fan behavior.</p>
 <table class="caption-top table">
 <colgroup>
@@ -900,25 +734,26 @@ Note
 </tbody>
 </table>
 <p>Now, with the data properly filtered, let’s look at the real story.</p>
+</section></details>
 <p>And we may as well start with that Toxicity factor I mentioned above.</p>
 </section>
 </section>
-<section id="the-toxicity-factor-when-loyalty-snaps-and-when-it-doesnt" class="level2">
-<h2 class="anchored" data-anchor-id="the-toxicity-factor-when-loyalty-snaps-and-when-it-doesnt">The Toxicity Factor: When Loyalty Snaps (and When It Doesn’t)</h2>
-<p>The data shows that a toxic or broken relationship between a club’s owners and its fans can act as a powerful accelerant for attendance churn.</p>
+<section id="the-toxicity-factor-when-loyalty-snaps-and-when-it-doesnt" class="level3">
+<h3 class="anchored" data-anchor-id="the-toxicity-factor-when-loyalty-snaps-and-when-it-doesnt">The Toxicity Factor: When Loyalty Snaps (and When It Doesn’t)</h3>
+<p>These case studies put relationships between supporters, owners and managers alongside the attendance changes. They offer context for the figures, without isolating the causal effect of those relationships.</p>
 <p><strong>Hull City (2014-15)</strong>: The 27.0% drop in Y+1 wasn’t just about relegation. It directly coincided with a fan mutiny over the owners’ deeply unpopular attempt to rebrand the club as “Hull Tigers.”</p>
 <p><strong>Birmingham City (2007-08)</strong>: A similar story. Their 27.1% nosedive in Y+1 was fueled by widespread fan protests calling for the board to resign.</p>
-<p><strong>Newcastle (2009-10 vs.&nbsp;2016-17)</strong>: We discussed this earlier and it’s the perfect A/B test. In both 2009 and 2016, the club had the same toxic ownership under Mike Ashley. - 2009-10: atmosphere completely poisonous, and leads to 11.0% drop in attendance - 2016-17: Rafa Benitez’s decision to stay with the club despite relegation was such an unexpected coup he galvanized a 2.7% attendance increase</p>
+<p><strong>Newcastle (2009-10 vs.&nbsp;2016-17)</strong>: These two relegation episodes provide an observational comparison. In both 2009 and 2016, the club had the same toxic ownership under Mike Ashley. - 2009-10: atmosphere completely poisonous, and leads to 11.0% drop in attendance - 2016-17: Rafa Benitez’s decision to stay with the club despite relegation was such an unexpected coup he galvanized a 2.7% attendance increase</p>
 <p><strong>Wimbledon (1999-2000)</strong>: Wimbledon were “homeless” during their Y0 relegation season, and played at Crystal Palace’s Selhurst Park. Their baseline attendance was already depressed, and when they lost Premier League status attendances collapsed by 59.4%. The showpiece occasion of a Premier League game seems to have been the last thread holding that displaced fanbase together. When it snapped, so did the club.</p>
 </section>
-<section id="a-results-business" class="level2">
-<h2 class="anchored" data-anchor-id="a-results-business">A Results Business</h2>
-<p>Next up, we’ll look at our <code>Year_End_Outcome</code> variable. Let’s plot the attendance change over time, grouping teams by whether they were Promoted, Survived, or Relegated in their first post-relegation season.</p>
-<div id="cell-17" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-08T19:01:01.097591Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-08T19:01:01.096649Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-08T19:01:01.969608Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-08T19:01:01.965339Z&quot;}}" data-execution_count="6">
+<section id="a-results-business" class="level3">
+<h3 class="anchored" data-anchor-id="a-results-business">A Results Business</h3>
+<p>The grouped comparison uses <code>Outcome_Group</code>, which records what happened in the first post-relegation season. The attendance trajectories follow those groups through Y+1 and Y+2.</p>
+<div id="cell-15" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-08T19:01:01.097591Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-08T19:01:01.096649Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-08T19:01:01.969608Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-08T19:01:01.965339Z&quot;}}" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="index_files/figure-html/cell-7-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="index_files/figure-html/cell-6-output-1.png" class="img-fluid figure-img"></p>
 <figcaption>Average attendance change (anomalies removed) relative to the gold baseline (Y0, or a flagged COVID substitute), grouped by the team’s outcome in their first post-relegation season (Y+1).</figcaption>
 </figure>
 </div>
@@ -928,42 +763,142 @@ Note
 <p><strong>Promoted (Green Line)</strong>: Teams that bounce straight back (like Burnley) record an average attendance change of -8.5% in Y+1. By Y+2, the group’s average change is +2.0% relative to the baseline.</p>
 <p><strong>Survived (Blue Line)</strong>: Teams that stay in the Championship record an average attendance change of -17.2% in Y+1 and -21.6% in Y+2.</p>
 <p><strong>Relegated (Red Line)</strong>: Teams relegated to League 1 record an average attendance change of -20.7% in Y+1 and -17.5% in Y+2. This group contains only 4 relegation events, so individual clubs have a substantial influence on the averages.</p>
+<p><strong>Sensitivity check.</strong> To see how much any one club influenced the first-season gap, I started with the same data as the chart, with the stadium anomalies already excluded. I removed each of the <code>{python} len(y1_clubs)</code> clubs in turn, taking out all of its relegation events, and recalculated the difference between the two groups’ average Y+1 attendance changes. The original gap was <code>{python} f"{y1_gap:.1f}"</code> percentage points. With one club removed at a time, it ranged from <code>{python} f"{y1_gap_range['min']:.1f}"</code> to <code>{python} f"{y1_gap_range['max']:.1f}"</code> percentage points. Clubs that went straight back up had a smaller average attendance drop in every rerun.</p>
 </section>
-<section id="would-champagne-football-help" class="level2">
-<h2 class="anchored" data-anchor-id="would-champagne-football-help">Would champagne football help?</h2>
+<section id="would-champagne-football-help" class="level3">
+<h3 class="anchored" data-anchor-id="would-champagne-football-help">Would champagne football help?</h3>
 <p>If you’re stuck in the Championship, can you at least keep the fans entertained with attacking football?</p>
 <p>To test this, I’ve plotted <code>Goals_For_Per_Game</code> against the percentage change in attendance for all post-relegation seasons (Y+1 and Y+2), again grouped by the team’s outcome and with the stadium anomalies removed.</p>
-<div id="cell-20" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-08T19:01:01.978130Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-08T19:01:01.977532Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-08T19:01:04.164952Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-08T19:01:04.161258Z&quot;}}" data-execution_count="7">
+<div id="cell-18" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-08T19:01:01.978130Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-08T19:01:01.977532Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-08T19:01:04.164952Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-08T19:01:04.161258Z&quot;}}" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="index_files/figure-html/cell-8-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="index_files/figure-html/cell-7-output-1.png" class="img-fluid figure-img"></p>
 <figcaption>Scatter plots (all structural anomalies removed) showing the relationship between attacking football and the percentage change in attendance.</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>The answer seems to be: yes, but only if you have nothing else to play for.</p>
-<p>For Survived teams, there is a fairly clear positive relationship. If a team is destined for another year of mid-table Championship football, entertainment value (scoring goals) seems to help keep traffic coming through the turnstiles.</p>
-<!-- Luton really buck the trend for League 1-destined sides. And because there are so few teams who are relegated from the Premier League to League 1 in consecutive seasons, their outlier status has a huge impact on the data, dropping the averages by almost 8%. But can Luton really be considered anomalous when the data population is so small? In my view, yes. First of all, Luton had an emotional relegation season. Their captain Tom Lockyer suffered a cardiac arrest mid-game. Fortunately, he survived and has been on a road to recovery ever since with the view to playing again. Moreover, Luton battled very bravely against relegation despite these traumatising events and despite being financial minnows. Luton were a uniquely united club during their relegation season. However, that is not the only explanation. The other is that Luton are another stadium-constrained side. Kenilworth Road is famously tiny, and was a peculiar relic among Premier League stadiums. Luton have received approval for a stadium rebuild that will double its capacity. Based on their increased attendances post-relegation, Luton are another case of a club where demand has exceeded supply for some time.
-
-Just a quick note on Burnley, who were in the black during their Kompany-led campaign but have lost almost 8% this season. There are a few factors at play. First, morale sank during Kompany's PL season. Burnley were truly awful and the core of their Championship-winning side was cast aside in favour of new recruits - an inexplicable decision in the view of many fans. Moreover, ALK capital - the ownership group - made some ill-judged and patronising comments to supporters for not bringing a positive enough atmosphere to Turf Moor. In a nutshell, the mood was bleak by the end of 2022-23. Kompany's departure and subsequent replacement by Scott Parker failed to excite fans. Nor did selling half the first team squad and sitting through a million 0-0 draws. Despite the successful campaign, Parker-ball has been a bit of a slog. Sidenote: I was a huge Parker skeptic at first but I think he has brought the solidity Burnley needed and, as the season has gone on, a more cohesive team has taken shape, the football has yielded more goals and the fanbase has gotten on side. In any case, this all goes to highlight that there are complexities behind the averages I am presenting here.-->
+<p>The Survived group shows a weak positive association between goals per game and attendance change in this snapshot. This group includes all clubs that remained in the Championship after Y+1, rather than only mid-table teams. The plot does not establish that scoring more goals caused higher attendance.</p>
 </section>
-<section id="conclusions" class="level2">
-<h2 class="anchored" data-anchor-id="conclusions">Conclusions</h2>
+<section id="conclusions" class="level3">
+<h3 class="anchored" data-anchor-id="conclusions">Conclusions</h3>
 <ul>
 <li>Teams that remain in the Championship average attendance changes of -17.2% in Y+1 and -21.6% in Y+2.</li>
 <li>Teams promoted in Y+1 average attendance changes of -8.5% in Y+1 and +2.0% in Y+2.</li>
-<li>“Vibes” (like a popular manager) and “style” (attacking football) seem to be real factors, but their effect is most visible for teams stuck in mid-table, where the on-pitch result isn’t exciting enough on its own.</li>
+<li>The club case studies suggest that management and supporter relationships may help explain different experiences. The grouped comparisons and goals-scored plot are descriptive; they do not establish those effects causally.</li>
 <li>Teams relegated to League 1 average attendance changes of -20.7% in Y+1 and -17.5% in Y+2, based on only 4 events.</li>
 <li>Relegation doesn’t automatically mean fan abandonment. Context matters: management, entertainment value, stadium capacity, and hope for promotion all play a role.</li>
 </ul>
 </section>
-<section id="sources-1" class="level2">
-<h2 class="anchored" data-anchor-id="sources-1">Sources:</h2>
+
+<section id="interpretation" class="level2">
+<h2 class="anchored" data-anchor-id="interpretation">Interpretation and limitations</h2>
+<p>As tidy as it is, there are still some pretty big limitations to this dataset:</p>
+<p><strong>Season-Level Granularity</strong>:<br>
+- The dataset aggregates data at the season level, meaning any within-season events—such as managerial changes, mid-season form swings, or cup runs—are not captured.</p>
+<p><strong>Loss of Match-Level Variability</strong>:<br>
+- Attendance figures are averaged per season, so high- or low-attendance matches (e.g., local derbies) are smoothed out.</p>
+<p><strong>External Influences Aren’t Captured</strong> (with the exception of COVID) - Factors such as weather, ticket pricing, fan protests, or extraordinary events (e.g., stadium closures) are not included. These could all contribute to unexplained variance in attendance. However, I do think that over a season, these sorts of things tend to balance themselves out. Except for COVID and stadium reconstructions, which both need special handling.</p>
+<p><strong>Handling COVID-19</strong><br>
+- A quick note on the elephant in the stadium: the 2019-20 and 2020-21 seasons. Since many games were played with zero or partial attendance, including them as “0” would catastrophically skew the averages. To prevent this, the data cleaning pipeline explicitly searches for any attendance data marked “COVID” and converts it to a null value (<code>pd.NA</code>). Missing values are omitted where a calculation requires attendance, but this does not remove every pandemic-affected season. The Y+1 and Y+2 means also use partly different event cohorts when observations are unavailable.</p>
+<p><strong>Handling Stadium Anomalies</strong> The pipeline flags 4 major structural anomalies where attendance was dictated by stadium construction, not fan sentiment or on-pitch performance:</p>
+<ol type="1">
+<li><p>Middlesbrough (1993-94): Attendance artificially plummeted due to a stadium rebuild.</p></li>
+<li><p>Sunderland (1997-98): Attendance saw a massive, artificial spike from moving to the new Stadium of Light.</p></li>
+<li><p>Leicester City (2002-03): A similar spike occurred when the club moved to the Walkers Stadium (now called the King Power Stadium).</p></li>
+<li><p>Bolton Wanderers (1997-98): Attendance increased after the move to the Reebok Stadium.</p></li>
+</ol>
+<p>To prevent these outliers from skewing my interpretations, the corresponding relegation events were flagged and excluded from the filtered plots. Unless I specifically mention their inclusion, you can safely assume they were filtered out of the analysis.</p>
+<p>The downloadable panel is a working snapshot. Two attendance records for overlapping event windows still need source reconciliation, and some stadium-capacity references need more precise evidence. The <a href="../..\datasets/too-messy-to-melt/#known-limitations">dataset limitations</a> document those issues. Average attendance measures observed crowds, which may also be constrained by stadium capacity; it is not a direct measure of unconstrained supporter demand.</p>
+<p>The checked website snapshot has the same records and stored types as local pipeline release 20261107T004657842984Z-549a75f2. Its own CSV/Parquet hashes are recorded in the <a href="../..\assets/files/datasets/too_messy_to_melt/release-provenance.json">snapshot provenance</a>. The Leicester City and Southampton 2024/25 decisions are pending in a shared club-season lookup. Fulham 2022/23, Middlesbrough 1998/99 and West Bromwich Albion 2008/09 require manual capacity evidence. These review items remain part of the interpretation of this development snapshot.</p>
+<p>The embedded Power BI report has a separate publication lifecycle. Its saved outcome and scatter filters still require alignment and native verification against the article population.</p>
+</section>
+<section id="dataset-build" class="level2">
+<h2 class="anchored" data-anchor-id="dataset-build">Building the dataset</h2>
+<p>A manually assembled workbook becomes a four-season event panel in a maintained attendance project with a locked Python 3.13 environment.</p>
+<ol type="1">
+<li><strong>Validate identity and chronology.</strong> Normalize exact club identities, apply reviewed aliases and stop on unresolved clubs, duplicate standings keys or incorrect season offsets. Fuzzy matches are review suggestions.</li>
+<li><strong>Apply documented source decisions.</strong> A Team/Season lookup supplies reviewed attendance choices consistently across overlapping event windows. Pending choices preserve source records and produce an audit.</li>
+<li><strong>Calculate gold.</strong> Join saved stadium metadata, capacity gap fills and club-home locations. Derive baselines, percentage changes, first-season outcome groups, performance rates and anomaly flags.</li>
+<li><strong>Select a complete release.</strong> The runner snapshots inputs and code, builds both stages in a new directory, validates panels and audits, records hashes in a manifest and atomically selects the completed release. Consumers select one release for each refresh or render.</li>
+</ol>
+<p>The <a href="../../assets/files/datasets/too_messy_to_melt/data-lineage.md" download="attendance-data-lineage.md">updated lineage and field mapping</a> covers every gold field. The <a href="../..\datasets/too-messy-to-melt/#reproduce">companion workflow</a> describes the maintained build. This article uses a separately checked website snapshot, with exact download hashes in <a href="../..\assets/files/datasets/too_messy_to_melt/release-provenance.json">release provenance</a>.</p>
+<details class="project-detail">
+<summary>
+Study design and event-window methodology
+</summary>
+<section id="study-design" class="level3">
+<h3 class="anchored" data-anchor-id="study-design">Study design</h3>
+</section>
+<section id="data-collection" class="level3">
+<h3 class="anchored" data-anchor-id="data-collection">Data Collection</h3>
+<p>For this project, I gathered attendance, league position, and performance data for every club relegated from the Premier League, spanning a four-year period for each event:</p>
+<ol type="1">
+<li>Year -1: The season before the Premier League relegation season.</li>
+<li>Year 0: The Premier League season that resulted in relegation.</li>
+<li>Year +1: The first season after relegation (in the Championship).</li>
+<li>Year +2: The second season after relegation.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A temporary fifth year of data (Year +3) was programmatically generated to extract the league tier, which is used to determine the final outcome of the Year +2 season. After achieving that, the temporary Year +3 data was dropped.</p>
+</div>
+</div>
+<section id="sources" class="level4">
+<h4 class="anchored" data-anchor-id="sources">Sources</h4>
+<ol type="1">
+<li><p>For <strong>Attendance data</strong>, I referenced <a href="https://www.european-football-statistics.co.uk/index1.htm">European-Football-Statistics.co.uk</a>.</p></li>
+<li><p>For both <strong>Position</strong> and <strong>Performance</strong> data I relied on the <a href="https://www.github.com/jfjelstul/englishfootball">Fjelstul English Football Database</a>, which is a comprehensive catalogue of English Football from 1888-2024. I used a small section from the standings dataset, but he also has datasets covering seasons, teams, matches, and appearances. Worth a look if you have a project in mind.</p></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Dr.&nbsp;Fjelstul’s database is copyrighted (“© 2024 Joshua C. Fjelstul, Ph.D.”) but accessible via the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode">CC-BY-SA 4.0 license</a>. I will also be making my own dataset available under the same CC-BY-SA 4.0 license.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="dataset" class="level3">
+<h3 class="anchored" data-anchor-id="dataset">Dataset</h3>
+<p>In addition to merging attendance data with position data and performance data, some key features of the dataset had to be engineered. I needed <code>Year_vs_Relegation</code> and <code>Year_End_Outcome</code> columns in order to group by season outcomes and to track attendance over time. The gold table is available with its full field dictionary in the supporting dataset write-up. The current panel contains 400 observations across 100 relegation events.</p>
+</section></details>
+</section>
+
+<section id="resources" class="level2">
+<h2 class="anchored" data-anchor-id="resources">Data, code and references</h2>
+<ul>
+<li><strong><a href="../..\datasets/too-messy-to-melt/">Read Too Messy to Melt</a>:</strong> the dataset-build story, methodology and reproduction instructions.</li>
+<li><strong><a href="../..\assets/files/datasets/too_messy_to_melt/gold_relegation_attendance.csv">Download gold CSV</a></strong> or <strong><a href="../..\assets/files/datasets/too_messy_to_melt/gold_relegation_attendance.parquet">gold Parquet</a>:</strong> the enriched analysis panel.</li>
+<li><strong><a href="../..\assets/files/datasets/too_messy_to_melt/silver_relegation_attendance.csv">Download silver CSV</a>:</strong> the cleaned panel before gold enrichment.</li>
+<li><strong><a href="../..\assets/files/datasets/too_messy_to_melt/data_dictionary.csv">Read the data dictionary</a>:</strong> field definitions, units and missing-value notes.</li>
+<li><a href="../..\assets/files/datasets/too_messy_to_melt/release-provenance.json">Snapshot provenance</a> records this website copy’s hashes and corresponding maintained pipeline release.</li>
+<li><a href="../../assets/files/datasets/too_messy_to_melt/data-lineage.md" download="attendance-data-lineage.md">Data lineage and field mapping</a> describes sources, joins, calculations and review gates.</li>
+<li><a href="https://github.com/diggydigsdata/diggydigsdata.github.io/tree/main/assets/scripts/too_messy_to_melt">Historical website preparation scripts</a> preserve the earlier website implementation. The companion workflow describes the maintained standalone project.</li>
+</ul>
+<details class="project-detail">
+<summary>
+Sources and image attribution
+</summary>
 <p>Fjelstul, Joshua C. “The Fjelstul English Football Database v1.1.0.” May 26, 2024. <a href="https://www.github.com/jfjelstul/englishfootball">https://www.github.com/jfjelstul/englishfootball</a></p>
 <p><a href="https://www.european-football-statistics.co.uk/index1.htm">European-Football-Statistics.co.uk</a></p>
 <p>Thumbnail image courtesy of <a href="https://commons.wikimedia.org/wiki/File:Brno_-_Abandoned_soccer_stadium.jpg">Jaroslav A. Polák from Brno, Czech Republic</a>, CC0, via Wikimedia Commons</p>
+</details>
 
 
 </section>

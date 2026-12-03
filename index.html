@@ -84,7 +84,7 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-image','listing-date','listing-title','listing-description','listing-reading-time',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-image','listing-date','listing-title','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
       
       searchColumns: ["listing-title","listing-author","listing-date","listing-image","listing-description","listing-categories"],
     };
@@ -144,6 +144,7 @@ window.Quarto = {
 </script>
 
 <meta property="og:title" content="Diggy Digs Data">
+<meta property="og:description" content="">
 <meta property="og:image" content="https://diggydigsdata.github.io/posts/winner-takes-them-all/featured.png">
 <meta property="og:site_name" content="Diggy Digs Data">
 <meta property="og:image:alt" content="Screenshot of a Power BI dashboard showing player rankings based on penalty-won-adjusted goals metrics.">
@@ -332,8 +333,8 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./datasets/index.html"> 
-<span class="menu-text">Datasets</span></a>
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Articles</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./about.html"> 
@@ -367,8 +368,14 @@ window.Quarto = {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(7)</span></div><div class="category" data-category="QW5hbHl0aWNz">Analytics <span class="quarto-category-count">(4)</span></div><div class="category" data-category="QVBJJTIwRG9jdW1lbnRhdGlvbg==">API Documentation <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Q29uc3VtZXIlMjBUZWNo">Consumer Tech <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Q29weXdyaXRpbmc=">Copywriting <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RGF0YSUyMEVuZ2luZWVyaW5n">Data Engineering <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RWNvbW1lcmNl">Ecommerce <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Rm9vdGJhbGw=">Football <span class="quarto-category-count">(5)</span></div><div class="category" data-category="TWFya2V0aW5n">Marketing <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UGVuYWx0aWVz">Penalties <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UGxvdGx5">Plotly <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UG93ZXIlMjBCSQ==">Power BI <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UHl0aG9u">Python <span class="quarto-category-count">(4)</span></div><div class="category" data-category="UnVubmluZw==">Running <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U3RyYXZh">Strava <span class="quarto-category-count">(1)</span></div><div class="category" data-category="VGVjaG5pY2FsJTIwV3JpdGluZw==">Technical Writing <span class="quarto-category-count">(2)</span></div></div></div>
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#articles" id="toc-articles" class="nav-link active" data-scroll-target="#articles">Articles</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/diggydigsdata/diggydigsdata.github.io/blob/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(9)</span></div><div class="category" data-category="QW5hbHl0aWNz">Analytics <span class="quarto-category-count">(6)</span></div><div class="category" data-category="QVBJJTIwRG9jdW1lbnRhdGlvbg==">API Documentation <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Q29uc3VtZXIlMjBUZWNo">Consumer Tech <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Q29weXdyaXRpbmc=">Copywriting <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RGF0YSUyMEVuZ2luZWVyaW5n">Data Engineering <span class="quarto-category-count">(3)</span></div><div class="category" data-category="RWNvbW1lcmNl">Ecommerce <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Rm9vdGJhbGw=">Football <span class="quarto-category-count">(5)</span></div><div class="category" data-category="SGVhbHRoY2FyZQ==">Healthcare <span class="quarto-category-count">(2)</span></div><div class="category" data-category="TWFya2V0aW5n">Marketing <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TVNjJTIwUHJvamVjdA==">MSc Project <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UGVuYWx0aWVz">Penalties <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UGxvdGx5">Plotly <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UG93ZXIlMjBCSQ==">Power BI <span class="quarto-category-count">(4)</span></div><div class="category" data-category="UHl0aG9u">Python <span class="quarto-category-count">(7)</span></div><div class="category" data-category="UnVubmluZw==">Running <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U3RyYXZh">Strava <span class="quarto-category-count">(1)</span></div><div class="category" data-category="VGVjaG5pY2FsJTIwV3JpdGluZw==">Technical Writing <span class="quarto-category-count">(2)</span></div></div></div>
 <!-- main -->
 <main class="content column-page-left" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
 
@@ -376,13 +383,23 @@ window.Quarto = {
 
 
 
+<section id="articles" class="level1">
+<h1>Articles</h1>
+<p>Browse all my analyses, dashboards, dataset builds and writing samples. Use the search box or category filters to find an article.</p>
 
 
 
+</section>
 
 <div class="quarto-listing quarto-listing-container-grid" id="listing-listing">
+<div class="listing-actions-group">
+    <div class="input-group input-group-sm quarto-listing-filter">
+      <span class="input-group-text"><i class="bi bi-search"></i></span>
+      <input type="text" class="search form-control" placeholder="Filter">
+    </div>
+</div>
 <div class="list grid quarto-listing-cols-3">
-<div class="g-col-1" data-index="0" data-categories="Rm9vdGJhbGwlMkNBbmFseXRpY3MlMkNQeXRob24lMkNQb3dlciUyMEJJJTJDUGVuYWx0aWVz" data-listing-date-sort="1768442520000" data-listing-file-modified-sort="1793066847078" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="276">
+<div class="g-col-1" data-index="0" data-categories="Rm9vdGJhbGwlMkNBbmFseXRpY3MlMkNQeXRob24lMkNQb3dlciUyMEJJJTJDUGVuYWx0aWVz" data-listing-date-sort="1796079600000" data-listing-file-modified-sort="1796259263788" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="17" data-listing-word-count-sort="3259">
 <a href="./posts/winner-takes-them-all/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -390,33 +407,73 @@ window.Quarto = {
 </p>
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
-The Winner Takes Them All (Project Map with Power BI Dashboard)
+The Winner Takes Them All
 </h5>
-<div class="listing-reading-time card-text text-muted">2 min</div>
 <div class="card-text listing-description delink">
-<p>A penalty-won-adjusted goals metric, a demo Power BI dashboard, and a roadmap toward a refreshable data pipeline.</p>
+<p>Introducing a custom metric that reallocates penalty goals to players who drew the foul. Includes a Streamlit app and a Power BI dashboard.</p>
 </div>
 <div class="card-attribution card-text-small end">
 <div class="listing-date">
-Jan 15, 2026
+Dec 1, 2026
 </div>
 </div>
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="1" data-categories="Rm9vdGJhbGwlMkNBbmFseXRpY3MlMkNEYXRhJTIwRW5naW5lZXJpbmc=" data-listing-date-sort="1768431600000" data-listing-file-modified-sort="1791398961570" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="21" data-listing-word-count-sort="4157">
-<a href="./datasets/too-messy-to-melt/index.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="1" data-categories="SGVhbHRoY2FyZSUyQ0FuYWx5dGljcyUyQ1B5dGhvbiUyQ1Bvd2VyJTIwQkklMkNNU2MlMjBQcm9qZWN0" data-listing-date-sort="1793228400000" data-listing-file-modified-sort="1795824141880" data-listing-date-modified-sort="1793314800000" data-listing-reading-time-sort="11" data-listing-word-count-sort="2023">
+<a href="./posts/waiting-lists-dashboard/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
-<img loading="lazy" src="./datasets/too-messy-to-melt/featured.png" class="thumbnail-image card-img" style="height: 150px;" alt="A picture of Stadion Za Lužánkami, formerly the 50,000 capacity home ground of Zbrojovka Brno, and now an overgrown jungle.">
+<img loading="lazy" src="./posts/waiting-lists-dashboard/featured.png" class="thumbnail-image card-img" style="height: 150px;" alt="Illustration of the Northern Ireland waiting-list data workflow, from quarterly workbooks to a Power BI reporting model.">
 </p>
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
-Too Messy to Melt (v0.1 &amp; beta)
+Northern Ireland Waiting Lists
 </h5>
-<div class="listing-reading-time card-text text-muted">21 min</div>
 <div class="card-text listing-description delink">
-<p>Downloadable attendance churn dataset and walkthrough of its creation.</p>
+<p>An MSc project with Python data preparation, a Power BI data model and dashboard, waiting-list findings, a data dictionary and downloadable reporting tables.</p>
+</div>
+<div class="card-attribution card-text-small end">
+<div class="listing-date">
+Oct 29, 2026
+</div>
+</div>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="2" data-categories="SGVhbHRoY2FyZSUyQ0FuYWx5dGljcyUyQ0RhdGElMjBFbmdpbmVlcmluZyUyQ1B5dGhvbiUyQ1Bvd2VyJTIwQkk=" data-listing-date-sort="1793228400000" data-listing-file-modified-sort="1795225307670" data-listing-date-modified-sort="1793314800000" data-listing-reading-time-sort="15" data-listing-word-count-sort="2909">
+<a href="./datasets/waiting-lists/index.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./datasets/waiting-lists/featured.svg" class="thumbnail-image card-img" style="height: 150px;" alt="Northern Ireland waiting-list workbooks become reporting tables, with the Encompass transition retained in the model.">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Worth the Wait? Building a Northern Ireland Waiting Lists Dataset
+</h5>
+<div class="card-text listing-description delink">
+<p>The data preparation behind a completed MSc Data Science portfolio project: reshaping waiting-time bands, preserving source systems and building a Power BI model.</p>
+</div>
+<div class="card-attribution card-text-small end">
+<div class="listing-date">
+Oct 29, 2026
+</div>
+</div>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="3" data-categories="Rm9vdGJhbGwlMkNBbmFseXRpY3MlMkNEYXRhJTIwRW5naW5lZXJpbmc=" data-listing-date-sort="1768431600000" data-listing-file-modified-sort="1794390532816" data-listing-date-modified-sort="1794006000000" data-listing-reading-time-sort="43" data-listing-word-count-sort="8544">
+<a href="./datasets/too-messy-to-melt/index.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./datasets/too-messy-to-melt/featured.png" class="thumbnail-image card-img" style="height: 150px;" alt="A wide attendance spreadsheet above the cleaned season-level table in a data editor.">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Too Messy to Melt: Building a Relegation Attendance Dataset
+</h5>
+<div class="card-text listing-description delink">
+<p>From a messy workbook to a validated attendance panel: pipeline revisions, reproducible examples, data dictionary and release templates.</p>
 </div>
 <div class="card-attribution card-text-small end">
 <div class="listing-date">
@@ -426,7 +483,7 @@ Jan 15, 2026
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="2" data-categories="UnVubmluZyUyQ1N0cmF2YSUyQ1RlY2huaWNhbCUyMFdyaXRpbmclMkNQeXRob24=" data-listing-date-sort="1763334000000" data-listing-file-modified-sort="1766369118999" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1566">
+<div class="g-col-1" data-index="4" data-categories="UnVubmluZyUyQ1N0cmF2YSUyQ1RlY2huaWNhbCUyMFdyaXRpbmclMkNQeXRob24=" data-listing-date-sort="1763334000000" data-listing-file-modified-sort="1793320590041" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1566">
 <a href="./posts/strava-gap-metric/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -436,9 +493,8 @@ Jan 15, 2026
 <h5 class="no-anchor card-title listing-title">
 Grade Adjusted Pace (GAP)
 </h5>
-<div class="listing-reading-time card-text text-muted">8 min</div>
 <div class="card-text listing-description delink">
-<p>Grade Adjusted Pace estimates how fast you would have run on a flat route even if your run was on varied grades.</p>
+<p>An independent technical-writing sample explaining Grade Adjusted Pace with illustrative Python charts, worked examples and guidance for runners.</p>
 </div>
 <div class="card-attribution card-text-small end">
 <div class="listing-date">
@@ -448,19 +504,18 @@ Nov 17, 2025
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="3" data-categories="Rm9vdGJhbGwlMkNBbmFseXRpY3M=" data-listing-date-sort="1761951600000" data-listing-file-modified-sort="1791527754518" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3589">
+<div class="g-col-1" data-index="5" data-categories="Rm9vdGJhbGwlMkNBbmFseXRpY3MlMkNEYXRhJTIwRW5naW5lZXJpbmclMkNQeXRob24lMkNQb3dlciUyMEJJ" data-listing-date-sort="1761951600000" data-listing-file-modified-sort="1796259263788" data-listing-date-modified-sort="1794006000000" data-listing-reading-time-sort="15" data-listing-word-count-sort="2948">
 <a href="./posts/post-relegation-attendance/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
-<img loading="lazy" src="./posts/post-relegation-attendance/featured.jpg" class="thumbnail-image card-img" style="height: 150px;" alt="A picture of Stadion Za Lužánkami, formerly the 50,000 capacity home ground of Zbrojovka Brno, and now an overgrown jungle.">
+<img loading="lazy" src="./posts/post-relegation-attendance/dashboard.png" class="thumbnail-image card-img" style="height: 150px;" alt="A snapshot of the Power BI dashboard used in this story.">
 </p>
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
-Fair-Weather Fans?
+Fair-Weather Fans? Relegation and Attendance Churn
 </h5>
-<div class="listing-reading-time card-text text-muted">18 min</div>
 <div class="card-text listing-description delink">
-<p>Dishing the data dirt on post-relegation loyalty.</p>
+<p>A relegation-attendance dataset build, Python analysis and Power BI dashboard, with the football story, methodology, data dictionary and downloadable tables.</p>
 </div>
 <div class="card-attribution card-text-small end">
 <div class="listing-date">
@@ -470,7 +525,7 @@ Nov 1, 2025
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="4" data-categories="VGVjaG5pY2FsJTIwV3JpdGluZyUyQ0Zvb3RiYWxsJTJDUHl0aG9uJTJDQVBJJTIwRG9jdW1lbnRhdGlvbg==" data-listing-date-sort="1761951600000" data-listing-file-modified-sort="1766363691627" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="808">
+<div class="g-col-1" data-index="6" data-categories="VGVjaG5pY2FsJTIwV3JpdGluZyUyQ0Zvb3RiYWxsJTJDUHl0aG9uJTJDQVBJJTIwRG9jdW1lbnRhdGlvbg==" data-listing-date-sort="1761951600000" data-listing-file-modified-sort="1793320590041" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="808">
 <a href="./posts/scraper-fc-api-doc/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -480,9 +535,8 @@ Nov 1, 2025
 <h5 class="no-anchor card-title listing-title">
 ScraperFC API Documentation
 </h5>
-<div class="listing-reading-time card-text text-muted">5 min</div>
 <div class="card-text listing-description delink">
-<p>An example of API technical writing. Documents a method from the ScraperFC package (Python). Covers parameters, return types, workflow examples, error handling, versioning…</p>
+<p>API documentation for ScraperFC’s scrape_stats() method, covering parameters, return values, usage examples, error handling and extraction constraints.</p>
 </div>
 <div class="card-attribution card-text-small end">
 <div class="listing-date">
@@ -492,7 +546,7 @@ Nov 1, 2025
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="5" data-categories="Rm9vdGJhbGwlMkNBbmFseXRpY3MlMkNQeXRob24lMkNQbG90bHk=" data-listing-date-sort="1759096800000" data-listing-file-modified-sort="1772579123992" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="30" data-listing-word-count-sort="5868">
+<div class="g-col-1" data-index="7" data-categories="Rm9vdGJhbGwlMkNBbmFseXRpY3MlMkNQeXRob24lMkNQbG90bHk=" data-listing-date-sort="1759096800000" data-listing-file-modified-sort="1796259263755" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="30" data-listing-word-count-sort="5869">
 <a href="./posts/no-fear-at-that-age/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -502,9 +556,8 @@ Nov 1, 2025
 <h5 class="no-anchor card-title listing-title">
 No Fear At That Age
 </h5>
-<div class="listing-reading-time card-text text-muted">30 min</div>
 <div class="card-text listing-description delink">
-<p>Testing if there’s merit to the claim that young players are fearless.</p>
+<p>A Python study of age and penalty conversion, with data preparation, statistical modelling, static charts and interactive Plotly visualisations.</p>
 </div>
 <div class="card-attribution card-text-small end">
 <div class="listing-date">
@@ -514,7 +567,7 @@ Sep 29, 2025
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="6" data-categories="Q29weXdyaXRpbmclMkNNYXJrZXRpbmclMkNFY29tbWVyY2UlMkNDb25zdW1lciUyMFRlY2g=" data-listing-date-sort="1727647200000" data-listing-file-modified-sort="1772579123991" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="180">
+<div class="g-col-1" data-index="8" data-categories="Q29weXdyaXRpbmclMkNNYXJrZXRpbmclMkNFY29tbWVyY2UlMkNDb25zdW1lciUyMFRlY2g=" data-listing-date-sort="1727647200000" data-listing-file-modified-sort="1793320590041" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="180">
 <a href="./posts/currys-copywriting-samples/index.html" class="quarto-grid-link">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -524,9 +577,8 @@ Sep 29, 2025
 <h5 class="no-anchor card-title listing-title">
 Currys
 </h5>
-<div class="listing-reading-time card-text text-muted">1 min</div>
 <div class="card-text listing-description delink">
-<p>Writing samples from my days as a copywriter at tech retailer Currys.</p>
+<p>Ecommerce copywriting samples for Currys, with product-page screenshots covering computing, gaming, audio and consumer technology.</p>
 </div>
 <div class="card-attribution card-text-small end">
 <div class="listing-date">
@@ -959,7 +1011,7 @@ Sep 30, 2024
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions"><ul><li><a href="https://github.com/diggydigsdata/diggydigsdata.github.io/blob/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/diggydigsdata/diggydigsdata.github.io/blob/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
     <li class="nav-item">

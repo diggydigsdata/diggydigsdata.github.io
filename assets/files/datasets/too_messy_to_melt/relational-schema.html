@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.28">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>relational-schema – Diggy Digs Data</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../../">
+<link href="../../../../assets/img/favicons/favicon.ico" rel="icon">
+<script src="../../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-013882879a21c3ca3416aac467d3c23f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-013882879a21c3ca3416aac467d3c23f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-013882879a21c3ca3416aac467d3c23f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../../site_libs/bootstrap/bootstrap-6f54ce9af9dcb4054d4614137579ee5d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-b7dfd321930551f38f4d773270eb8bab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-6f54ce9af9dcb4054d4614137579ee5d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-HNQKPVKC29"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-HNQKPVKC29', { 'anonymize_ip': true});
+</script>
+
+
+<meta property="og:title" content="Diggy Digs Data">
+<meta property="og:description" content="">
+<meta property="og:site_name" content="Diggy Digs Data">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    window.setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      window.setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    window.hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(darkModeDefault) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const darkModeDefault = false;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !window.hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+    };
+    // Switch to dark mode if need be
+    if (window.hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../../../assets\img\brand.png" alt="" class="navbar-logo">
+    </a>
+    <a class="navbar-brand" href="../../../../index.html">
+    <span class="navbar-title">Diggy Digs Data</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../index.html"> 
+<span class="menu-text">Articles</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/diggydigsdata/diggydigsdata.github.io"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:diggydigsdata@gmail.com"> <i class="bi bi-envelope" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/eoindignan1989/"> <i class="bi bi-linkedin" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#relational-schema-and-stage-schemas" id="toc-relational-schema-and-stage-schemas" class="nav-link active" data-scroll-target="#relational-schema-and-stage-schemas">Relational schema and stage schemas</a>
+  <ul class="collapse">
+  <li><a href="#storage-and-interpretation" id="toc-storage-and-interpretation" class="nav-link" data-scroll-target="#storage-and-interpretation">Storage and interpretation</a></li>
+  <li><a href="#relational-model" id="toc-relational-model" class="nav-link" data-scroll-target="#relational-model">Relational model</a></li>
+  <li><a href="#stage-overview" id="toc-stage-overview" class="nav-link" data-scroll-target="#stage-overview">Stage overview</a></li>
+  <li><a href="#source-schemas" id="toc-source-schemas" class="nav-link" data-scroll-target="#source-schemas">Source schemas</a>
+  <ul class="collapse">
+  <li><a href="#attendance-workbook" id="toc-attendance-workbook" class="nav-link" data-scroll-target="#attendance-workbook">Attendance workbook</a></li>
+  <li><a href="#historical-standings-and-supplement" id="toc-historical-standings-and-supplement" class="nav-link" data-scroll-target="#historical-standings-and-supplement">Historical standings and supplement</a></li>
+  </ul></li>
+  <li><a href="#lookup-and-dimension-schemas" id="toc-lookup-and-dimension-schemas" class="nav-link" data-scroll-target="#lookup-and-dimension-schemas">Lookup and dimension schemas</a>
+  <ul class="collapse">
+  <li><a href="#attendance-decisions" id="toc-attendance-decisions" class="nav-link" data-scroll-target="#attendance-decisions">Attendance decisions</a></li>
+  <li><a href="#club-city-lookup" id="toc-club-city-lookup" class="nav-link" data-scroll-target="#club-city-lookup">Club-city lookup</a></li>
+  <li><a href="#capacity-and-stadium-gap-fill-lookup" id="toc-capacity-and-stadium-gap-fill-lookup" class="nav-link" data-scroll-target="#capacity-and-stadium-gap-fill-lookup">Capacity and stadium gap-fill lookup</a></li>
+  <li><a href="#saved-stadium-dimension" id="toc-saved-stadium-dimension" class="nav-link" data-scroll-target="#saved-stadium-dimension">Saved stadium dimension</a></li>
+  <li><a href="#reviewed-alias-mapping" id="toc-reviewed-alias-mapping" class="nav-link" data-scroll-target="#reviewed-alias-mapping">Reviewed alias mapping</a></li>
+  </ul></li>
+  <li><a href="#silver-schema" id="toc-silver-schema" class="nav-link" data-scroll-target="#silver-schema">Silver schema</a></li>
+  <li><a href="#intermediate-calculation-schemas" id="toc-intermediate-calculation-schemas" class="nav-link" data-scroll-target="#intermediate-calculation-schemas">Intermediate calculation schemas</a>
+  <ul class="collapse">
+  <li><a href="#tidy-panel-and-outcome-helper" id="toc-tidy-panel-and-outcome-helper" class="nav-link" data-scroll-target="#tidy-panel-and-outcome-helper">Tidy panel and outcome helper</a></li>
+  <li><a href="#event-baseline-relation" id="toc-event-baseline-relation" class="nav-link" data-scroll-target="#event-baseline-relation">Event baseline relation</a></li>
+  <li><a href="#event-outcome-relation" id="toc-event-outcome-relation" class="nav-link" data-scroll-target="#event-outcome-relation">Event outcome relation</a></li>
+  </ul></li>
+  <li><a href="#gold-schema" id="toc-gold-schema" class="nav-link" data-scroll-target="#gold-schema">Gold schema</a></li>
+  <li><a href="#audit-and-metadata-schemas" id="toc-audit-and-metadata-schemas" class="nav-link" data-scroll-target="#audit-and-metadata-schemas">Audit and metadata schemas</a></li>
+  <li><a href="#integrity-and-review-boundaries" id="toc-integrity-and-review-boundaries" class="nav-link" data-scroll-target="#integrity-and-review-boundaries">Integrity and review boundaries</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/diggydigsdata/diggydigsdata.github.io/blob/main/assets/files/datasets/too_messy_to_melt/relational-schema.md" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+
+<section id="relational-schema-and-stage-schemas" class="level1">
+<h1>Relational schema and stage schemas</h1>
+<p>Verified on 7 November 2026 against release <code>20261107T004657842984Z-549a75f2</code> and build code <code>b663171</code>.</p>
+<section id="storage-and-interpretation" class="level2">
+<h2 class="anchored" data-anchor-id="storage-and-interpretation">Storage and interpretation</h2>
+<p>The pipeline stores CSV, Excel and Parquet files and uses pandas to enforce selected identity, uniqueness and join contracts. The diagram describes the logical relational model implemented by those transformations. Its PK markers identify logical row keys. Database foreign-key constraints require a database implementation.</p>
+<p>Club labels and normalized season strings are the join identifiers used by the maintained transformations. The historical source also contains team_id and season_id fields. Those upstream IDs are available in standings.csv, while the current panel joins and exported schemas use Team and Season. Stadium is represented by its name and seasonal club association.</p>
+<p>The prior lineage document maps fields to transformations. This document adds table grain, relationships, keys, types, nullability and intermediate-stage schemas. The shapes and observed null counts below describe the verified release.</p>
+</section>
+<section id="relational-model" class="level2">
+<h2 class="anchored" data-anchor-id="relational-model">Relational model</h2>
+<pre class="mermaid"><code>erDiagram
+    STANDINGS_REFERENCE o|..o{ SILVER_PANEL : "Team and Season"
+    ATTENDANCE_DECISION o|..o{ SILVER_PANEL : "Team and Season"
+    SILVER_PANEL ||..|| GOLD_PANEL : "Observation_ID"
+    CLUB_CITY ||..o{ GOLD_PANEL : "Team"
+    STADIUM_REFERENCE o|..o{ GOLD_PANEL : "Team Season Tier"
+    CAPACITY_GAP_FILL o|..o{ GOLD_PANEL : "Team Season Tier"
+    EVENT_BASELINE ||..|{ GOLD_PANEL : "Relegation_Event_ID"
+    EVENT_GROUP ||..|{ GOLD_PANEL : "Relegation_Event_ID"
+    SILVER_PANEL ||..o| ATTENDANCE_AUDIT : "event and relative year"
+
+    STANDINGS_REFERENCE {
+        string Team PK
+        string Season PK
+        int Tier_History
+        int Position_History
+        int Games_Played_History
+        int Points_History
+    }
+    ATTENDANCE_DECISION {
+        string Team PK
+        string Season PK
+        int Canonical_Attendance
+        string Validation_Status
+        string SourceURL
+    }
+    SILVER_PANEL {
+        string Observation_ID PK
+        string Relegation_Event_ID
+        string Team
+        string Season
+        int Year_vs_Relegation
+        int Attendance
+        int Tier
+    }
+    GOLD_PANEL {
+        string Observation_ID PK
+        string Relegation_Event_ID
+        string Team
+        string Season
+        int Tier
+        int Baseline_Attendance
+        string Outcome_Group
+    }
+    CLUB_CITY {
+        string Team PK
+        string Club_City
+    }
+    STADIUM_REFERENCE {
+        string Team PK
+        string Season PK
+        int Tier PK
+        string Stadium
+        int Capacity
+        string City
+    }
+    CAPACITY_GAP_FILL {
+        string Team PK
+        string Season PK
+        int Tier PK
+        string Stadium
+        int Capacity
+        string SourceURL
+    }
+    EVENT_BASELINE {
+        string Relegation_Event_ID PK
+        string Event_Season
+        int Baseline_Attendance
+        int Baseline_Year_Used
+    }
+    EVENT_GROUP {
+        string Relegation_Event_ID PK
+        string Outcome_Group
+    }
+    ATTENDANCE_AUDIT {
+        string Relegation_Event_ID PK
+        int Year_vs_Relegation PK
+        string Team
+        string Season
+        int Source_Attendance
+        int Canonical_Attendance
+        boolean Applied
+    }</code></pre>
+<p>Only key fields and selected attributes appear in the diagram. The complete schemas follow below. EVENT_BASELINE and EVENT_GROUP are temporary calculation tables. STANDINGS_REFERENCE is the normalized combined historical extract and patch. STADIUM_REFERENCE is the selected season-specific stadium reference used by gold.</p>
+<p>An optional parent at a relationship’s left end means a panel row can have zero or one matching lookup record. Every gold row requires a club-city match. Each validated event contributes exactly four exported panel rows. The silver-to-gold Observation_ID relationship is one-to-one. Attendance decisions may apply to several overlapping event windows.</p>
+</section>
+<section id="stage-overview" class="level2">
+<h2 class="anchored" data-anchor-id="stage-overview">Stage overview</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage or artifact</th>
+<th>Grain</th>
+<th>Logical key</th>
+<th>Shape in this release</th>
+<th>Persistence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Attendance workbook</td>
+<td>Source worksheet row; substantive rows describe an event</td>
+<td>Team plus normalized event Season after cleaning</td>
+<td>107 rows, 15 columns; 100 accepted events</td>
+<td>Excel source snapshot</td>
+</tr>
+<tr class="even">
+<td>Historical standings</td>
+<td>Source club-season standing</td>
+<td>Upstream key_id; normalized Team/Season used by silver</td>
+<td>9,740 rows, 18 columns</td>
+<td>CSV source snapshot</td>
+</tr>
+<tr class="odd">
+<td>Standings supplement</td>
+<td>Selected club-season standing</td>
+<td>team_name and season after normalization</td>
+<td>15 rows, 9 columns</td>
+<td>CSV source snapshot</td>
+</tr>
+<tr class="even">
+<td>Normalized standings reference</td>
+<td>Club-season</td>
+<td>Team and Season</td>
+<td>9,755 rows, 9 selected columns</td>
+<td>In memory</td>
+</tr>
+<tr class="odd">
+<td>Tidy attendance panel</td>
+<td>Event and relative year</td>
+<td>Relegation_Event_ID and Year_vs_Relegation</td>
+<td>400 rows, 5 columns</td>
+<td>In memory</td>
+</tr>
+<tr class="even">
+<td>Outcome helper panel</td>
+<td>Event and relative year including Y+3</td>
+<td>Relegation_Event_ID and Year_vs_Relegation</td>
+<td>500 rows before helper removal</td>
+<td>In memory</td>
+</tr>
+<tr class="odd">
+<td>Silver panel</td>
+<td>Event-year</td>
+<td>Observation_ID; equivalent event/relative-year pair</td>
+<td>400 rows, 14 columns</td>
+<td>CSV and Parquet</td>
+</tr>
+<tr class="even">
+<td>Stadium source dimension</td>
+<td>Club-season-tier stadium association</td>
+<td>Team, Season and Tier</td>
+<td>2,197 rows, 15 columns</td>
+<td>Saved CSV source snapshot</td>
+</tr>
+<tr class="odd">
+<td>Event baseline</td>
+<td>One relegation event</td>
+<td>Relegation_Event_ID</td>
+<td>100 rows</td>
+<td>In memory</td>
+</tr>
+<tr class="even">
+<td>Event outcome group</td>
+<td>One relegation event</td>
+<td>Relegation_Event_ID</td>
+<td>100 rows</td>
+<td>In memory</td>
+</tr>
+<tr class="odd">
+<td>Gold panel</td>
+<td>Event-year</td>
+<td>Observation_ID; equivalent event/relative-year pair</td>
+<td>400 rows, 44 columns</td>
+<td>CSV and Parquet</td>
+</tr>
+<tr class="even">
+<td>Release manifest and pointer</td>
+<td>One release and its artifact inventory</td>
+<td>Release ID and relative artifact path</td>
+<td>One selected release</td>
+<td>JSON metadata</td>
+</tr>
+</tbody>
+</table>
+<p>Across retained releases, a versioned panel record is identified by Release_ID plus Observation_ID. Release_ID is supplied by its enclosing release folder and manifest. It is outside the panel’s columns.</p>
+</section>
+<section id="source-schemas" class="level2">
+<h2 class="anchored" data-anchor-id="source-schemas">Source schemas</h2>
+<section id="attendance-workbook" class="level3">
+<h3 class="anchored" data-anchor-id="attendance-workbook">Attendance workbook</h3>
+<p>The first sheet has the following 15 columns. Cell types can mix season labels, numeric counts, flags and source placeholders.</p>
+<pre class="text"><code>Season, Relegated Team, Position,
+Year Before, Year Before Div, Year Before Was Covid, Year Before Att,
+Attendance, Covid Year,
+Year After, Year After Division, Attendance year after,
+2 years after, 2 Years After Div, Attendance 2 years after</code></pre>
+<p>The four season/attendance pairs become the tidy panel below. Workbook position and division annotations remain source context. The exported Tier and Position fields come from the standings join. Seven known summary/header/template rows are excluded with reasons.</p>
+</section>
+<section id="historical-standings-and-supplement" class="level3">
+<h3 class="anchored" data-anchor-id="historical-standings-and-supplement">Historical standings and supplement</h3>
+<p>The historical CSV has 18 fields.</p>
+<pre class="text"><code>key_id, season_id, season, tier, division, subdivision, position,
+team_id, team_name, played, wins, draws, losses,
+goals_for, goals_against, goal_difference, points, point_adjustment</code></pre>
+<p>The supplement has nine fields.</p>
+<pre class="text"><code>team_name, season, position, played, wins,
+goals_for, goals_against, points, tier</code></pre>
+<p>Silver concatenates them and selects the following normalized reference schema.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Logical type</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Team</td>
+<td>Text, populated</td>
+<td>Composite key, normalized club name</td>
+</tr>
+<tr class="even">
+<td>Season</td>
+<td>Text, YYYY-YY</td>
+<td>Composite key, consecutive season label</td>
+</tr>
+<tr class="odd">
+<td>Position_History</td>
+<td>Nullable integer</td>
+<td>League position</td>
+</tr>
+<tr class="even">
+<td>Games_Played_History</td>
+<td>Nullable integer</td>
+<td>Played total</td>
+</tr>
+<tr class="odd">
+<td>Wins_History</td>
+<td>Nullable integer</td>
+<td>Wins total</td>
+</tr>
+<tr class="even">
+<td>Goals_For_History</td>
+<td>Nullable integer</td>
+<td>Goals for total</td>
+</tr>
+<tr class="odd">
+<td>Goals_Against_History</td>
+<td>Nullable integer</td>
+<td>Goals against total</td>
+</tr>
+<tr class="even">
+<td>Points_History</td>
+<td>Nullable integer</td>
+<td>Supplied points total</td>
+</tr>
+<tr class="odd">
+<td>Tier_History</td>
+<td>Nullable integer</td>
+<td>Division tier</td>
+</tr>
+</tbody>
+</table>
+<p>Duplicate normalized Team/Season keys are rejected before the many-to-one enrichment join. Conflicting duplicate rows also fail. The historical and supplement CSVs have different source schemas, which are reconciled through the selected fields above.</p>
+</section>
+</section>
+<section id="lookup-and-dimension-schemas" class="level2">
+<h2 class="anchored" data-anchor-id="lookup-and-dimension-schemas">Lookup and dimension schemas</h2>
+<section id="attendance-decisions" class="level3">
+<h3 class="anchored" data-anchor-id="attendance-decisions">Attendance decisions</h3>
+<p>File attendance_reconciliation.csv has one row per Team/Season and currently contains two pending decisions.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Logical type</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Team</td>
+<td>Text</td>
+<td>Populated composite key</td>
+</tr>
+<tr class="even">
+<td>Season</td>
+<td>Text, YYYY-YY</td>
+<td>Populated consecutive-season composite key</td>
+</tr>
+<tr class="odd">
+<td>Canonical_Attendance</td>
+<td>Nullable integer</td>
+<td>Blank for pending; whole number 1 to 120,000 for provisional/validated</td>
+</tr>
+<tr class="even">
+<td>Validation_Status</td>
+<td>Text enum</td>
+<td>pending, provisional or validated</td>
+</tr>
+<tr class="odd">
+<td>Observed_Attendance_Values</td>
+<td>Text</td>
+<td>Supporting review note in the current input; ignored by the transformation</td>
+</tr>
+<tr class="even">
+<td>SourceURL</td>
+<td>Nullable text</td>
+<td>Populated for validated decisions</td>
+</tr>
+<tr class="odd">
+<td>Notes</td>
+<td>Nullable text</td>
+<td>Review rationale</td>
+</tr>
+</tbody>
+</table>
+<p>The transformation requires the Team, Season, Canonical_Attendance, Validation_Status, SourceURL and Notes columns. It checks duplicate keys and decision validity. Applying a choice updates every matching event-window observation and records the source values in the audit.</p>
+</section>
+<section id="club-city-lookup" class="level3">
+<h3 class="anchored" data-anchor-id="club-city-lookup">Club-city lookup</h3>
+<p>File club_city_lookup.csv has 171 entries.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Logical type</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Team</td>
+<td>Text</td>
+<td>Populated unique key</td>
+</tr>
+<tr class="even">
+<td>Club_City</td>
+<td>Text</td>
+<td>Populated club home locality</td>
+</tr>
+</tbody>
+</table>
+<p>Gold checks key uniqueness, performs a many-to-one join on Team and requires every panel club to match.</p>
+</section>
+<section id="capacity-and-stadium-gap-fill-lookup" class="level3">
+<h3 class="anchored" data-anchor-id="capacity-and-stadium-gap-fill-lookup">Capacity and stadium gap-fill lookup</h3>
+<p>File stadium_capacity_lookup_template.csv has 52 records at Team/Season/Tier grain.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Logical type</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Team</td>
+<td>Text</td>
+<td>Populated composite key</td>
+</tr>
+<tr class="even">
+<td>Season</td>
+<td>Text, YYYY-YY</td>
+<td>Populated consecutive-season composite key</td>
+</tr>
+<tr class="odd">
+<td>Tier</td>
+<td>Integer</td>
+<td>Composite key in 1, 2, 3, 4</td>
+</tr>
+<tr class="even">
+<td>Stadium</td>
+<td>Text</td>
+<td>Populated</td>
+</tr>
+<tr class="odd">
+<td>Capacity</td>
+<td>Integer</td>
+<td>Whole number from 500 to 150,000</td>
+</tr>
+<tr class="even">
+<td>SourceURL</td>
+<td>Nullable text</td>
+<td>Optional provenance column</td>
+</tr>
+<tr class="odd">
+<td>Notes</td>
+<td>Nullable text</td>
+<td>Optional explanatory column</td>
+</tr>
+</tbody>
+</table>
+<p>Gold rejects duplicate composite keys and invalid required values. Stadium and Capacity fill blank target fields independently. Reviewed corrections to already populated disputed capacities remain a separate implementation task.</p>
+</section>
+<section id="saved-stadium-dimension" class="level3">
+<h3 class="anchored" data-anchor-id="saved-stadium-dimension">Saved stadium dimension</h3>
+<p>File gold_dim_stadiums_pyramid.csv stores one club’s stadium association within a season and tier. The verified snapshot has unique, populated Team/Season/Tier keys. Gold also selects the most populated Stadium/Capacity record when repeated source keys are supplied, then joins the selected reference many-to-one.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Logical type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Team</td>
+<td>Text</td>
+<td>Club label, composite key</td>
+</tr>
+<tr class="even">
+<td>Season</td>
+<td>Text</td>
+<td>Season label normalized before the join, composite key</td>
+</tr>
+<tr class="odd">
+<td>Tier</td>
+<td>Integer</td>
+<td>Division tier, composite key</td>
+</tr>
+<tr class="even">
+<td>Stadium</td>
+<td>Nullable text</td>
+<td>Season-specific venue name</td>
+</tr>
+<tr class="odd">
+<td>Location</td>
+<td>Nullable text</td>
+<td>Scraped source location</td>
+</tr>
+<tr class="even">
+<td>Capacity_raw</td>
+<td>Nullable text</td>
+<td>Original capacity representation</td>
+</tr>
+<tr class="odd">
+<td>Country</td>
+<td>Text</td>
+<td>Acquisition country/competition context</td>
+</tr>
+<tr class="even">
+<td>SourceURL</td>
+<td>Nullable text</td>
+<td>Scraped page URL</td>
+</tr>
+<tr class="odd">
+<td>Capacity</td>
+<td>Nullable integer</td>
+<td>Parsed capacity</td>
+</tr>
+<tr class="even">
+<td>City</td>
+<td>Nullable text</td>
+<td>Stadium locality</td>
+</tr>
+<tr class="odd">
+<td>GeoPlace</td>
+<td>Nullable text</td>
+<td>Venue-oriented geocoding label in the source dimension</td>
+</tr>
+<tr class="even">
+<td>MapLabel</td>
+<td>Nullable text</td>
+<td>Scraper display label</td>
+</tr>
+<tr class="odd">
+<td>City_SourceURL</td>
+<td>Nullable text</td>
+<td>City donor evidence</td>
+</tr>
+<tr class="even">
+<td>City_Donor_Season</td>
+<td>Nullable text</td>
+<td>Supporting donor season</td>
+</tr>
+<tr class="odd">
+<td>City_Imputed</td>
+<td>Nullable Boolean</td>
+<td>Indicates a city supplied from agreeing observed donors</td>
+</tr>
+</tbody>
+</table>
+<p>Gold selects Team, Season, Tier, Stadium, Capacity, City, GeoPlace, SourceURL and available city-provenance fields from this input. It can additionally accept field-specific Stadium_SourceURL, Capacity_SourceURL and Location_SourceURL columns when present. Location, Capacity_raw, Country and MapLabel are retained in the source snapshot. The panel’s GeoPlace is constructed from Club_City and United Kingdom.</p>
+</section>
+<section id="reviewed-alias-mapping" class="level3">
+<h3 class="anchored" data-anchor-id="reviewed-alias-mapping">Reviewed alias mapping</h3>
+<p>REVIEWED_CLUB_ALIASES in attendance_validation.py is an eight-entry mapping from source label to canonical club name. Exact whitespace/case normalization is evaluated against the standings reference first. The mapping is stored in code and its applied results are recorded in silver_team_name_map.csv.</p>
+</section>
+</section>
+<section id="silver-schema" class="level2">
+<h2 class="anchored" data-anchor-id="silver-schema">Silver schema</h2>
+<p>Silver has one row per relegation event and relative year. Observation_ID is unique and populated. Relegation_Event_ID plus Year_vs_Relegation is the equivalent composite key. Each event has exactly -1, 0, +1 and +2. Team/Season can repeat across overlapping event windows.</p>
+<p>The dtype column below records the actual Parquet-backed pandas representation. Nullable is the data dictionary’s logical allowance. Nulls counts the verified release’s missing values.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Logical type</th>
+<th>Stored dtype</th>
+<th>Nullable</th>
+<th>Nulls</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Observation_ID</code></td>
+<td>string</td>
+<td>str</td>
+<td>No</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><code>Relegation_Event_ID</code></td>
+<td>string</td>
+<td>str</td>
+<td>No</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td><code>Team</code></td>
+<td>string</td>
+<td>str</td>
+<td>No</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><code>Season</code></td>
+<td>string</td>
+<td>str</td>
+<td>No</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td><code>Tier</code></td>
+<td>integer</td>
+<td>Int64</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td><code>Position</code></td>
+<td>integer</td>
+<td>Int64</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td><code>Attendance</code></td>
+<td>integer</td>
+<td>Int64</td>
+<td>Yes</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td><code>Year_vs_Relegation</code></td>
+<td>integer</td>
+<td>int64</td>
+<td>No</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td><code>Year_End_Outcome</code></td>
+<td>string</td>
+<td>str</td>
+<td>Yes</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td><code>Games_Played_History</code></td>
+<td>integer</td>
+<td>Int64</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td><code>Wins_History</code></td>
+<td>integer</td>
+<td>Int64</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td><code>Goals_For_History</code></td>
+<td>integer</td>
+<td>Int64</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td><code>Goals_Against_History</code></td>
+<td>integer</td>
+<td>Int64</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td><code>Points_History</code></td>
+<td>integer</td>
+<td>Int64</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="intermediate-calculation-schemas" class="level2">
+<h2 class="anchored" data-anchor-id="intermediate-calculation-schemas">Intermediate calculation schemas</h2>
+<section id="tidy-panel-and-outcome-helper" class="level3">
+<h3 class="anchored" data-anchor-id="tidy-panel-and-outcome-helper">Tidy panel and outcome helper</h3>
+<pre class="text"><code>Relegation_Event_ID  text
+Team                 text
+Season               text, normalized YYYY-YY
+Attendance           nullable integer-valued count
+Year_vs_Relegation   integer</code></pre>
+<p>The four explicit source slices produce 400 rows. Reconciliation operates at this stage. Temporary Y+3 rows add 100 helper observations with missing Attendance so the next-season Tier can classify Y+2. Helpers are removed before silver export. Silver processing also creates temporary Tier_Next_Year and Tier_Change fields for outcome inference, and an internal Data_Availability_Flag with observed/future_not_available labels. The final 14-column selection exports the derived outcome and measurements while omitting those helper fields.</p>
+</section>
+<section id="event-baseline-relation" class="level3">
+<h3 class="anchored" data-anchor-id="event-baseline-relation">Event baseline relation</h3>
+<p>Gold derives one baseline row per event using Y0 and Y-1 attributes. It joins the following selected fields back to the panel by Relegation_Event_ID.</p>
+<pre class="text"><code>Relegation_Event_ID             text, logical key
+Event_Season                    text, normalized YYYY-YY
+Baseline_Attendance             nullable integer
+Baseline_Year_Used              integer, 0 or -1
+Baseline_Substitution_Reason    nullable text
+Covid_Baseline_Not_Comparable   Boolean
+Covid_Baseline_Review_Flag      Boolean</code></pre>
+</section>
+<section id="event-outcome-relation" class="level3">
+<h3 class="anchored" data-anchor-id="event-outcome-relation">Event outcome relation</h3>
+<pre class="text"><code>Relegation_Event_ID  text, logical key
+Outcome_Group        nullable text</code></pre>
+<p>Outcome_Group takes Y+1’s Year_End_Outcome. It repeats on all four gold rows. Year_End_Outcome remains the outcome of each individual row’s season. Both intermediate relations are created in memory during gold processing.</p>
+</section>
+</section>
+<section id="gold-schema" class="level2">
+<h2 class="anchored" data-anchor-id="gold-schema">Gold schema</h2>
+<p>Gold preserves the 14 silver fields with their row IDs and adds the following 30 fields. It has 400 rows and 44 columns at the same event-year grain. The release validator checks that the silver fields agree exactly between the panels.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Added field</th>
+<th>Logical type</th>
+<th>Stored dtype</th>
+<th>Nullable</th>
+<th>Nulls</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Club_City</code></td>
+<td>string</td>
+<td>string</td>
+<td>No</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><code>Stadium</code></td>
+<td>string</td>
+<td>string</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td><code>Capacity</code></td>
+<td>integer</td>
+<td>Int64</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td><code>City</code></td>
+<td>string</td>
+<td>str</td>
+<td>Yes</td>
+<td>67</td>
+</tr>
+<tr class="odd">
+<td><code>GeoPlace</code></td>
+<td>string</td>
+<td>string</td>
+<td>No</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><code>SourceURL</code></td>
+<td>string</td>
+<td>string</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td><code>City_Imputed</code></td>
+<td>boolean</td>
+<td>object</td>
+<td>Yes</td>
+<td>58</td>
+</tr>
+<tr class="even">
+<td><code>City_SourceURL</code></td>
+<td>string</td>
+<td>str</td>
+<td>Yes</td>
+<td>385</td>
+</tr>
+<tr class="odd">
+<td><code>City_Donor_Season</code></td>
+<td>string</td>
+<td>str</td>
+<td>Yes</td>
+<td>385</td>
+</tr>
+<tr class="even">
+<td><code>Stadium_Lookup_Applied</code></td>
+<td>boolean</td>
+<td>bool[pyarrow]</td>
+<td>No</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td><code>Capacity_Lookup_Applied</code></td>
+<td>boolean</td>
+<td>bool</td>
+<td>No</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><code>Stadium_Capacity_Lookup_Notes</code></td>
+<td>string</td>
+<td>string</td>
+<td>Yes</td>
+<td>345</td>
+</tr>
+<tr class="odd">
+<td><code>Stadium_SourceURL</code></td>
+<td>string</td>
+<td>string</td>
+<td>Yes</td>
+<td>345</td>
+</tr>
+<tr class="even">
+<td><code>Capacity_SourceURL</code></td>
+<td>string</td>
+<td>string</td>
+<td>Yes</td>
+<td>345</td>
+</tr>
+<tr class="odd">
+<td><code>Is_Covid_Affected</code></td>
+<td>boolean</td>
+<td>bool</td>
+<td>No</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><code>Event_Season</code></td>
+<td>string</td>
+<td>str</td>
+<td>No</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td><code>Baseline_Attendance</code></td>
+<td>integer</td>
+<td>Int64</td>
+<td>Yes</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td><code>Baseline_Year_Used</code></td>
+<td>integer</td>
+<td>int64</td>
+<td>No</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td><code>Baseline_Substitution_Reason</code></td>
+<td>string</td>
+<td>str</td>
+<td>Yes</td>
+<td>388</td>
+</tr>
+<tr class="even">
+<td><code>Covid_Baseline_Not_Comparable</code></td>
+<td>boolean</td>
+<td>bool</td>
+<td>No</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td><code>Covid_Baseline_Review_Flag</code></td>
+<td>boolean</td>
+<td>bool</td>
+<td>No</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><code>Pct_Change_vs_Baseline</code></td>
+<td>number</td>
+<td>Float64</td>
+<td>Yes</td>
+<td>24</td>
+</tr>
+<tr class="odd">
+<td><code>Pct_Change_vs_Baseline_Display</code></td>
+<td>number</td>
+<td>Float64</td>
+<td>Yes</td>
+<td>24</td>
+</tr>
+<tr class="even">
+<td><code>Pct_Change_Analysis</code></td>
+<td>number</td>
+<td>Float64</td>
+<td>Yes</td>
+<td>215</td>
+</tr>
+<tr class="odd">
+<td><code>Outcome_Group</code></td>
+<td>string</td>
+<td>str</td>
+<td>Yes</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td><code>Goals_For_Per_Game</code></td>
+<td>number</td>
+<td>Float64</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td><code>Points_Per_Game</code></td>
+<td>number</td>
+<td>Float64</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td><code>Is_Structural_Anomaly</code></td>
+<td>boolean</td>
+<td>bool</td>
+<td>No</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td><code>Plot_Group_Label</code></td>
+<td>string</td>
+<td>str</td>
+<td>Yes</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td><code>Is_Baseline_Substituted</code></td>
+<td>boolean</td>
+<td>bool</td>
+<td>No</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>CSV carries text representations. A reader infers types unless it is given an explicit schema. For example, an entirely blank SourceURL column in the pending-decision CSV can be inferred as float64, while its logical type is nullable text. Gold’s nullable City_Imputed currently has pandas object representation. These storage representations should be considered when importing to a typed database or semantic model.</p>
+</section>
+<section id="audit-and-metadata-schemas" class="level2">
+<h2 class="anchored" data-anchor-id="audit-and-metadata-schemas">Audit and metadata schemas</h2>
+<p>All audit keys below are scoped to their enclosing release.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Output</th>
+<th>Grain and logical key</th>
+<th>Rows</th>
+<th>Schema or purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>attendance_reconciliation_audit.csv</td>
+<td>Matched event-year, key Relegation_Event_ID and Year_vs_Relegation</td>
+<td>4</td>
+<td>Team, Season, Source_Attendance, Canonical_Attendance, Validation_Status, SourceURL, Notes, Applied plus the event/relative-year key</td>
+</tr>
+<tr class="even">
+<td>silver_team_name_map.csv</td>
+<td>Source club label, key raw_team</td>
+<td>49</td>
+<td>raw_team, mapped_team, method, suggestions</td>
+</tr>
+<tr class="odd">
+<td>silver_excluded_workbook_rows.csv</td>
+<td>Excluded source worksheet row</td>
+<td>7</td>
+<td>Original 15 fields plus Exclusion_Reason. Source worksheet row number is outside the exported schema.</td>
+</tr>
+<tr class="even">
+<td>quarantine_covid_template_rows.csv</td>
+<td>Known duplicated source worksheet row</td>
+<td>3</td>
+<td>Original 15 workbook fields</td>
+</tr>
+<tr class="odd">
+<td>silver_run_log.csv</td>
+<td>One stage execution within the release</td>
+<td>1</td>
+<td>rows, events, generated_at, tier_merge_coverage</td>
+</tr>
+<tr class="even">
+<td>stadium_event_comparison.csv</td>
+<td>Gold observation in an event with missing stadium information, key Observation_ID</td>
+<td>148</td>
+<td>Event/club/season keys, stadium/location and field provenance, application flags, Missing_Fields and Row_Status</td>
+</tr>
+<tr class="odd">
+<td>missing_fields_by_team_season.csv</td>
+<td>Club-season, key Team and Season</td>
+<td>82</td>
+<td>Tier, Observation_Count, Missing_Fields, Missing_Field_Counts, Observation_IDs and Relegation_Event_IDs plus the club-season key</td>
+</tr>
+<tr class="even">
+<td>manifest.json</td>
+<td>One validated release with a file inventory</td>
+<td>1</td>
+<td>Release ID, status, code/runtime identity, decision statuses, output schemas/counts and path-to-hash/byte identities</td>
+</tr>
+<tr class="odd">
+<td>current.json</td>
+<td>One selected release in a publication root</td>
+<td>1</td>
+<td>schema_version, release_id, manifest_sha256</td>
+</tr>
+</tbody>
+</table>
+<p>The data dictionary is a 44-row reference keyed by field, with introduced_in, logical_type, nullable, unit, description and missing_value_notes. Quarantines produced by failed candidates belong to those candidate directories and are outside the selected successful panel schema.</p>
+</section>
+<section id="integrity-and-review-boundaries" class="level2">
+<h2 class="anchored" data-anchor-id="integrity-and-review-boundaries">Integrity and review boundaries</h2>
+<p>Identity, chronological offsets, duplicate standings/decision/lookup keys, panel keys and selected joins have explicit Python checks. The release validator also checks required artifacts, CSV/Parquet agreement and matching silver attributes in gold. Raw stadium duplicates follow the documented selection rule before the checked join.</p>
+<p>Canonical attendance decisions can reconcile overlapping club-season values. The two current decisions remain pending. Populated disputed capacity corrections and their additional decision/audit relation remain outstanding. Source evidence and the correctness of plausible values require manual review.</p>
+<p>The article and Power BI consume the wide gold panel. This file-level relational model describes the maintained Python pipeline. Inspecting the Power BI model’s native relationship definitions requires its editable project or a model connection.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    window.setColorSchemeToggle(window.hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/diggydigsdata\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>This page is built with <a href="https://quarto.org/">Quarto</a>.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/diggydigsdata/diggydigsdata.github.io/blob/main/assets/files/datasets/too_messy_to_melt/relational-schema.md" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="../../../../LICENSE">
+<p>License</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

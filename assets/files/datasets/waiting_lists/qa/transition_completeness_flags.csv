@@ -1,0 +1,881 @@
+quarter_ending,hsc_trust,pre_encompass,encompass,domain
+2018-09-30,Belfast,complete,incomplete,diagnostic
+2018-09-30,Northern,complete,incomplete,diagnostic
+2018-09-30,South Eastern,complete,incomplete,diagnostic
+2018-09-30,Southern,complete,incomplete,diagnostic
+2018-09-30,Western,complete,incomplete,diagnostic
+2018-12-31,Belfast,complete,incomplete,diagnostic
+2018-12-31,Northern,complete,incomplete,diagnostic
+2018-12-31,South Eastern,complete,incomplete,diagnostic
+2018-12-31,Southern,complete,incomplete,diagnostic
+2018-12-31,Western,complete,incomplete,diagnostic
+2019-03-31,Belfast,complete,incomplete,diagnostic
+2019-03-31,Northern,complete,incomplete,diagnostic
+2019-03-31,South Eastern,complete,incomplete,diagnostic
+2019-03-31,Southern,complete,incomplete,diagnostic
+2019-03-31,Western,complete,incomplete,diagnostic
+2019-06-30,Belfast,complete,incomplete,diagnostic
+2019-06-30,Northern,complete,incomplete,diagnostic
+2019-06-30,South Eastern,complete,incomplete,diagnostic
+2019-06-30,Southern,complete,incomplete,diagnostic
+2019-06-30,Western,complete,incomplete,diagnostic
+2019-09-30,Belfast,complete,incomplete,diagnostic
+2019-09-30,Northern,complete,incomplete,diagnostic
+2019-09-30,South Eastern,complete,incomplete,diagnostic
+2019-09-30,Southern,complete,incomplete,diagnostic
+2019-09-30,Western,complete,incomplete,diagnostic
+2019-12-31,Belfast,complete,incomplete,diagnostic
+2019-12-31,Northern,complete,incomplete,diagnostic
+2019-12-31,South Eastern,complete,incomplete,diagnostic
+2019-12-31,Southern,complete,incomplete,diagnostic
+2019-12-31,Western,complete,incomplete,diagnostic
+2020-03-31,Belfast,complete,incomplete,diagnostic
+2020-03-31,Northern,complete,incomplete,diagnostic
+2020-03-31,South Eastern,complete,incomplete,diagnostic
+2020-03-31,Southern,complete,incomplete,diagnostic
+2020-03-31,Western,complete,incomplete,diagnostic
+2020-06-30,Belfast,complete,incomplete,diagnostic
+2020-06-30,Northern,complete,incomplete,diagnostic
+2020-06-30,South Eastern,complete,incomplete,diagnostic
+2020-06-30,Southern,complete,incomplete,diagnostic
+2020-06-30,Western,complete,incomplete,diagnostic
+2020-09-30,Belfast,complete,incomplete,diagnostic
+2020-09-30,Northern,complete,incomplete,diagnostic
+2020-09-30,South Eastern,complete,incomplete,diagnostic
+2020-09-30,Southern,complete,incomplete,diagnostic
+2020-09-30,Western,complete,incomplete,diagnostic
+2020-12-31,Belfast,complete,incomplete,diagnostic
+2020-12-31,Northern,complete,incomplete,diagnostic
+2020-12-31,South Eastern,complete,incomplete,diagnostic
+2020-12-31,Southern,complete,incomplete,diagnostic
+2020-12-31,Western,complete,incomplete,diagnostic
+2021-03-31,Belfast,complete,incomplete,diagnostic
+2021-03-31,Northern,complete,incomplete,diagnostic
+2021-03-31,South Eastern,complete,incomplete,diagnostic
+2021-03-31,Southern,complete,incomplete,diagnostic
+2021-03-31,Western,complete,incomplete,diagnostic
+2021-06-30,Belfast,complete,incomplete,diagnostic
+2021-06-30,Northern,complete,incomplete,diagnostic
+2021-06-30,South Eastern,complete,incomplete,diagnostic
+2021-06-30,Southern,complete,incomplete,diagnostic
+2021-06-30,Western,complete,incomplete,diagnostic
+2021-09-30,Belfast,complete,incomplete,diagnostic
+2021-09-30,Northern,complete,incomplete,diagnostic
+2021-09-30,South Eastern,complete,incomplete,diagnostic
+2021-09-30,Southern,complete,incomplete,diagnostic
+2021-09-30,Western,complete,incomplete,diagnostic
+2021-12-31,Belfast,complete,incomplete,diagnostic
+2021-12-31,Northern,complete,incomplete,diagnostic
+2021-12-31,South Eastern,complete,incomplete,diagnostic
+2021-12-31,Southern,complete,incomplete,diagnostic
+2021-12-31,Western,complete,incomplete,diagnostic
+2022-03-31,Belfast,complete,incomplete,diagnostic
+2022-03-31,Northern,complete,incomplete,diagnostic
+2022-03-31,South Eastern,complete,incomplete,diagnostic
+2022-03-31,Southern,complete,incomplete,diagnostic
+2022-03-31,Western,complete,incomplete,diagnostic
+2022-06-30,Belfast,complete,incomplete,diagnostic
+2022-06-30,Northern,complete,incomplete,diagnostic
+2022-06-30,South Eastern,complete,incomplete,diagnostic
+2022-06-30,Southern,complete,incomplete,diagnostic
+2022-06-30,Western,complete,incomplete,diagnostic
+2022-09-30,Belfast,complete,incomplete,diagnostic
+2022-09-30,Northern,complete,incomplete,diagnostic
+2022-09-30,South Eastern,complete,incomplete,diagnostic
+2022-09-30,Southern,complete,incomplete,diagnostic
+2022-09-30,Western,complete,incomplete,diagnostic
+2022-12-31,Belfast,complete,incomplete,diagnostic
+2022-12-31,Northern,complete,incomplete,diagnostic
+2022-12-31,South Eastern,complete,incomplete,diagnostic
+2022-12-31,Southern,complete,incomplete,diagnostic
+2022-12-31,Western,complete,incomplete,diagnostic
+2023-03-31,Belfast,complete,incomplete,diagnostic
+2023-03-31,Northern,complete,incomplete,diagnostic
+2023-03-31,South Eastern,complete,incomplete,diagnostic
+2023-03-31,Southern,complete,incomplete,diagnostic
+2023-03-31,Western,complete,incomplete,diagnostic
+2023-06-30,Belfast,complete,incomplete,diagnostic
+2023-06-30,Northern,complete,incomplete,diagnostic
+2023-06-30,South Eastern,complete,incomplete,diagnostic
+2023-06-30,Southern,complete,incomplete,diagnostic
+2023-06-30,Western,complete,incomplete,diagnostic
+2023-09-30,Belfast,complete,incomplete,diagnostic
+2023-09-30,Northern,complete,incomplete,diagnostic
+2023-09-30,South Eastern,complete,incomplete,diagnostic
+2023-09-30,Southern,complete,incomplete,diagnostic
+2023-09-30,Western,complete,incomplete,diagnostic
+2023-12-31,Belfast,complete,incomplete,diagnostic
+2023-12-31,Northern,complete,incomplete,diagnostic
+2023-12-31,South Eastern,incomplete,complete,diagnostic
+2023-12-31,Southern,complete,incomplete,diagnostic
+2023-12-31,Western,complete,incomplete,diagnostic
+2024-03-31,Belfast,complete,incomplete,diagnostic
+2024-03-31,Northern,complete,incomplete,diagnostic
+2024-03-31,South Eastern,incomplete,complete,diagnostic
+2024-03-31,Southern,complete,incomplete,diagnostic
+2024-03-31,Western,complete,incomplete,diagnostic
+2024-06-30,Belfast,incomplete,complete,diagnostic
+2024-06-30,Northern,complete,incomplete,diagnostic
+2024-06-30,South Eastern,incomplete,complete,diagnostic
+2024-06-30,Southern,complete,incomplete,diagnostic
+2024-06-30,Western,complete,incomplete,diagnostic
+2024-09-30,Belfast,incomplete,complete,diagnostic
+2024-09-30,Northern,complete,incomplete,diagnostic
+2024-09-30,South Eastern,incomplete,complete,diagnostic
+2024-09-30,Southern,complete,incomplete,diagnostic
+2024-09-30,Western,complete,incomplete,diagnostic
+2024-12-31,Belfast,incomplete,complete,diagnostic
+2024-12-31,Northern,incomplete,incomplete,diagnostic
+2024-12-31,South Eastern,incomplete,complete,diagnostic
+2024-12-31,Southern,complete,incomplete,diagnostic
+2024-12-31,Western,complete,incomplete,diagnostic
+2025-03-31,Belfast,incomplete,complete,diagnostic
+2025-03-31,Northern,incomplete,complete,diagnostic
+2025-03-31,South Eastern,incomplete,complete,diagnostic
+2025-03-31,Southern,complete,incomplete,diagnostic
+2025-03-31,Western,complete,incomplete,diagnostic
+2025-06-30,Belfast,incomplete,complete,diagnostic
+2025-06-30,Northern,incomplete,complete,diagnostic
+2025-06-30,South Eastern,incomplete,complete,diagnostic
+2025-06-30,Southern,incomplete,complete,diagnostic
+2025-06-30,Western,incomplete,complete,diagnostic
+2025-09-30,Belfast,incomplete,complete,diagnostic
+2025-09-30,Northern,incomplete,complete,diagnostic
+2025-09-30,South Eastern,incomplete,complete,diagnostic
+2025-09-30,Southern,incomplete,complete,diagnostic
+2025-09-30,Western,incomplete,complete,diagnostic
+2025-12-31,Belfast,incomplete,complete,diagnostic
+2025-12-31,Northern,incomplete,complete,diagnostic
+2025-12-31,South Eastern,incomplete,complete,diagnostic
+2025-12-31,Southern,incomplete,complete,diagnostic
+2025-12-31,Western,incomplete,complete,diagnostic
+2007-06-30,Belfast,complete,incomplete,inpatients_day
+2007-06-30,Northern,complete,incomplete,inpatients_day
+2007-06-30,South Eastern,complete,incomplete,inpatients_day
+2007-06-30,Southern,complete,incomplete,inpatients_day
+2007-06-30,Western,complete,incomplete,inpatients_day
+2007-09-30,Belfast,complete,incomplete,inpatients_day
+2007-09-30,Northern,complete,incomplete,inpatients_day
+2007-09-30,South Eastern,complete,incomplete,inpatients_day
+2007-09-30,Southern,complete,incomplete,inpatients_day
+2007-09-30,Western,complete,incomplete,inpatients_day
+2007-12-31,Belfast,complete,incomplete,inpatients_day
+2007-12-31,Northern,complete,incomplete,inpatients_day
+2007-12-31,South Eastern,complete,incomplete,inpatients_day
+2007-12-31,Southern,complete,incomplete,inpatients_day
+2007-12-31,Western,complete,incomplete,inpatients_day
+2008-03-31,Belfast,complete,incomplete,inpatients_day
+2008-03-31,Northern,complete,incomplete,inpatients_day
+2008-03-31,South Eastern,complete,incomplete,inpatients_day
+2008-03-31,Southern,complete,incomplete,inpatients_day
+2008-03-31,Western,complete,incomplete,inpatients_day
+2008-06-30,Belfast,complete,incomplete,inpatients_day
+2008-06-30,Northern,complete,incomplete,inpatients_day
+2008-06-30,South Eastern,complete,incomplete,inpatients_day
+2008-06-30,Southern,complete,incomplete,inpatients_day
+2008-06-30,Western,complete,incomplete,inpatients_day
+2008-09-30,Belfast,complete,incomplete,inpatients_day
+2008-09-30,Northern,complete,incomplete,inpatients_day
+2008-09-30,South Eastern,complete,incomplete,inpatients_day
+2008-09-30,Southern,complete,incomplete,inpatients_day
+2008-09-30,Western,complete,incomplete,inpatients_day
+2008-12-31,Belfast,complete,incomplete,inpatients_day
+2008-12-31,Northern,complete,incomplete,inpatients_day
+2008-12-31,South Eastern,complete,incomplete,inpatients_day
+2008-12-31,Southern,complete,incomplete,inpatients_day
+2008-12-31,Western,complete,incomplete,inpatients_day
+2009-03-31,Belfast,complete,incomplete,inpatients_day
+2009-03-31,Northern,complete,incomplete,inpatients_day
+2009-03-31,South Eastern,complete,incomplete,inpatients_day
+2009-03-31,Southern,complete,incomplete,inpatients_day
+2009-03-31,Western,complete,incomplete,inpatients_day
+2009-06-30,Belfast,complete,incomplete,inpatients_day
+2009-06-30,Northern,complete,incomplete,inpatients_day
+2009-06-30,South Eastern,complete,incomplete,inpatients_day
+2009-06-30,Southern,complete,incomplete,inpatients_day
+2009-06-30,Western,complete,incomplete,inpatients_day
+2009-09-30,Belfast,complete,incomplete,inpatients_day
+2009-09-30,Northern,complete,incomplete,inpatients_day
+2009-09-30,South Eastern,complete,incomplete,inpatients_day
+2009-09-30,Southern,complete,incomplete,inpatients_day
+2009-09-30,Western,complete,incomplete,inpatients_day
+2009-12-31,Belfast,complete,incomplete,inpatients_day
+2009-12-31,Northern,complete,incomplete,inpatients_day
+2009-12-31,South Eastern,complete,incomplete,inpatients_day
+2009-12-31,Southern,complete,incomplete,inpatients_day
+2009-12-31,Western,complete,incomplete,inpatients_day
+2010-03-31,Belfast,complete,incomplete,inpatients_day
+2010-03-31,Northern,complete,incomplete,inpatients_day
+2010-03-31,South Eastern,complete,incomplete,inpatients_day
+2010-03-31,Southern,complete,incomplete,inpatients_day
+2010-03-31,Western,complete,incomplete,inpatients_day
+2010-06-30,Belfast,complete,incomplete,inpatients_day
+2010-06-30,Northern,complete,incomplete,inpatients_day
+2010-06-30,South Eastern,complete,incomplete,inpatients_day
+2010-06-30,Southern,complete,incomplete,inpatients_day
+2010-06-30,Western,complete,incomplete,inpatients_day
+2010-09-30,Belfast,complete,incomplete,inpatients_day
+2010-09-30,Northern,complete,incomplete,inpatients_day
+2010-09-30,South Eastern,complete,incomplete,inpatients_day
+2010-09-30,Southern,complete,incomplete,inpatients_day
+2010-09-30,Western,complete,incomplete,inpatients_day
+2010-12-31,Belfast,complete,incomplete,inpatients_day
+2010-12-31,Northern,complete,incomplete,inpatients_day
+2010-12-31,South Eastern,complete,incomplete,inpatients_day
+2010-12-31,Southern,complete,incomplete,inpatients_day
+2010-12-31,Western,complete,incomplete,inpatients_day
+2011-03-31,Belfast,complete,incomplete,inpatients_day
+2011-03-31,Northern,complete,incomplete,inpatients_day
+2011-03-31,South Eastern,complete,incomplete,inpatients_day
+2011-03-31,Southern,complete,incomplete,inpatients_day
+2011-03-31,Western,complete,incomplete,inpatients_day
+2011-06-30,Belfast,complete,incomplete,inpatients_day
+2011-06-30,Northern,complete,incomplete,inpatients_day
+2011-06-30,South Eastern,complete,incomplete,inpatients_day
+2011-06-30,Southern,complete,incomplete,inpatients_day
+2011-06-30,Western,complete,incomplete,inpatients_day
+2011-09-30,Belfast,complete,incomplete,inpatients_day
+2011-09-30,Northern,complete,incomplete,inpatients_day
+2011-09-30,South Eastern,complete,incomplete,inpatients_day
+2011-09-30,Southern,complete,incomplete,inpatients_day
+2011-09-30,Western,complete,incomplete,inpatients_day
+2011-12-31,Belfast,complete,incomplete,inpatients_day
+2011-12-31,Northern,complete,incomplete,inpatients_day
+2011-12-31,South Eastern,complete,incomplete,inpatients_day
+2011-12-31,Southern,complete,incomplete,inpatients_day
+2011-12-31,Western,complete,incomplete,inpatients_day
+2012-03-31,Belfast,complete,incomplete,inpatients_day
+2012-03-31,Northern,complete,incomplete,inpatients_day
+2012-03-31,South Eastern,complete,incomplete,inpatients_day
+2012-03-31,Southern,complete,incomplete,inpatients_day
+2012-03-31,Western,complete,incomplete,inpatients_day
+2012-06-30,Belfast,complete,incomplete,inpatients_day
+2012-06-30,Northern,complete,incomplete,inpatients_day
+2012-06-30,South Eastern,complete,incomplete,inpatients_day
+2012-06-30,Southern,complete,incomplete,inpatients_day
+2012-06-30,Western,complete,incomplete,inpatients_day
+2012-09-30,Belfast,complete,incomplete,inpatients_day
+2012-09-30,Northern,complete,incomplete,inpatients_day
+2012-09-30,South Eastern,complete,incomplete,inpatients_day
+2012-09-30,Southern,complete,incomplete,inpatients_day
+2012-09-30,Western,complete,incomplete,inpatients_day
+2012-12-31,Belfast,complete,incomplete,inpatients_day
+2012-12-31,Northern,complete,incomplete,inpatients_day
+2012-12-31,South Eastern,complete,incomplete,inpatients_day
+2012-12-31,Southern,complete,incomplete,inpatients_day
+2012-12-31,Western,complete,incomplete,inpatients_day
+2013-03-31,Belfast,complete,incomplete,inpatients_day
+2013-03-31,Northern,complete,incomplete,inpatients_day
+2013-03-31,South Eastern,complete,incomplete,inpatients_day
+2013-03-31,Southern,complete,incomplete,inpatients_day
+2013-03-31,Western,complete,incomplete,inpatients_day
+2013-06-30,Belfast,complete,incomplete,inpatients_day
+2013-06-30,Northern,complete,incomplete,inpatients_day
+2013-06-30,South Eastern,complete,incomplete,inpatients_day
+2013-06-30,Southern,complete,incomplete,inpatients_day
+2013-06-30,Western,complete,incomplete,inpatients_day
+2013-09-30,Belfast,complete,incomplete,inpatients_day
+2013-09-30,Northern,complete,incomplete,inpatients_day
+2013-09-30,South Eastern,complete,incomplete,inpatients_day
+2013-09-30,Southern,complete,incomplete,inpatients_day
+2013-09-30,Western,complete,incomplete,inpatients_day
+2013-12-31,Belfast,complete,incomplete,inpatients_day
+2013-12-31,Northern,complete,incomplete,inpatients_day
+2013-12-31,South Eastern,complete,incomplete,inpatients_day
+2013-12-31,Southern,complete,incomplete,inpatients_day
+2013-12-31,Western,complete,incomplete,inpatients_day
+2014-03-31,Belfast,complete,incomplete,inpatients_day
+2014-03-31,Northern,complete,incomplete,inpatients_day
+2014-03-31,South Eastern,complete,incomplete,inpatients_day
+2014-03-31,Southern,complete,incomplete,inpatients_day
+2014-03-31,Western,complete,incomplete,inpatients_day
+2014-06-30,Belfast,complete,incomplete,inpatients_day
+2014-06-30,Northern,complete,incomplete,inpatients_day
+2014-06-30,South Eastern,complete,incomplete,inpatients_day
+2014-06-30,Southern,complete,incomplete,inpatients_day
+2014-06-30,Western,complete,incomplete,inpatients_day
+2014-09-30,Belfast,complete,incomplete,inpatients_day
+2014-09-30,Northern,complete,incomplete,inpatients_day
+2014-09-30,South Eastern,complete,incomplete,inpatients_day
+2014-09-30,Southern,complete,incomplete,inpatients_day
+2014-09-30,Western,complete,incomplete,inpatients_day
+2014-12-31,Belfast,complete,incomplete,inpatients_day
+2014-12-31,Northern,complete,incomplete,inpatients_day
+2014-12-31,South Eastern,complete,incomplete,inpatients_day
+2014-12-31,Southern,complete,incomplete,inpatients_day
+2014-12-31,Western,complete,incomplete,inpatients_day
+2015-03-31,Belfast,complete,incomplete,inpatients_day
+2015-03-31,Northern,complete,incomplete,inpatients_day
+2015-03-31,South Eastern,complete,incomplete,inpatients_day
+2015-03-31,Southern,complete,incomplete,inpatients_day
+2015-03-31,Western,complete,incomplete,inpatients_day
+2015-06-30,Belfast,complete,incomplete,inpatients_day
+2015-06-30,Northern,complete,incomplete,inpatients_day
+2015-06-30,South Eastern,complete,incomplete,inpatients_day
+2015-06-30,Southern,complete,incomplete,inpatients_day
+2015-06-30,Western,complete,incomplete,inpatients_day
+2015-09-30,Belfast,complete,incomplete,inpatients_day
+2015-09-30,Northern,complete,incomplete,inpatients_day
+2015-09-30,South Eastern,complete,incomplete,inpatients_day
+2015-09-30,Southern,complete,incomplete,inpatients_day
+2015-09-30,Western,complete,incomplete,inpatients_day
+2015-12-31,Belfast,complete,incomplete,inpatients_day
+2015-12-31,Northern,complete,incomplete,inpatients_day
+2015-12-31,South Eastern,complete,incomplete,inpatients_day
+2015-12-31,Southern,complete,incomplete,inpatients_day
+2015-12-31,Western,complete,incomplete,inpatients_day
+2016-03-31,Belfast,complete,incomplete,inpatients_day
+2016-03-31,Northern,complete,incomplete,inpatients_day
+2016-03-31,South Eastern,complete,incomplete,inpatients_day
+2016-03-31,Southern,complete,incomplete,inpatients_day
+2016-03-31,Western,complete,incomplete,inpatients_day
+2016-06-30,Belfast,complete,incomplete,inpatients_day
+2016-06-30,Northern,complete,incomplete,inpatients_day
+2016-06-30,South Eastern,complete,incomplete,inpatients_day
+2016-06-30,Southern,complete,incomplete,inpatients_day
+2016-06-30,Western,complete,incomplete,inpatients_day
+2016-09-30,Belfast,complete,incomplete,inpatients_day
+2016-09-30,Northern,complete,incomplete,inpatients_day
+2016-09-30,South Eastern,complete,incomplete,inpatients_day
+2016-09-30,Southern,complete,incomplete,inpatients_day
+2016-09-30,Western,complete,incomplete,inpatients_day
+2016-12-31,Belfast,complete,incomplete,inpatients_day
+2016-12-31,Northern,complete,incomplete,inpatients_day
+2016-12-31,South Eastern,complete,incomplete,inpatients_day
+2016-12-31,Southern,complete,incomplete,inpatients_day
+2016-12-31,Western,complete,incomplete,inpatients_day
+2017-03-31,Belfast,complete,incomplete,inpatients_day
+2017-03-31,Northern,complete,incomplete,inpatients_day
+2017-03-31,South Eastern,complete,incomplete,inpatients_day
+2017-03-31,Southern,complete,incomplete,inpatients_day
+2017-03-31,Western,complete,incomplete,inpatients_day
+2017-06-30,Belfast,complete,incomplete,inpatients_day
+2017-06-30,Northern,complete,incomplete,inpatients_day
+2017-06-30,South Eastern,complete,incomplete,inpatients_day
+2017-06-30,Southern,complete,incomplete,inpatients_day
+2017-06-30,Western,complete,incomplete,inpatients_day
+2017-09-30,Belfast,complete,incomplete,inpatients_day
+2017-09-30,Northern,complete,incomplete,inpatients_day
+2017-09-30,South Eastern,complete,incomplete,inpatients_day
+2017-09-30,Southern,complete,incomplete,inpatients_day
+2017-09-30,Western,complete,incomplete,inpatients_day
+2017-12-31,Belfast,complete,incomplete,inpatients_day
+2017-12-31,Northern,complete,incomplete,inpatients_day
+2017-12-31,South Eastern,complete,incomplete,inpatients_day
+2017-12-31,Southern,complete,incomplete,inpatients_day
+2017-12-31,Western,complete,incomplete,inpatients_day
+2018-03-31,Belfast,complete,incomplete,inpatients_day
+2018-03-31,Northern,complete,incomplete,inpatients_day
+2018-03-31,South Eastern,complete,incomplete,inpatients_day
+2018-03-31,Southern,complete,incomplete,inpatients_day
+2018-03-31,Western,complete,incomplete,inpatients_day
+2018-06-30,Belfast,complete,incomplete,inpatients_day
+2018-06-30,Northern,complete,incomplete,inpatients_day
+2018-06-30,South Eastern,complete,incomplete,inpatients_day
+2018-06-30,Southern,complete,incomplete,inpatients_day
+2018-06-30,Western,complete,incomplete,inpatients_day
+2018-09-30,Belfast,complete,incomplete,inpatients_day
+2018-09-30,Northern,complete,incomplete,inpatients_day
+2018-09-30,South Eastern,complete,incomplete,inpatients_day
+2018-09-30,Southern,complete,incomplete,inpatients_day
+2018-09-30,Western,complete,incomplete,inpatients_day
+2018-12-31,Belfast,complete,incomplete,inpatients_day
+2018-12-31,Northern,complete,incomplete,inpatients_day
+2018-12-31,South Eastern,complete,incomplete,inpatients_day
+2018-12-31,Southern,complete,incomplete,inpatients_day
+2018-12-31,Western,complete,incomplete,inpatients_day
+2019-03-31,Belfast,complete,incomplete,inpatients_day
+2019-03-31,Northern,complete,incomplete,inpatients_day
+2019-03-31,South Eastern,complete,incomplete,inpatients_day
+2019-03-31,Southern,complete,incomplete,inpatients_day
+2019-03-31,Western,complete,incomplete,inpatients_day
+2019-06-30,Belfast,complete,incomplete,inpatients_day
+2019-06-30,Northern,complete,incomplete,inpatients_day
+2019-06-30,South Eastern,complete,incomplete,inpatients_day
+2019-06-30,Southern,complete,incomplete,inpatients_day
+2019-06-30,Western,complete,incomplete,inpatients_day
+2019-09-30,Belfast,complete,incomplete,inpatients_day
+2019-09-30,Northern,complete,incomplete,inpatients_day
+2019-09-30,South Eastern,complete,incomplete,inpatients_day
+2019-09-30,Southern,complete,incomplete,inpatients_day
+2019-09-30,Western,complete,incomplete,inpatients_day
+2019-12-31,Belfast,complete,incomplete,inpatients_day
+2019-12-31,Northern,complete,incomplete,inpatients_day
+2019-12-31,South Eastern,complete,incomplete,inpatients_day
+2019-12-31,Southern,complete,incomplete,inpatients_day
+2019-12-31,Western,complete,incomplete,inpatients_day
+2020-03-31,Belfast,complete,incomplete,inpatients_day
+2020-03-31,Northern,complete,incomplete,inpatients_day
+2020-03-31,South Eastern,complete,incomplete,inpatients_day
+2020-03-31,Southern,complete,incomplete,inpatients_day
+2020-03-31,Western,complete,incomplete,inpatients_day
+2020-06-30,Belfast,complete,incomplete,inpatients_day
+2020-06-30,Northern,complete,incomplete,inpatients_day
+2020-06-30,South Eastern,complete,incomplete,inpatients_day
+2020-06-30,Southern,complete,incomplete,inpatients_day
+2020-06-30,Western,complete,incomplete,inpatients_day
+2020-09-30,Belfast,complete,incomplete,inpatients_day
+2020-09-30,Northern,complete,incomplete,inpatients_day
+2020-09-30,South Eastern,complete,incomplete,inpatients_day
+2020-09-30,Southern,complete,incomplete,inpatients_day
+2020-09-30,Western,complete,incomplete,inpatients_day
+2020-12-31,Belfast,complete,incomplete,inpatients_day
+2020-12-31,Northern,complete,incomplete,inpatients_day
+2020-12-31,South Eastern,complete,incomplete,inpatients_day
+2020-12-31,Southern,complete,incomplete,inpatients_day
+2020-12-31,Western,complete,incomplete,inpatients_day
+2021-03-31,Belfast,complete,incomplete,inpatients_day
+2021-03-31,Northern,complete,incomplete,inpatients_day
+2021-03-31,South Eastern,complete,incomplete,inpatients_day
+2021-03-31,Southern,complete,incomplete,inpatients_day
+2021-03-31,Western,complete,incomplete,inpatients_day
+2021-06-30,Belfast,complete,incomplete,inpatients_day
+2021-06-30,Northern,complete,incomplete,inpatients_day
+2021-06-30,South Eastern,complete,incomplete,inpatients_day
+2021-06-30,Southern,complete,incomplete,inpatients_day
+2021-06-30,Western,complete,incomplete,inpatients_day
+2021-09-30,Belfast,complete,incomplete,inpatients_day
+2021-09-30,Northern,complete,incomplete,inpatients_day
+2021-09-30,South Eastern,complete,incomplete,inpatients_day
+2021-09-30,Southern,complete,incomplete,inpatients_day
+2021-09-30,Western,complete,incomplete,inpatients_day
+2021-12-31,Belfast,complete,incomplete,inpatients_day
+2021-12-31,Northern,complete,incomplete,inpatients_day
+2021-12-31,South Eastern,complete,incomplete,inpatients_day
+2021-12-31,Southern,complete,incomplete,inpatients_day
+2021-12-31,Western,complete,incomplete,inpatients_day
+2022-03-31,Belfast,complete,incomplete,inpatients_day
+2022-03-31,Northern,complete,incomplete,inpatients_day
+2022-03-31,South Eastern,complete,incomplete,inpatients_day
+2022-03-31,Southern,complete,incomplete,inpatients_day
+2022-03-31,Western,complete,incomplete,inpatients_day
+2022-06-30,Belfast,complete,incomplete,inpatients_day
+2022-06-30,Northern,complete,incomplete,inpatients_day
+2022-06-30,South Eastern,complete,incomplete,inpatients_day
+2022-06-30,Southern,complete,incomplete,inpatients_day
+2022-06-30,Western,complete,incomplete,inpatients_day
+2022-09-30,Belfast,complete,incomplete,inpatients_day
+2022-09-30,Northern,complete,incomplete,inpatients_day
+2022-09-30,South Eastern,complete,incomplete,inpatients_day
+2022-09-30,Southern,complete,incomplete,inpatients_day
+2022-09-30,Western,complete,incomplete,inpatients_day
+2022-12-31,Belfast,complete,incomplete,inpatients_day
+2022-12-31,Northern,complete,incomplete,inpatients_day
+2022-12-31,South Eastern,complete,incomplete,inpatients_day
+2022-12-31,Southern,complete,incomplete,inpatients_day
+2022-12-31,Western,complete,incomplete,inpatients_day
+2023-03-31,Belfast,complete,incomplete,inpatients_day
+2023-03-31,Northern,complete,incomplete,inpatients_day
+2023-03-31,South Eastern,complete,incomplete,inpatients_day
+2023-03-31,Southern,complete,incomplete,inpatients_day
+2023-03-31,Western,complete,incomplete,inpatients_day
+2023-06-30,Belfast,complete,incomplete,inpatients_day
+2023-06-30,Northern,complete,incomplete,inpatients_day
+2023-06-30,South Eastern,complete,incomplete,inpatients_day
+2023-06-30,Southern,complete,incomplete,inpatients_day
+2023-06-30,Western,complete,incomplete,inpatients_day
+2023-09-30,Belfast,complete,incomplete,inpatients_day
+2023-09-30,Northern,complete,incomplete,inpatients_day
+2023-09-30,South Eastern,complete,incomplete,inpatients_day
+2023-09-30,Southern,complete,incomplete,inpatients_day
+2023-09-30,Western,complete,incomplete,inpatients_day
+2023-12-31,Belfast,complete,incomplete,inpatients_day
+2023-12-31,Northern,complete,incomplete,inpatients_day
+2023-12-31,South Eastern,incomplete,complete,inpatients_day
+2023-12-31,Southern,complete,incomplete,inpatients_day
+2023-12-31,Western,complete,incomplete,inpatients_day
+2024-03-31,Belfast,complete,incomplete,inpatients_day
+2024-03-31,Northern,complete,incomplete,inpatients_day
+2024-03-31,South Eastern,incomplete,complete,inpatients_day
+2024-03-31,Southern,complete,incomplete,inpatients_day
+2024-03-31,Western,complete,incomplete,inpatients_day
+2024-06-30,Belfast,incomplete,incomplete,inpatients_day
+2024-06-30,Northern,complete,incomplete,inpatients_day
+2024-06-30,South Eastern,incomplete,complete,inpatients_day
+2024-06-30,Southern,complete,incomplete,inpatients_day
+2024-06-30,Western,complete,incomplete,inpatients_day
+2024-09-30,Belfast,incomplete,complete,inpatients_day
+2024-09-30,Northern,complete,incomplete,inpatients_day
+2024-09-30,South Eastern,incomplete,complete,inpatients_day
+2024-09-30,Southern,complete,incomplete,inpatients_day
+2024-09-30,Western,complete,incomplete,inpatients_day
+2024-12-31,Belfast,incomplete,complete,inpatients_day
+2024-12-31,Northern,incomplete,incomplete,inpatients_day
+2024-12-31,South Eastern,incomplete,complete,inpatients_day
+2024-12-31,Southern,complete,incomplete,inpatients_day
+2024-12-31,Western,complete,incomplete,inpatients_day
+2025-03-31,Belfast,incomplete,complete,inpatients_day
+2025-03-31,Northern,incomplete,complete,inpatients_day
+2025-03-31,South Eastern,incomplete,complete,inpatients_day
+2025-03-31,Southern,complete,incomplete,inpatients_day
+2025-03-31,Western,complete,incomplete,inpatients_day
+2025-06-30,Belfast,incomplete,complete,inpatients_day
+2025-06-30,Northern,incomplete,complete,inpatients_day
+2025-06-30,South Eastern,incomplete,complete,inpatients_day
+2025-06-30,Southern,incomplete,incomplete,inpatients_day
+2025-06-30,Western,incomplete,incomplete,inpatients_day
+2025-09-30,Belfast,incomplete,complete,inpatients_day
+2025-09-30,Northern,incomplete,complete,inpatients_day
+2025-09-30,South Eastern,incomplete,complete,inpatients_day
+2025-09-30,Southern,incomplete,complete,inpatients_day
+2025-09-30,Western,incomplete,complete,inpatients_day
+2025-12-31,Belfast,incomplete,complete,inpatients_day
+2025-12-31,Northern,incomplete,complete,inpatients_day
+2025-12-31,South Eastern,incomplete,complete,inpatients_day
+2025-12-31,Southern,incomplete,complete,inpatients_day
+2025-12-31,Western,incomplete,complete,inpatients_day
+2008-06-30,Belfast,complete,incomplete,outpatients
+2008-06-30,Northern,complete,incomplete,outpatients
+2008-06-30,South Eastern,complete,incomplete,outpatients
+2008-06-30,Southern,complete,incomplete,outpatients
+2008-06-30,Western,complete,incomplete,outpatients
+2008-09-30,Belfast,complete,incomplete,outpatients
+2008-09-30,Northern,complete,incomplete,outpatients
+2008-09-30,South Eastern,complete,incomplete,outpatients
+2008-09-30,Southern,complete,incomplete,outpatients
+2008-09-30,Western,complete,incomplete,outpatients
+2008-12-31,Belfast,complete,incomplete,outpatients
+2008-12-31,Northern,complete,incomplete,outpatients
+2008-12-31,South Eastern,complete,incomplete,outpatients
+2008-12-31,Southern,complete,incomplete,outpatients
+2008-12-31,Western,complete,incomplete,outpatients
+2009-03-31,Belfast,complete,incomplete,outpatients
+2009-03-31,Northern,complete,incomplete,outpatients
+2009-03-31,South Eastern,complete,incomplete,outpatients
+2009-03-31,Southern,complete,incomplete,outpatients
+2009-03-31,Western,complete,incomplete,outpatients
+2009-06-30,Belfast,complete,incomplete,outpatients
+2009-06-30,Northern,complete,incomplete,outpatients
+2009-06-30,South Eastern,complete,incomplete,outpatients
+2009-06-30,Southern,complete,incomplete,outpatients
+2009-06-30,Western,complete,incomplete,outpatients
+2009-09-30,Belfast,complete,incomplete,outpatients
+2009-09-30,Northern,complete,incomplete,outpatients
+2009-09-30,South Eastern,complete,incomplete,outpatients
+2009-09-30,Southern,complete,incomplete,outpatients
+2009-09-30,Western,complete,incomplete,outpatients
+2009-12-31,Belfast,complete,incomplete,outpatients
+2009-12-31,Northern,complete,incomplete,outpatients
+2009-12-31,South Eastern,complete,incomplete,outpatients
+2009-12-31,Southern,complete,incomplete,outpatients
+2009-12-31,Western,complete,incomplete,outpatients
+2010-03-31,Belfast,complete,incomplete,outpatients
+2010-03-31,Northern,complete,incomplete,outpatients
+2010-03-31,South Eastern,complete,incomplete,outpatients
+2010-03-31,Southern,complete,incomplete,outpatients
+2010-03-31,Western,complete,incomplete,outpatients
+2010-06-30,Belfast,complete,incomplete,outpatients
+2010-06-30,Northern,complete,incomplete,outpatients
+2010-06-30,South Eastern,complete,incomplete,outpatients
+2010-06-30,Southern,complete,incomplete,outpatients
+2010-06-30,Western,complete,incomplete,outpatients
+2010-09-30,Belfast,complete,incomplete,outpatients
+2010-09-30,Northern,complete,incomplete,outpatients
+2010-09-30,South Eastern,complete,incomplete,outpatients
+2010-09-30,Southern,complete,incomplete,outpatients
+2010-09-30,Western,complete,incomplete,outpatients
+2010-12-31,Belfast,complete,incomplete,outpatients
+2010-12-31,Northern,complete,incomplete,outpatients
+2010-12-31,South Eastern,complete,incomplete,outpatients
+2010-12-31,Southern,complete,incomplete,outpatients
+2010-12-31,Western,complete,incomplete,outpatients
+2011-03-31,Belfast,complete,incomplete,outpatients
+2011-03-31,Northern,complete,incomplete,outpatients
+2011-03-31,South Eastern,complete,incomplete,outpatients
+2011-03-31,Southern,complete,incomplete,outpatients
+2011-03-31,Western,complete,incomplete,outpatients
+2011-06-30,Belfast,complete,incomplete,outpatients
+2011-06-30,Northern,complete,incomplete,outpatients
+2011-06-30,South Eastern,complete,incomplete,outpatients
+2011-06-30,Southern,complete,incomplete,outpatients
+2011-06-30,Western,complete,incomplete,outpatients
+2011-09-30,Belfast,complete,incomplete,outpatients
+2011-09-30,Northern,complete,incomplete,outpatients
+2011-09-30,South Eastern,complete,incomplete,outpatients
+2011-09-30,Southern,complete,incomplete,outpatients
+2011-09-30,Western,complete,incomplete,outpatients
+2011-12-31,Belfast,complete,incomplete,outpatients
+2011-12-31,Northern,complete,incomplete,outpatients
+2011-12-31,South Eastern,complete,incomplete,outpatients
+2011-12-31,Southern,complete,incomplete,outpatients
+2011-12-31,Western,complete,incomplete,outpatients
+2012-03-31,Belfast,complete,incomplete,outpatients
+2012-03-31,Northern,complete,incomplete,outpatients
+2012-03-31,South Eastern,complete,incomplete,outpatients
+2012-03-31,Southern,complete,incomplete,outpatients
+2012-03-31,Western,complete,incomplete,outpatients
+2012-06-30,Belfast,complete,incomplete,outpatients
+2012-06-30,Northern,complete,incomplete,outpatients
+2012-06-30,South Eastern,complete,incomplete,outpatients
+2012-06-30,Southern,complete,incomplete,outpatients
+2012-06-30,Western,complete,incomplete,outpatients
+2012-09-30,Belfast,complete,incomplete,outpatients
+2012-09-30,Northern,complete,incomplete,outpatients
+2012-09-30,South Eastern,complete,incomplete,outpatients
+2012-09-30,Southern,complete,incomplete,outpatients
+2012-09-30,Western,complete,incomplete,outpatients
+2012-12-31,Belfast,complete,incomplete,outpatients
+2012-12-31,Northern,complete,incomplete,outpatients
+2012-12-31,South Eastern,complete,incomplete,outpatients
+2012-12-31,Southern,complete,incomplete,outpatients
+2012-12-31,Western,complete,incomplete,outpatients
+2013-03-31,Belfast,complete,incomplete,outpatients
+2013-03-31,Northern,complete,incomplete,outpatients
+2013-03-31,South Eastern,complete,incomplete,outpatients
+2013-03-31,Southern,complete,incomplete,outpatients
+2013-03-31,Western,complete,incomplete,outpatients
+2013-06-30,Belfast,complete,incomplete,outpatients
+2013-06-30,Northern,complete,incomplete,outpatients
+2013-06-30,South Eastern,complete,incomplete,outpatients
+2013-06-30,Southern,complete,incomplete,outpatients
+2013-06-30,Western,complete,incomplete,outpatients
+2013-09-30,Belfast,complete,incomplete,outpatients
+2013-09-30,Northern,complete,incomplete,outpatients
+2013-09-30,South Eastern,complete,incomplete,outpatients
+2013-09-30,Southern,complete,incomplete,outpatients
+2013-09-30,Western,complete,incomplete,outpatients
+2013-12-31,Belfast,complete,incomplete,outpatients
+2013-12-31,Northern,complete,incomplete,outpatients
+2013-12-31,South Eastern,complete,incomplete,outpatients
+2013-12-31,Southern,complete,incomplete,outpatients
+2013-12-31,Western,complete,incomplete,outpatients
+2014-03-31,Belfast,complete,incomplete,outpatients
+2014-03-31,Northern,complete,incomplete,outpatients
+2014-03-31,South Eastern,complete,incomplete,outpatients
+2014-03-31,Southern,complete,incomplete,outpatients
+2014-03-31,Western,complete,incomplete,outpatients
+2014-06-30,Belfast,complete,incomplete,outpatients
+2014-06-30,Northern,complete,incomplete,outpatients
+2014-06-30,South Eastern,complete,incomplete,outpatients
+2014-06-30,Southern,complete,incomplete,outpatients
+2014-06-30,Western,complete,incomplete,outpatients
+2014-09-30,Belfast,complete,incomplete,outpatients
+2014-09-30,Northern,complete,incomplete,outpatients
+2014-09-30,South Eastern,complete,incomplete,outpatients
+2014-09-30,Southern,complete,incomplete,outpatients
+2014-09-30,Western,complete,incomplete,outpatients
+2014-12-31,Belfast,complete,incomplete,outpatients
+2014-12-31,Northern,complete,incomplete,outpatients
+2014-12-31,South Eastern,complete,incomplete,outpatients
+2014-12-31,Southern,complete,incomplete,outpatients
+2014-12-31,Western,complete,incomplete,outpatients
+2015-03-31,Belfast,complete,incomplete,outpatients
+2015-03-31,Northern,complete,incomplete,outpatients
+2015-03-31,South Eastern,complete,incomplete,outpatients
+2015-03-31,Southern,complete,incomplete,outpatients
+2015-03-31,Western,complete,incomplete,outpatients
+2015-06-30,Belfast,complete,incomplete,outpatients
+2015-06-30,Northern,complete,incomplete,outpatients
+2015-06-30,South Eastern,complete,incomplete,outpatients
+2015-06-30,Southern,complete,incomplete,outpatients
+2015-06-30,Western,complete,incomplete,outpatients
+2015-09-30,Belfast,complete,incomplete,outpatients
+2015-09-30,Northern,complete,incomplete,outpatients
+2015-09-30,South Eastern,complete,incomplete,outpatients
+2015-09-30,Southern,complete,incomplete,outpatients
+2015-09-30,Western,complete,incomplete,outpatients
+2015-12-31,Belfast,complete,incomplete,outpatients
+2015-12-31,Northern,complete,incomplete,outpatients
+2015-12-31,South Eastern,complete,incomplete,outpatients
+2015-12-31,Southern,complete,incomplete,outpatients
+2015-12-31,Western,complete,incomplete,outpatients
+2016-03-31,Belfast,complete,incomplete,outpatients
+2016-03-31,Northern,complete,incomplete,outpatients
+2016-03-31,South Eastern,complete,incomplete,outpatients
+2016-03-31,Southern,complete,incomplete,outpatients
+2016-03-31,Western,complete,incomplete,outpatients
+2016-06-30,Belfast,complete,incomplete,outpatients
+2016-06-30,Northern,complete,incomplete,outpatients
+2016-06-30,South Eastern,complete,incomplete,outpatients
+2016-06-30,Southern,complete,incomplete,outpatients
+2016-06-30,Western,complete,incomplete,outpatients
+2016-09-30,Belfast,complete,incomplete,outpatients
+2016-09-30,Northern,complete,incomplete,outpatients
+2016-09-30,South Eastern,complete,incomplete,outpatients
+2016-09-30,Southern,complete,incomplete,outpatients
+2016-09-30,Western,complete,incomplete,outpatients
+2016-12-31,Belfast,complete,incomplete,outpatients
+2016-12-31,Northern,complete,incomplete,outpatients
+2016-12-31,South Eastern,complete,incomplete,outpatients
+2016-12-31,Southern,complete,incomplete,outpatients
+2016-12-31,Western,complete,incomplete,outpatients
+2017-03-31,Belfast,complete,incomplete,outpatients
+2017-03-31,Northern,complete,incomplete,outpatients
+2017-03-31,South Eastern,complete,incomplete,outpatients
+2017-03-31,Southern,complete,incomplete,outpatients
+2017-03-31,Western,complete,incomplete,outpatients
+2017-06-30,Belfast,complete,incomplete,outpatients
+2017-06-30,Northern,complete,incomplete,outpatients
+2017-06-30,South Eastern,complete,incomplete,outpatients
+2017-06-30,Southern,complete,incomplete,outpatients
+2017-06-30,Western,complete,incomplete,outpatients
+2017-09-30,Belfast,complete,incomplete,outpatients
+2017-09-30,Northern,complete,incomplete,outpatients
+2017-09-30,South Eastern,complete,incomplete,outpatients
+2017-09-30,Southern,complete,incomplete,outpatients
+2017-09-30,Western,complete,incomplete,outpatients
+2017-12-31,Belfast,complete,incomplete,outpatients
+2017-12-31,Northern,complete,incomplete,outpatients
+2017-12-31,South Eastern,complete,incomplete,outpatients
+2017-12-31,Southern,complete,incomplete,outpatients
+2017-12-31,Western,complete,incomplete,outpatients
+2018-03-31,Belfast,complete,incomplete,outpatients
+2018-03-31,Northern,complete,incomplete,outpatients
+2018-03-31,South Eastern,complete,incomplete,outpatients
+2018-03-31,Southern,complete,incomplete,outpatients
+2018-03-31,Western,complete,incomplete,outpatients
+2018-06-30,Belfast,complete,incomplete,outpatients
+2018-06-30,Northern,complete,incomplete,outpatients
+2018-06-30,South Eastern,complete,incomplete,outpatients
+2018-06-30,Southern,complete,incomplete,outpatients
+2018-06-30,Western,complete,incomplete,outpatients
+2018-09-30,Belfast,complete,incomplete,outpatients
+2018-09-30,Northern,complete,incomplete,outpatients
+2018-09-30,South Eastern,complete,incomplete,outpatients
+2018-09-30,Southern,complete,incomplete,outpatients
+2018-09-30,Western,complete,incomplete,outpatients
+2018-12-31,Belfast,complete,incomplete,outpatients
+2018-12-31,Northern,complete,incomplete,outpatients
+2018-12-31,South Eastern,complete,incomplete,outpatients
+2018-12-31,Southern,complete,incomplete,outpatients
+2018-12-31,Western,complete,incomplete,outpatients
+2019-03-31,Belfast,complete,incomplete,outpatients
+2019-03-31,Northern,complete,incomplete,outpatients
+2019-03-31,South Eastern,complete,incomplete,outpatients
+2019-03-31,Southern,complete,incomplete,outpatients
+2019-03-31,Western,complete,incomplete,outpatients
+2019-06-30,Belfast,complete,incomplete,outpatients
+2019-06-30,Northern,complete,incomplete,outpatients
+2019-06-30,South Eastern,complete,incomplete,outpatients
+2019-06-30,Southern,complete,incomplete,outpatients
+2019-06-30,Western,complete,incomplete,outpatients
+2019-09-30,Belfast,complete,incomplete,outpatients
+2019-09-30,Northern,complete,incomplete,outpatients
+2019-09-30,South Eastern,complete,incomplete,outpatients
+2019-09-30,Southern,complete,incomplete,outpatients
+2019-09-30,Western,complete,incomplete,outpatients
+2019-12-31,Belfast,complete,incomplete,outpatients
+2019-12-31,Northern,complete,incomplete,outpatients
+2019-12-31,South Eastern,complete,incomplete,outpatients
+2019-12-31,Southern,complete,incomplete,outpatients
+2019-12-31,Western,complete,incomplete,outpatients
+2020-03-31,Belfast,complete,incomplete,outpatients
+2020-03-31,Northern,complete,incomplete,outpatients
+2020-03-31,South Eastern,complete,incomplete,outpatients
+2020-03-31,Southern,complete,incomplete,outpatients
+2020-03-31,Western,complete,incomplete,outpatients
+2020-06-30,Belfast,complete,incomplete,outpatients
+2020-06-30,Northern,complete,incomplete,outpatients
+2020-06-30,South Eastern,complete,incomplete,outpatients
+2020-06-30,Southern,complete,incomplete,outpatients
+2020-06-30,Western,complete,incomplete,outpatients
+2020-09-30,Belfast,complete,incomplete,outpatients
+2020-09-30,Northern,complete,incomplete,outpatients
+2020-09-30,South Eastern,complete,incomplete,outpatients
+2020-09-30,Southern,complete,incomplete,outpatients
+2020-09-30,Western,complete,incomplete,outpatients
+2020-12-31,Belfast,complete,incomplete,outpatients
+2020-12-31,Northern,complete,incomplete,outpatients
+2020-12-31,South Eastern,complete,incomplete,outpatients
+2020-12-31,Southern,complete,incomplete,outpatients
+2020-12-31,Western,complete,incomplete,outpatients
+2021-03-31,Belfast,complete,incomplete,outpatients
+2021-03-31,Northern,complete,incomplete,outpatients
+2021-03-31,South Eastern,complete,incomplete,outpatients
+2021-03-31,Southern,complete,incomplete,outpatients
+2021-03-31,Western,complete,incomplete,outpatients
+2021-06-30,Belfast,complete,incomplete,outpatients
+2021-06-30,Northern,complete,incomplete,outpatients
+2021-06-30,South Eastern,complete,incomplete,outpatients
+2021-06-30,Southern,complete,incomplete,outpatients
+2021-06-30,Western,complete,incomplete,outpatients
+2021-09-30,Belfast,complete,incomplete,outpatients
+2021-09-30,Northern,complete,incomplete,outpatients
+2021-09-30,South Eastern,complete,incomplete,outpatients
+2021-09-30,Southern,complete,incomplete,outpatients
+2021-09-30,Western,complete,incomplete,outpatients
+2021-12-31,Belfast,complete,incomplete,outpatients
+2021-12-31,Northern,complete,incomplete,outpatients
+2021-12-31,South Eastern,complete,incomplete,outpatients
+2021-12-31,Southern,complete,incomplete,outpatients
+2021-12-31,Western,complete,incomplete,outpatients
+2022-03-31,Belfast,complete,incomplete,outpatients
+2022-03-31,Northern,complete,incomplete,outpatients
+2022-03-31,South Eastern,complete,incomplete,outpatients
+2022-03-31,Southern,complete,incomplete,outpatients
+2022-03-31,Western,complete,incomplete,outpatients
+2022-06-30,Belfast,complete,incomplete,outpatients
+2022-06-30,Northern,complete,incomplete,outpatients
+2022-06-30,South Eastern,complete,incomplete,outpatients
+2022-06-30,Southern,complete,incomplete,outpatients
+2022-06-30,Western,complete,incomplete,outpatients
+2022-09-30,Belfast,complete,incomplete,outpatients
+2022-09-30,Northern,complete,incomplete,outpatients
+2022-09-30,South Eastern,complete,incomplete,outpatients
+2022-09-30,Southern,complete,incomplete,outpatients
+2022-09-30,Western,complete,incomplete,outpatients
+2022-12-31,Belfast,complete,incomplete,outpatients
+2022-12-31,Northern,complete,incomplete,outpatients
+2022-12-31,South Eastern,complete,incomplete,outpatients
+2022-12-31,Southern,complete,incomplete,outpatients
+2022-12-31,Western,complete,incomplete,outpatients
+2023-03-31,Belfast,complete,incomplete,outpatients
+2023-03-31,Northern,complete,incomplete,outpatients
+2023-03-31,South Eastern,complete,incomplete,outpatients
+2023-03-31,Southern,complete,incomplete,outpatients
+2023-03-31,Western,complete,incomplete,outpatients
+2023-06-30,Belfast,complete,incomplete,outpatients
+2023-06-30,Northern,complete,incomplete,outpatients
+2023-06-30,South Eastern,complete,incomplete,outpatients
+2023-06-30,Southern,complete,incomplete,outpatients
+2023-06-30,Western,complete,incomplete,outpatients
+2023-09-30,Belfast,complete,incomplete,outpatients
+2023-09-30,Northern,complete,incomplete,outpatients
+2023-09-30,South Eastern,complete,incomplete,outpatients
+2023-09-30,Southern,complete,incomplete,outpatients
+2023-09-30,Western,complete,incomplete,outpatients
+2023-12-31,Belfast,complete,incomplete,outpatients
+2023-12-31,Northern,complete,incomplete,outpatients
+2023-12-31,South Eastern,incomplete,complete,outpatients
+2023-12-31,Southern,complete,incomplete,outpatients
+2023-12-31,Western,complete,incomplete,outpatients
+2024-03-31,Belfast,complete,incomplete,outpatients
+2024-03-31,Northern,complete,incomplete,outpatients
+2024-03-31,South Eastern,incomplete,complete,outpatients
+2024-03-31,Southern,complete,incomplete,outpatients
+2024-03-31,Western,complete,incomplete,outpatients
+2024-06-30,Belfast,incomplete,incomplete,outpatients
+2024-06-30,Northern,complete,incomplete,outpatients
+2024-06-30,South Eastern,incomplete,complete,outpatients
+2024-06-30,Southern,complete,incomplete,outpatients
+2024-06-30,Western,complete,incomplete,outpatients
+2024-09-30,Belfast,incomplete,incomplete,outpatients
+2024-09-30,Northern,complete,incomplete,outpatients
+2024-09-30,South Eastern,incomplete,complete,outpatients
+2024-09-30,Southern,complete,incomplete,outpatients
+2024-09-30,Western,complete,incomplete,outpatients
+2024-12-31,Belfast,incomplete,complete,outpatients
+2024-12-31,Northern,incomplete,incomplete,outpatients
+2024-12-31,South Eastern,incomplete,complete,outpatients
+2024-12-31,Southern,complete,incomplete,outpatients
+2024-12-31,Western,complete,incomplete,outpatients
+2025-03-31,Belfast,incomplete,complete,outpatients
+2025-03-31,Northern,incomplete,complete,outpatients
+2025-03-31,South Eastern,incomplete,complete,outpatients
+2025-03-31,Southern,complete,incomplete,outpatients
+2025-03-31,Western,complete,incomplete,outpatients
+2025-06-30,Belfast,incomplete,complete,outpatients
+2025-06-30,Northern,incomplete,complete,outpatients
+2025-06-30,South Eastern,incomplete,complete,outpatients
+2025-06-30,Southern,incomplete,incomplete,outpatients
+2025-06-30,Western,incomplete,incomplete,outpatients
+2025-09-30,Belfast,incomplete,complete,outpatients
+2025-09-30,Northern,incomplete,complete,outpatients
+2025-09-30,South Eastern,incomplete,complete,outpatients
+2025-09-30,Southern,incomplete,complete,outpatients
+2025-09-30,Western,incomplete,complete,outpatients
+2025-12-31,Belfast,incomplete,complete,outpatients
+2025-12-31,Northern,incomplete,complete,outpatients
+2025-12-31,South Eastern,incomplete,complete,outpatients
+2025-12-31,Southern,incomplete,complete,outpatients
+2025-12-31,Western,incomplete,complete,outpatients
