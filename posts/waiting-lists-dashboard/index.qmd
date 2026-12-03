@@ -31,7 +31,7 @@ The report below examines the **position at 31 December 2025**, using releases p
 [Main findings](#conclusions) · [Interpreting the results](#user-guidance) · [How I built it](#methods) · [Data and code](#resources)
 :::
 
-## Explore the dashboard {#dashboard}
+## Explore the dashboard
 
 ::: {.column-page .project-dashboard}
 {{< include /_includes/dashboards/waiting_lists_dashboard.html >}}
