@@ -11,7 +11,7 @@
     "href": "posts/waiting-lists-dashboard/index.html#dashboard",
     "title": "Northern Ireland Waiting Lists",
     "section": "Explore the dashboard",
-    "text": "Explore the dashboard\n\n\n&lt;iframe title=\"Northern Ireland hospital waiting lists dashboard\" width=\"600\" height=\"373.5\"\n    src=\"https://app.powerbi.com/view?r=eyJrIjoiNGJkMzVjZTUtODg3Mi00ZGYyLWE1NTEtODgwZjdkNzVhNDc2IiwidCI6ImE1MmIxMmI5LTdkYzktNGE3MS05YzQ5LTliZTkyOTIwNzAyZiJ9&pageName=e554da5e6255d1eedd86\"\n    frameborder=\"0\" allowFullScreen=\"true\"&gt;&lt;/iframe&gt;\n\n\n\nOpen the dashboard in Power BI for a larger view, or if the embedded report does not load. Explore trust, specialty and diagnostic-service breakdowns, with the selected quarter and population in view."
+    "text": "Explore the dashboard\n\n\n&lt;iframe title=\"waiting_lists13-fixed\" width=\"600\" height=\"373.5\"\n    src=\"https://app.powerbi.com/view?r=eyJrIjoiNGJkMzVjZTUtODg3Mi00ZGYyLWE1NTEtODgwZjdkNzVhNDc2IiwidCI6ImE1MmIxMmI5LTdkYzktNGE3MS05YzQ5LTliZTkyOTIwNzAyZiJ9&pageName=e554da5e6255d1eedd86\"\n    frameborder=\"0\" allowFullScreen=\"true\"&gt;&lt;/iframe&gt;\n\n\n\nOpen the dashboard in Power BI for a larger view, or if the embedded report does not load. Explore trust, specialty and diagnostic-service breakdowns, with the selected quarter and population in view."
   },
   {
     "objectID": "posts/waiting-lists-dashboard/index.html#conclusions",
